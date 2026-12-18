@@ -17,6 +17,7 @@
 <resources>
     <!-- Surfaces -->
     <color name="fk_base">#020E23</color>
+    <color name="fk_screen">#000B22</color>
     <color name="fk_panel">#0E1D32</color>
     <color name="fk_dialog">#101F35</color>
     <color name="fk_field">#061429</color>

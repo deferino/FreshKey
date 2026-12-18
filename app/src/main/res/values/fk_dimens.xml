@@ -44,6 +44,10 @@
     <fraction name="fk_space_leaf_gap_ratio">24%</fraction>
 
     <!-- Settings: header pane. The two panes share the width in the proportion of the reference. -->
+    <dimen name="fk_glow_top_width">308dp</dimen>
+    <dimen name="fk_glow_top_height">209dp</dimen>
+    <dimen name="fk_glow_bottom_width">377dp</dimen>
+    <dimen name="fk_glow_bottom_height">203dp</dimen>
     <dimen name="fk_screen_start">65dp</dimen>
     <dimen name="fk_screen_end">56dp</dimen>
     <integer name="fk_header_weight">328</integer>

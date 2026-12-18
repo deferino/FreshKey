@@ -13,6 +13,24 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
-    android:gravity="fill"
-    android:src="@drawable/fk_settings_bg" />
+<!-- Background of the settings. Only its two glowing corners are images (at half size): one image of the
+     whole screen looks the same and takes four times the memory. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/fk_screen" />
+    <item
+        android:width="@dimen/fk_glow_top_width"
+        android:height="@dimen/fk_glow_top_height"
+        android:gravity="top|right">
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/fk_glow_top" />
+    </item>
+    <item
+        android:width="@dimen/fk_glow_bottom_width"
+        android:height="@dimen/fk_glow_bottom_height"
+        android:gravity="bottom|left">
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/fk_glow_bottom" />
+    </item>
+</layer-list>
