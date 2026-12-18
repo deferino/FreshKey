@@ -20,6 +20,7 @@ Added for TV:
 - Left/right cursor keys in the bottom row
 - Copy and Paste keys in place of the comma and period keys, with long-press Copy for the whole text ([details](#copy-and-paste-keys))
 - Centered compact keyboard, or a floating card with a gap from the bottom edge
+- Optional "Minimal TV style" (in Appearance): keys without frames on a panel as wide as the screen, the focus as a circle, common punctuation next to the letters and the confirm key on the right. It works with every language and both themes
 - Adjustable keyboard width, height and distance from the bottom edge. The defaults give a compact TV look out of the box: centered, 80% wide, 70% high, with the number row on. Sizes are relative to the screen, so it looks about the same on every TV. The "Modern TV style" switch in Appearance turns this look on or off in one press, whatever theme you use. Switching it off brings back your previous settings
 - Shows up in the TV launcher (Leanback) with its own icon and banner
 - Settings screen designed for TV: dark two-pane layout, large text, clear D-pad focus, safe-area margins
@@ -42,6 +43,11 @@ Not included, and not planned: emoji, GIFs, spell checking, swipe typing, voice 
   <img src="images/settings-light.webp" alt="Settings screen with the FreshKey Light theme" width="420">
 </p>
 
+<p align="center">
+  <img src="images/keyboard-minimal.webp" alt="Keyboard in the minimal TV style" width="420">
+  <img src="images/keyboard-minimal-light.webp" alt="Keyboard in the minimal TV style with the FreshKey Light theme" width="420">
+</p>
+
 ## Copy and Paste keys
 
 Selecting and copying text with a D-pad remote is normally slow and cumbersome. The bottom row has dedicated
@@ -51,6 +57,7 @@ Copy (left of the spacebar) and Paste (right of the cursor arrow keys) keys:
 - **Copy, long press:** selects (highlights) and copies the entire text in the text field.
 - **Paste, single press:** inserts the text from the clipboard into the active text field.
 - **Paste, long press:** opens a small popup with `/ . , - _ :`, so you can type URLs without leaving the main layout.
+- In the minimal TV style, Copy is right of the spacebar and Paste is at the end of the last row of letters.
 
 Smart selection handling, while text is highlighted by the Copy key:
 
@@ -68,7 +75,7 @@ earlier measurements from the original project. Numbers differ by device, Androi
 
 | Metric | Gboard TV | FreshKey |
 | --- | --- | --- |
-| APK size | 24.1 MB | 0.77 MB |
+| APK size | 24.1 MB | 0.76 MB |
 | RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
 | RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it) |
 | Threads, idle | 59-60 | 16 |

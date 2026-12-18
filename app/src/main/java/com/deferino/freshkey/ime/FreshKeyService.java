@@ -1078,6 +1078,7 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
             }
             final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(this);
             final int keyboardColor = Settings.readCenteredKeyboardEnabled(prefs)
+                    && !Settings.readMinimalStyleEnabled(prefs)
                     ? Color.TRANSPARENT : getColor(KeyboardTheme.getKeyboardTheme(prefs).mPanelColorId);
             window.setNavigationBarColor(keyboardColor);
             window.setNavigationBarContrastEnforced(false);

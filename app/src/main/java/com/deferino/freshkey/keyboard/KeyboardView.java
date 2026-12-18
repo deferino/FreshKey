@@ -137,6 +137,18 @@ public class KeyboardView extends View {
     // Size of an icon in the proportion to the key height.
     private final float mKeyIconRatio;
 
+    // Minimal TV style: only the space bar, the confirm key and the highlighted key have a shape.
+    private static final int GLOW_STEPS = 4;
+    private static final float MAX_CIRCLE_ASPECT = 1.4f;
+    private static final float MAX_LABEL_RATIO_IN_CIRCLE = 0.78f;
+    private boolean mMinimalStyle = false;
+    private final Paint mBarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mConfirmPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final int mConfirmTextColor;
+    private final float mGlowStepSize;
+    private final float mBarHeightRatio;
+
     public KeyboardView(final Context context, final AttributeSet attrs) {
         this(context, attrs, R.attr.keyboardViewStyle);
     }
@@ -169,6 +181,8 @@ public class KeyboardView extends View {
                 ? new PorterDuffColorFilter(keyboardViewAttr.getColor(
                         R.styleable.KeyboardView_actionKeyIconColor, 0), PorterDuff.Mode.SRC_IN)
                 : null;
+        mConfirmTextColor = keyboardViewAttr.getColor(
+                R.styleable.KeyboardView_actionKeyIconColor, 0);
         keyboardViewAttr.recycle();
 
         final TypedArray keyAttr = context.obtainStyledAttributes(attrs,
@@ -193,6 +207,14 @@ public class KeyboardView extends View {
         mFocusTextColor = context.getColor(R.color.fk_on_mint);
         mFocusHintColor = context.getColor(R.color.fk_on_mint_secondary);
         mFocusIconFilter = new PorterDuffColorFilter(mFocusTextColor, PorterDuff.Mode.SRC_IN);
+
+        final TypedArray themeAttr = context.obtainStyledAttributes(R.styleable.FreshKeyColors);
+        mBarPaint.setColor(themeAttr.getColor(R.styleable.FreshKeyColors_fkKeyColor, 0));
+        mConfirmPaint.setColor(themeAttr.getColor(R.styleable.FreshKeyColors_fkDoneColor, 0));
+        themeAttr.recycle();
+        mGlowPaint.setColor(context.getColor(R.color.fk_glow_step));
+        mGlowStepSize = res.getDimension(R.dimen.fk_glow_step_size);
+        mBarHeightRatio = res.getFraction(R.fraction.fk_minimal_bar_height, 1, 1);
     }
 
     private static void blendAlpha(final Paint paint, final int alpha) {
@@ -268,6 +290,16 @@ public class KeyboardView extends View {
         requestLayout();
     }
 
+    /** Switches the minimal TV style. To be called after {@link #setCenteredMode}. */
+    public void setMinimalStyle(final boolean enabled) {
+        mMinimalStyle = enabled;
+        if (enabled) {
+            final Resources res = getResources();
+            setPadding(0, res.getDimensionPixelSize(R.dimen.fk_minimal_padding_top),
+                    0, res.getDimensionPixelSize(R.dimen.fk_minimal_padding_bottom));
+        }
+    }
+
     public void setFocusedKey(final Key key) {
         if (mFocusedKey == key) {
             return;
@@ -317,9 +349,7 @@ public class KeyboardView extends View {
         super.onDraw(canvas);
         if (canvas.isHardwareAccelerated()) {
             onDrawKeyboard(canvas);
-            if (mCenteredMode) {
-                drawCenteredCardBorder(canvas);
-            }
+            drawPanelBorder(canvas);
             return;
         }
 
@@ -333,8 +363,15 @@ public class KeyboardView extends View {
             onDrawKeyboard(mOffscreenCanvas);
         }
         canvas.drawBitmap(mOffscreenBuffer, 0.0f, 0.0f, null);
+        drawPanelBorder(canvas);
+    }
+
+    private void drawPanelBorder(final Canvas canvas) {
         if (mCenteredMode) {
             drawCenteredCardBorder(canvas);
+        } else if (mMinimalStyle) {
+            final float y = mCardBorderPaint.getStrokeWidth() * 0.5f;
+            canvas.drawLine(0, y, getWidth(), y, mCardBorderPaint);
         }
     }
 
@@ -439,7 +476,9 @@ public class KeyboardView extends View {
         params.mAnimAlpha = Constants.Color.ALPHA_OPAQUE;
 
         if (!key.isSpacer()) {
-            if (isHighlighted(key)) {
+            if (mMinimalStyle) {
+                onDrawMinimalKeyShape(key, canvas);
+            } else if (isHighlighted(key)) {
                 onDrawKeyHighlight(key, canvas);
             } else {
                 final Drawable background = key.selectBackgroundDrawable(
@@ -472,6 +511,45 @@ public class KeyboardView extends View {
         }
         mFocusRect.set(-growth, -growth, width + growth, height + growth);
         canvas.drawRoundRect(mFocusRect, mFocusRadius, mFocusRadius, mFocusPaint);
+    }
+
+    // Minimal TV style: a circle, or a bar for the wide keys.
+    private void onDrawMinimalKeyShape(final Key key, final Canvas canvas) {
+        final boolean highlighted = isHighlighted(key);
+        final boolean isSpaceBar = key.getCode() == Constants.CODE_SPACE
+                && mKeyboard.mIconsSet.getIconDrawable(key.getIconId()) == null;
+        final Paint paint;
+        if (highlighted) {
+            paint = mFocusPaint;
+        } else if (key.isActionKey() || key.isLocked()) {
+            paint = mConfirmPaint;
+        } else if (isSpaceBar) {
+            paint = mBarPaint;
+        } else {
+            return;
+        }
+        final float keyWidth = key.getWidth();
+        final float keyHeight = key.getHeight();
+        final boolean isWide = keyWidth > keyHeight * MAX_CIRCLE_ASPECT;
+        final boolean isBar = isWide && (isSpaceBar || key.isActionKey());
+        final float height = isBar ? keyHeight * mBarHeightRatio : Math.min(keyWidth, keyHeight);
+        // The keys of the phone layout have the digit and its letters next to each other.
+        final float width = isBar || (isWide && key.isAlignLabelOffCenter()) ? keyWidth : height;
+        final boolean glows = highlighted && !key.isPressed();
+        final float growth = glows ? mFocusGrowth : 0;
+        final float radius = height / 2 + growth;
+        mFocusRect.set((keyWidth - width) / 2 - growth, (keyHeight - height) / 2 - growth,
+                (keyWidth + width) / 2 + growth, (keyHeight + height) / 2 + growth);
+        if (glows) {
+            // Steps of different sizes on top of each other, so that the glow fades outwards.
+            for (int step = GLOW_STEPS; step > 0; step--) {
+                final float extent = step * mGlowStepSize;
+                canvas.drawRoundRect(mFocusRect.left - extent, mFocusRect.top - extent,
+                        mFocusRect.right + extent, mFocusRect.bottom + extent,
+                        radius + extent, radius + extent, mGlowPaint);
+            }
+        }
+        canvas.drawRoundRect(mFocusRect, radius, radius, paint);
     }
 
     // Draw key background.
@@ -516,7 +594,9 @@ public class KeyboardView extends View {
             paint.setTextSize(key.selectTextSize(params) * (highlighted ? mFocusTextScale : 1.0f));
             if (!key.needsAutoXScale() && (label.length() > 1 || keyWidth < keyHeight)) {
                 // Keep the label inside the key when the keyboard is set to be tall and narrow.
-                final float maxWidth = keyWidth * MAX_LABEL_RATIO;
+                final float maxWidth = mMinimalStyle
+                        ? Math.min(keyWidth, keyHeight) * MAX_LABEL_RATIO_IN_CIRCLE
+                        : keyWidth * MAX_LABEL_RATIO;
                 final float textWidth = TypefaceUtils.getStringWidth(label, paint);
                 if (textWidth > maxWidth) {
                     paint.setTextSize(paint.getTextSize() * maxWidth / textWidth);
@@ -548,7 +628,9 @@ public class KeyboardView extends View {
                 }
             }
 
-            paint.setColor(highlighted ? mFocusTextColor : key.selectTextColor(params));
+            paint.setColor(highlighted ? mFocusTextColor
+                    : mMinimalStyle && key.isActionKey() ? mConfirmTextColor
+                    : key.selectTextColor(params));
             // Set a drop shadow for the text if the shadow radius is positive value.
             if (mKeyTextShadowRadius > 0.0f) {
                 paint.setShadowLayer(mKeyTextShadowRadius, 0.0f, 0.0f, params.mTextShadowColor);
@@ -565,7 +647,8 @@ public class KeyboardView extends View {
 
         // Draw hint label.
         final String hintLabel = key.getHintLabel();
-        if (hintLabel != null) {
+        // The edge of the circle of the minimal style would run through a letter in the corner.
+        if (hintLabel != null && !(mMinimalStyle && highlighted && !key.hasHintLabel())) {
             paint.setTextSize(key.selectHintTextSize(params));
             paint.setColor(highlighted ? mFocusHintColor : key.selectHintTextColor(params));
             // TODO: Should add a way to specify type face for hint letters
@@ -612,7 +695,7 @@ public class KeyboardView extends View {
             final int iconWidth = Math.round(icon.getIntrinsicWidth() * iconScale);
             final int iconHeight = Math.round(icon.getIntrinsicHeight() * iconScale);
             final int iconY;
-            if (key.isAlignIconToBottom()) {
+            if (key.isAlignIconToBottom() && !mMinimalStyle) {
                 iconY = keyHeight - iconHeight;
             } else {
                 iconY = (keyHeight - iconHeight) / 2; // Align vertically center.

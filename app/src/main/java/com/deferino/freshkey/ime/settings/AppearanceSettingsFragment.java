@@ -52,6 +52,7 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
         super.onResume();
 
         updateGboardTvSwitch();
+        updateMinimalStyleDependents();
         ThemeSettingsFragment.updateKeyboardThemeSummary(findPreference(Settings.SCREEN_THEME));
     }
 
@@ -59,6 +60,7 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
     public void onSharedPreferenceChanged(final SharedPreferences prefs, final String key) {
         if (!mApplyingGboardTvStyle && isGboardTvKey(key)) {
             updateGboardTvSwitch();
+            updateMinimalStyleDependents();
         }
         if (KeyboardTheme.KEYBOARD_THEME_KEY.equals(key)) {
             ThemeSettingsFragment.updateKeyboardThemeSummary(findPreference(Settings.SCREEN_THEME));
@@ -67,6 +69,7 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
 
     // The settings that make up the "Gboard TV style".
     private static final String[] GBOARD_TV_KEYS = {
+        Settings.PREF_MINIMAL_STYLE,
         Settings.PREF_CENTERED_KEYBOARD,
         Settings.PREF_CENTERED_FLOATING,
         Settings.PREF_KEYBOARD_WIDTH,
@@ -125,7 +128,8 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
 
     private boolean isGboardTvStyleActive() {
         final SharedPreferences prefs = getSharedPreferences();
-        return Settings.readCenteredKeyboardEnabled(prefs)
+        return !Settings.readMinimalStyleEnabled(prefs)
+                && Settings.readCenteredKeyboardEnabled(prefs)
                 && !Settings.readCenteredFloatingEnabled(prefs)
                 && isSameScale(Settings.readKeyboardWidth(prefs, SettingsValues.DEFAULT_WIDTH_SCALE),
                         SettingsValues.DEFAULT_WIDTH_SCALE)
@@ -159,6 +163,7 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
         editor.remove(Settings.PREF_KEYBOARD_WIDTH)
                 .remove(Settings.PREF_KEYBOARD_HEIGHT)
                 .remove(Settings.PREF_BOTTOM_OFFSET_PORTRAIT)
+                .putBoolean(Settings.PREF_MINIMAL_STYLE, false)
                 .putBoolean(Settings.PREF_CENTERED_KEYBOARD, true)
                 .putBoolean(Settings.PREF_CENTERED_FLOATING, false)
                 .putBoolean(Settings.PREF_SHOW_NUMBER_ROW, true)
@@ -208,9 +213,13 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
 
     /** Updates the other preferences on this screen after the style was switched. */
     private void refreshAfterGboardTvStyleChange() {
+        final Preference minimal = findPreference(Settings.PREF_MINIMAL_STYLE);
         final Preference centered = findPreference(Settings.PREF_CENTERED_KEYBOARD);
         final Preference floating = findPreference(Settings.PREF_CENTERED_FLOATING);
         final SharedPreferences prefs = getSharedPreferences();
+        if (minimal instanceof SwitchPreference) {
+            ((SwitchPreference)minimal).setChecked(Settings.readMinimalStyleEnabled(prefs));
+        }
         if (centered instanceof SwitchPreference) {
             ((SwitchPreference)centered).setChecked(Settings.readCenteredKeyboardEnabled(prefs));
         }
@@ -221,6 +230,19 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
         setupKeyboardWidthSettings();
         setupKeyboardHeightSettings();
         setupBottomOffsetPortraitSettings();
+        updateMinimalStyleDependents();
+    }
+
+    /**
+     * The panel of the minimal style is as wide as the screen, so it can't be centered or floating.
+     * There the width setting changes the distance between the keys.
+     */
+    private void updateMinimalStyleDependents() {
+        final SharedPreferences prefs = getSharedPreferences();
+        final boolean minimal = Settings.readMinimalStyleEnabled(prefs);
+        setPreferenceEnabled(Settings.PREF_CENTERED_KEYBOARD, !minimal);
+        setPreferenceEnabled(Settings.PREF_KEYBOARD_WIDTH,
+                minimal || Settings.readCenteredKeyboardEnabled(prefs));
     }
 
     private void updateGboardTvSwitch() {

@@ -27,6 +27,12 @@
     <dimen name="fk_panel_padding_bottom_floating">12dp</dimen>
     <dimen name="fk_floating_margin">28dp</dimen>
 
+    <!-- Minimal TV style -->
+    <dimen name="fk_minimal_padding_top">10dp</dimen>
+    <dimen name="fk_minimal_padding_bottom">12dp</dimen>
+    <dimen name="fk_glow_step_size">2dp</dimen>
+    <fraction name="fk_minimal_bar_height">72%</fraction>
+
     <!-- Keys -->
     <dimen name="fk_key_radius">6dp</dimen>
     <dimen name="fk_popup_radius">11dp</dimen>

@@ -65,6 +65,10 @@ public final class KeyboardId {
     public final String mCustomActionLabel;
     public final boolean mShowMoreKeys;
     public final boolean mShowNumberRow;
+    /** Scale of the key grid in the minimal TV style, or 0 in the other styles. */
+    public final float mMinimalStyleScale;
+    /** Text of the confirm key in the minimal TV style, or null for its icon. */
+    public final String mConfirmLabel;
 
     private final int mHashCode;
 
@@ -83,6 +87,8 @@ public final class KeyboardId {
                 ? mEditorInfo.actionLabel.toString() : null;
         mShowMoreKeys = params.mShowMoreKeys;
         mShowNumberRow = params.mShowNumberRow;
+        mMinimalStyleScale = params.mMinimalStyleScale;
+        mConfirmLabel = params.mConfirmLabel;
 
         mHashCode = computeHashCode(this);
     }
@@ -103,7 +109,9 @@ public final class KeyboardId {
                 id.navigateNext(),
                 id.navigatePrevious(),
                 id.mSubtype,
-                id.mThemeId
+                id.mThemeId,
+                id.mMinimalStyleScale,
+                id.mConfirmLabel
         });
     }
 
@@ -124,7 +132,9 @@ public final class KeyboardId {
                 && other.navigateNext() == navigateNext()
                 && other.navigatePrevious() == navigatePrevious()
                 && other.mSubtype.equals(mSubtype)
-                && other.mThemeId == mThemeId;
+                && other.mThemeId == mThemeId
+                && other.mMinimalStyleScale == mMinimalStyleScale
+                && TextUtils.equals(other.mConfirmLabel, mConfirmLabel);
     }
 
     private static boolean isAlphabetKeyboard(final int elementId) {
@@ -133,6 +143,10 @@ public final class KeyboardId {
 
     public boolean isAlphabetKeyboard() {
         return isAlphabetKeyboard(mElementId);
+    }
+
+    public boolean isMinimalStyle() {
+        return mMinimalStyleScale > 0;
     }
 
     public boolean navigateNext() {

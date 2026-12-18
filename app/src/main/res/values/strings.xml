@@ -123,6 +123,8 @@
     <string name="centered_floating">Floating keyboard style (bottom gap)</string>
     <string name="centered_floating_summary">Float the centered keyboard above the bottom edge instead of attaching flush to the bottom</string>
     <string name="prefs_keyboard_width_settings">Keyboard width</string>
+    <string name="minimal_style">Minimal TV style</string>
+    <string name="minimal_style_summary">Keys without frames on a full-width panel, with the confirm key on the right</string>
     <string name="gboard_tv_style">Modern TV style</string>
     <string name="gboard_tv_style_summary">Compact centered keyboard with a number row. Turning it off brings back your previous settings</string>
     <string name="tv_settings_title">Settings</string>

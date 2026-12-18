@@ -65,6 +65,8 @@
     <string name="centered_floating">Yüzen klavye görünümü (alttan boşluklu)</string>
     <string name="centered_floating_summary">Ortalanmış klavyeyi ekranın altına bitişik yerine alttan boşluklu yüzen kart olarak göster</string>
     <string name="prefs_keyboard_width_settings">Klavye genişliği</string>
+    <string name="minimal_style">Yalın TV stili</string>
+    <string name="minimal_style_summary">Ekran genişliğinde panelde çerçevesiz tuşlar, onay tuşu sağda</string>
     <string name="gboard_tv_style">Modern TV stili</string>
     <string name="gboard_tv_style_summary">Ortalanmış kompakt klavye ve sayı satırı. Kapatınca önceki ayarların geri gelir</string>
     <string name="tv_settings_title">Ayarlar</string>

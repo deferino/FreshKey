@@ -23,11 +23,14 @@
     <attr name="fkPanelColor" format="color" />
     <attr name="fkPopupColor" format="color" />
     <attr name="fkEdgeColor" format="color" />
-    <attr name="fkKeyColor" format="color" />
     <attr name="fkActionColor" format="color" />
-    <attr name="fkDoneColor" format="color" />
     <attr name="fkHintColor" format="color" />
     <attr name="fkLanguageColor" format="color" />
+    <!-- These are read by the KeyboardView too. -->
+    <declare-styleable name="FreshKeyColors">
+        <attr name="fkKeyColor" format="color" />
+        <attr name="fkDoneColor" format="color" />
+    </declare-styleable>
     <!-- The same for the settings screens. -->
     <attr name="fkDividerColor" format="color" />
     <attr name="fkDisabledColor" format="color" />

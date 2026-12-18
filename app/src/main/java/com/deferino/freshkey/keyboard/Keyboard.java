@@ -26,6 +26,7 @@ import java.util.List;
 import com.deferino.freshkey.keyboard.internal.KeyVisualAttributes;
 import com.deferino.freshkey.keyboard.internal.KeyboardIconsSet;
 import com.deferino.freshkey.keyboard.internal.KeyboardParams;
+import com.deferino.freshkey.keyboard.internal.MinimalKeyLayout;
 import com.deferino.freshkey.ime.common.Constants;
 
 /**
@@ -73,6 +74,9 @@ public class Keyboard {
     /** List of keys in this keyboard */
     private final List<Key> mSortedKeys;
     public final List<Key> mShiftKeys;
+
+    /** The grid of the minimal TV style, or null. */
+    public final MinimalKeyLayout.Grid mMinimalGrid;
     public final List<Key> mAltCodeKeysWhileTyping;
     public final KeyboardIconsSet mIconsSet;
 
@@ -94,6 +98,7 @@ public class Keyboard {
 
         mSortedKeys = Collections.unmodifiableList(new ArrayList<>(params.mSortedKeys));
         mShiftKeys = Collections.unmodifiableList(params.mShiftKeys);
+        mMinimalGrid = params.mMinimalGrid;
         mAltCodeKeysWhileTyping = Collections.unmodifiableList(params.mAltCodeKeysWhileTyping);
         mIconsSet = params.mIconsSet;
 

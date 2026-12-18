@@ -70,6 +70,9 @@ public class KeyboardParams {
     private final UniqueKeysCache mUniqueKeysCache;
     public boolean mAllowRedundantMoreKeys;
 
+    /** The grid of the minimal TV style, or null. */
+    public MinimalKeyLayout.Grid mMinimalGrid;
+
     public int mMostCommonKeyHeight = 0;
     public int mMostCommonKeyWidth = 0;
 

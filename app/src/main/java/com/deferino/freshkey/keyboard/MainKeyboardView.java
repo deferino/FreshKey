@@ -278,7 +278,14 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         final int keyHeight = keyboard.mMostCommonKeyHeight;
         mLanguageOnSpacebarTextSize = keyHeight * mLanguageOnSpacebarTextRatio;
 
-        if (oldFocusedKey != null) {
+        // In the minimal style a function key can be in another place in another language.
+        final Key sameFunctionKey = (keyboard.mMinimalGrid != null && oldFocusedKey != null
+                && oldFocusedKey.getCode() < 0 && oldFocusedKey.getCode() != Constants.CODE_OUTPUT_TEXT)
+                ? keyboard.getKey(oldFocusedKey.getCode()) : null;
+        if (sameFunctionKey != null) {
+            setFocusedKey(sameFunctionKey);
+            mPreferredColumnX = sameFunctionKey.getX() + sameFunctionKey.getWidth() / 2;
+        } else if (oldFocusedKey != null) {
             final int cx = oldFocusedKey.getX() + oldFocusedKey.getWidth() / 2;
             final int cy = oldFocusedKey.getY() + oldFocusedKey.getHeight() / 2;
             setFocusedKey(DpadNavigator.findClosestKey(keyboard, cx, cy));

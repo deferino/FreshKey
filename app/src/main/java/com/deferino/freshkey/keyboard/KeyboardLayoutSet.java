@@ -39,6 +39,7 @@ import java.util.HashMap;
 import com.deferino.freshkey.R;
 import com.deferino.freshkey.keyboard.internal.KeyboardBuilder;
 import com.deferino.freshkey.keyboard.internal.KeyboardParams;
+import com.deferino.freshkey.keyboard.internal.MinimalKeyLayout;
 import com.deferino.freshkey.keyboard.internal.UniqueKeysCache;
 import com.deferino.freshkey.ime.Subtype;
 import com.deferino.freshkey.ime.utils.InputTypeUtils;
@@ -105,6 +106,8 @@ public final class KeyboardLayoutSet {
         int mKeyboardBottomOffset;
         boolean mShowMoreKeys;
         boolean mShowNumberRow;
+        float mMinimalStyleScale;
+        String mConfirmLabel;
         // Sparse array of KeyboardLayoutSet element parameters indexed by element's id.
         final SparseArray<ElementParams> mKeyboardLayoutSetElementIdToParamsMap =
                 new SparseArray<>();
@@ -171,12 +174,21 @@ public final class KeyboardLayoutSet {
             return cachedKeyboard;
         }
 
-        final KeyboardBuilder<KeyboardParams> builder =
-                new KeyboardBuilder<>(mContext, new KeyboardParams(sUniqueKeysCache));
-        sUniqueKeysCache.setEnabled(id.isAlphabetKeyboard());
+        MinimalKeyLayout.Grid baseGrid = null;
+        if (id.isMinimalStyle() && id.mElementId != KeyboardId.ELEMENT_ALPHABET
+                && id.mElementId < KeyboardId.ELEMENT_PHONE) {
+            baseGrid = getKeyboard(KeyboardId.ELEMENT_ALPHABET).mMinimalGrid;
+        }
+        final KeyboardParams params = new KeyboardParams(sUniqueKeysCache);
+        final KeyboardBuilder<KeyboardParams> builder = new KeyboardBuilder<>(mContext, params);
+        // The minimal style makes new keys out of the loaded ones, so those are not worth keeping.
+        sUniqueKeysCache.setEnabled(id.isAlphabetKeyboard() && !id.isMinimalStyle());
         builder.setAllowRedundantMoreKes(elementParams.mAllowRedundantMoreKeys);
         final int keyboardXmlId = elementParams.mKeyboardXmlId;
         builder.load(keyboardXmlId, id);
+        if (id.isMinimalStyle()) {
+            MinimalKeyLayout.arrange(params, baseGrid);
+        }
         final Keyboard keyboard = builder.build();
         sKeyboardCache.put(id, new SoftReference<>(keyboard));
         if ((id.mElementId == KeyboardId.ELEMENT_ALPHABET
@@ -252,6 +264,17 @@ public final class KeyboardLayoutSet {
 
         public Builder setShowNumberRow(final boolean enabled) {
             mParams.mShowNumberRow = enabled;
+            return this;
+        }
+
+        /**
+         * Switches the minimal TV style on.
+         * @param scale the scale of the key grid.
+         * @param confirmLabel the text of the confirm key, or null for its icon.
+         */
+        public Builder setMinimalStyle(final float scale, final String confirmLabel) {
+            mParams.mMinimalStyleScale = scale;
+            mParams.mConfirmLabel = confirmLabel;
             return this;
         }
 

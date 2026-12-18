@@ -37,6 +37,7 @@ import com.deferino.freshkey.ime.RichInputMethodManager;
 import com.deferino.freshkey.ime.settings.Settings;
 import com.deferino.freshkey.ime.settings.SettingsValues;
 import com.deferino.freshkey.ime.utils.CapsModeUtils;
+import com.deferino.freshkey.ime.utils.InputTypeUtils;
 import com.deferino.freshkey.ime.utils.LanguageOnSpacebarUtils;
 import com.deferino.freshkey.ime.utils.RecapitalizeStatus;
 import com.deferino.freshkey.ime.utils.ResourceUtils;
@@ -120,6 +121,11 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
         builder.setLanguageSwitchKeyEnabled(mService.shouldShowLanguageSwitchKey());
         builder.setShowSpecialChars(settingsValues.mShowSpecialChars);
         builder.setShowNumberRow(settingsValues.mShowNumberRow);
+        if (settingsValues.mMinimalStyleEnabled) {
+            builder.setMinimalStyle(
+                    settingsValues.mKeyboardWidthScale / SettingsValues.DEFAULT_WIDTH_SCALE,
+                    getConfirmLabel(editorInfo));
+        }
         mKeyboardLayoutSet = builder.build();
         try {
             mState.onLoadKeyboard(currentAutoCapsState, currentRecapitalizeState);
@@ -127,6 +133,26 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
                     mThemeContext);
         } catch (KeyboardLayoutSetException e) {
             Log.w(TAG, "loading keyboard failed: " + e.mKeyboardId, e.getCause());
+        }
+    }
+
+    /** The text of the confirm key in the system language, or null when it has only an icon. */
+    private String getConfirmLabel(final EditorInfo editorInfo) {
+        if (editorInfo == null) {
+            return null;
+        }
+        final int action = InputTypeUtils.getImeOptionsActionIdFromEditorInfo(editorInfo);
+        switch (action) {
+        case EditorInfo.IME_ACTION_GO:
+        case EditorInfo.IME_ACTION_SEARCH:
+        case EditorInfo.IME_ACTION_SEND:
+        case EditorInfo.IME_ACTION_NEXT:
+        case EditorInfo.IME_ACTION_DONE:
+        case EditorInfo.IME_ACTION_PREVIOUS:
+            final CharSequence label = mService.getTextForImeAction(action);
+            return (label == null) ? null : label.toString();
+        default:
+            return null;
         }
     }
 
@@ -254,6 +280,7 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
         mKeyboardView.setCenteredMode(
                 settingsValues.mCenteredKeyboardEnabled,
                 settingsValues.mCenteredFloatingEnabled);
+        mKeyboardView.setMinimalStyle(settingsValues.mMinimalStyleEnabled);
     }
 
     public enum KeyboardSwitchState {

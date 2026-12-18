@@ -139,6 +139,7 @@ public class Key implements Comparable<Key> {
     private final int mBackgroundType;
     public static final int BACKGROUND_TYPE_NORMAL = 1;
     public static final int BACKGROUND_TYPE_FUNCTIONAL = 2;
+    private static final int BACKGROUND_TYPE_STICKY_ON = 4;
     public static final int BACKGROUND_TYPE_ACTION = 5;
     public static final int BACKGROUND_TYPE_SPACEBAR = 6;
 
@@ -394,6 +395,45 @@ public class Key implements Comparable<Key> {
         mHashCode = key.mHashCode;
         // Key state.
         mPressed = key.mPressed;
+    }
+
+    private Key(final Key key, final float x, final float y, final float width, final float height,
+            final float horizontalPadding, final float verticalPadding, final String label,
+            final int backgroundType) {
+        mCode = key.mCode;
+        mLabel = label;
+        mHintLabel = key.mHintLabel;
+        mLabelFlags = key.mLabelFlags;
+        mIconId = key.mIconId;
+        mX = Math.round(x);
+        mY = Math.round(y);
+        mWidth = Math.round(x + width) - mX;
+        mHeight = Math.round(y + height) - mY;
+        mDefinedWidth = width;
+        mDefinedHeight = height;
+        mHitbox.set(Math.round(x - horizontalPadding), Math.round(y - verticalPadding),
+                Math.round(x + width + horizontalPadding),
+                Math.round(y + height + verticalPadding));
+        mMoreKeys = key.mMoreKeys;
+        mMoreKeysColumnAndFlags = key.mMoreKeysColumnAndFlags;
+        mBackgroundType = backgroundType;
+        mActionFlags = key.mActionFlags;
+        mKeyVisualAttributes = key.mKeyVisualAttributes;
+        mOptionalAttributes = key.mOptionalAttributes;
+        mHashCode = computeHashCode(this);
+    }
+
+    /** Returns a copy of this key with another place and size. */
+    public Key moveTo(final float x, final float y, final float width, final float height,
+            final float horizontalPadding, final float verticalPadding) {
+        return new Key(this, x, y, width, height, horizontalPadding, verticalPadding, mLabel,
+                mBackgroundType);
+    }
+
+    /** Returns a copy of this key as the confirm key, with the text in the place of its icon. */
+    public Key asConfirmKey(final String label) {
+        return new Key(this, mX, mY, mWidth, mHeight, mX - mHitbox.left, mY - mHitbox.top,
+                mLabel != null ? mLabel : label, BACKGROUND_TYPE_ACTION);
     }
 
     public static Key removeRedundantMoreKeys(final Key key,
@@ -823,6 +863,11 @@ public class Key implements Comparable<Key> {
     /** Whether this is the confirm key: Done, Go, Search... */
     public boolean isActionKey() {
         return mBackgroundType == BACKGROUND_TYPE_ACTION;
+    }
+
+    /** Whether this is the Shift key while caps lock is on. */
+    public boolean isLocked() {
+        return mBackgroundType == BACKGROUND_TYPE_STICKY_ON;
     }
 
     /**

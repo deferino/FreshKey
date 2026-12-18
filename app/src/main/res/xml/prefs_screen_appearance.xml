@@ -24,6 +24,11 @@
         android:title="@string/gboard_tv_style"
         android:summary="@string/gboard_tv_style_summary"
         android:persistent="false" />
+    <SwitchPreference
+        android:key="pref_minimal_style"
+        android:title="@string/minimal_style"
+        android:summary="@string/minimal_style_summary"
+        android:defaultValue="false" />
     <PreferenceScreen
         android:fragment="com.deferino.freshkey.ime.settings.ThemeSettingsFragment"
         android:key="screen_theme"
@@ -42,7 +47,6 @@
     <com.deferino.freshkey.ime.settings.SeekBarDialogPreference
         android:key="pref_keyboard_width"
         android:title="@string/prefs_keyboard_width_settings"
-        android:dependency="pref_centered_keyboard"
         latin:minValue="@integer/config_min_keyboard_width"
         latin:maxValue="@integer/config_max_keyboard_width"
         latin:stepValue="@integer/config_keyboard_width_step" />
