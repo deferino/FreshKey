@@ -43,7 +43,6 @@
     <string name="button_default">"Alapértelmezett"</string>
     <string name="prefs_keyboard_height_settings">Billentyűzet magassága</string>
     <string name="prefs_bottom_offset_portrait_settings">Alsó eltolás</string>
-    <string name="keyboard_color">Egyéni háttérszín beállítása</string>
     <string name="pref_use_on_screen_summary">Képernyő-billentyűzet megjelenítése fizikai billentyűzet használata közben</string>
     <string name="pref_enable_ime_switch">Váltás más billentyűzetekre</string>
     <string name="show_number_row">Számok megjelenítése külön sorban</string>

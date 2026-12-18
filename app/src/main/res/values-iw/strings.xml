@@ -44,7 +44,6 @@
     <string name="button_default">"ברירת מחדל"</string>
     <string name="prefs_keyboard_height_settings">הסר שפה</string>
     <string name="prefs_bottom_offset_portrait_settings">היסט תחתון</string>
-    <string name="keyboard_color">בחר צבע למקלדת</string>
     <string name="pref_use_on_screen_summary">הצג מקלדת על המסך בעת שימוש במקלדת פיזית</string>
     <string name="pref_enable_ime_switch">החלף למקלדות אחרות</string>
     <string name="show_number_row">הצג שורה נפרדת למספרים</string>

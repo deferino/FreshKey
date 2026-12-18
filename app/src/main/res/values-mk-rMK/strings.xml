@@ -43,7 +43,6 @@
     <string name="button_default">"Стандардно"</string>
     <string name="prefs_keyboard_height_settings">Висина на тастатурата</string>
     <string name="prefs_bottom_offset_portrait_settings">Долен офсет</string>
-    <string name="keyboard_color">Постави боја на тастатурата</string>
     <string name="pref_use_on_screen_summary">Прикажи тастатура на екранот додека се користи физичка тастатура</string>
     <string name="pref_enable_ime_switch">Префрли се на друга тастатура</string>
     <string name="show_number_row">Покажи одделен ред со броеви</string>

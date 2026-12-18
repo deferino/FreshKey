@@ -22,9 +22,6 @@
         <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.FreshKey</item>
         <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.FreshKey</item>
         <item name="functionalTextColor">@color/fk_action_glyph</item>
-        <item name="popupPanelBackgroundColor">?attr/fkPopupColor</item>
-        <item name="keyPressedBackgroundColor">@color/fk_mint</item>
-        <item name="keyNormalBackgroundColor">?attr/fkKeyColor</item>
     </style>
     <style name="KeyboardTheme.FreshKey.Dark">
         <item name="fkPanelColor">@color/fk_panel</item>
@@ -75,10 +72,10 @@
         parent="KeyboardView.FreshKey"
     >
         <item name="keyPreviewBackground">@drawable/fk_key_preview</item>
-        <item name="keyPreviewHeight">@dimen/config_key_preview_height_lxx</item>
-        <item name="keyPreviewWidth">@dimen/config_key_preview_width_lxx</item>
-        <item name="keyPreviewOffset">@dimen/config_key_preview_offset_lxx</item>
-        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_lxx</item>
+        <item name="keyPreviewHeight">@dimen/config_key_preview_height</item>
+        <item name="keyPreviewWidth">@dimen/config_key_preview_width</item>
+        <item name="keyPreviewOffset">@dimen/config_key_preview_offset</item>
+        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss</item>
         <item name="languageOnSpacebarTextRatio">@fraction/fk_space_text_ratio</item>
         <item name="languageOnSpacebarTextColor">?attr/fkLanguageColor</item>
         <item name="languageOnSpacebarFinalAlpha">255</item>

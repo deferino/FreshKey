@@ -59,6 +59,7 @@ import com.deferino.freshkey.keyboard.Keyboard;
 import com.deferino.freshkey.keyboard.KeyboardActionListener;
 import com.deferino.freshkey.keyboard.KeyboardId;
 import com.deferino.freshkey.keyboard.KeyboardSwitcher;
+import com.deferino.freshkey.keyboard.KeyboardTheme;
 import com.deferino.freshkey.keyboard.MainKeyboardView;
 import com.deferino.freshkey.ime.common.Constants;
 import com.deferino.freshkey.ime.define.DebugFlags;
@@ -1077,7 +1078,7 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
             }
             final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(this);
             final int keyboardColor = Settings.readCenteredKeyboardEnabled(prefs)
-                    ? Color.TRANSPARENT : Settings.readKeyboardColor(prefs, this);
+                    ? Color.TRANSPARENT : getColor(KeyboardTheme.getKeyboardTheme(prefs).mPanelColorId);
             window.setNavigationBarColor(keyboardColor);
             window.setNavigationBarContrastEnforced(false);
             final int flag = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;

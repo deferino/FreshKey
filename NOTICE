@@ -138,7 +138,6 @@ Copyright (C) 2021 Raimondas Rimkus
     app/src/main/res/menu/remove_language.xml
 
 Copyright (C) 2022 Raimondas Rimkus
-    app/src/main/java/com/deferino/freshkey/ime/settings/ColorDialogPreference.java
     app/src/main/java/com/deferino/freshkey/ime/settings/SeekBarDialogPreference.java
 
 Copyright (C) 2023 Raimondas Rimkus
@@ -182,25 +181,8 @@ Copyright (C) 2025 Raimondas Rimkus
     app/src/main/java/com/deferino/freshkey/keyboard/PointerTracker.java
     app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
     app/src/main/java/com/deferino/freshkey/keyboard/internal/PointerTrackerQueue.java
-    app/src/main/res/drawable/btn_keyboard_key.xml
-    app/src/main/res/drawable/btn_keyboard_key_border.xml
-    app/src/main/res/drawable/btn_keyboard_key_normal_border.xml
-    app/src/main/res/drawable/btn_keyboard_key_popup.xml
-    app/src/main/res/drawable/btn_keyboard_key_pressed_border.xml
-    app/src/main/res/drawable/btn_keyboard_spacebar.xml
-    app/src/main/res/drawable/btn_keyboard_spacebar_normal.xml
-    app/src/main/res/drawable/btn_keyboard_spacebar_pressed.xml
-    app/src/main/res/drawable/keyboard_key_feedback_background.xml
-    app/src/main/res/drawable/keyboard_popup_panel_background.xml
-    app/src/main/res/drawable-v26/ic_launcher.xml
-    app/src/main/res/values/colors.xml
     app/src/main/res/values/icons.xml
     app/src/main/res/values/keyboard-themes.xml
-    app/src/main/res/values/themes-lxx-system-border.xml
-    app/src/main/res/values/themes-lxx-system.xml
-    app/src/main/res/values-night/colors.xml
-    app/src/main/res/values-night-v31/colors.xml
-    app/src/main/res/values-v31/colors.xml
 
 Copyright 2026, Raimondas Rimkus
     app/src/main/res/layout/input_view.xml

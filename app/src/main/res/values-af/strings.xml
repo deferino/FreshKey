@@ -43,7 +43,6 @@
     <string name="button_default">"Verstek"</string>
     <string name="prefs_keyboard_height_settings">Sleutelbordhoogte</string>
     <string name="prefs_bottom_offset_portrait_settings">Onderste verstelling</string>
-    <string name="keyboard_color">Stel persoonlike sleutelbordkleur</string>
     <string name="pref_use_on_screen_summary">Wys skermsleutelbord terwyl fisiese sleutelbord gebruik word</string>
     <string name="pref_enable_ime_switch">Skakel oor na ander sleutelborde</string>
     <string name="show_number_row">Wys aparte nommerry</string>

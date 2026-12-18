@@ -18,7 +18,6 @@
 package com.deferino.freshkey.keyboard;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
@@ -42,11 +41,9 @@ import android.view.ViewOutlineProvider;
 import java.util.HashSet;
 
 import com.deferino.freshkey.R;
-import com.deferino.freshkey.compat.PreferenceManagerCompat;
 import com.deferino.freshkey.keyboard.internal.KeyDrawParams;
 import com.deferino.freshkey.keyboard.internal.KeyVisualAttributes;
 import com.deferino.freshkey.ime.common.Constants;
-import com.deferino.freshkey.ime.settings.Settings;
 import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 import com.deferino.freshkey.ime.utils.TypefaceUtils;
 
@@ -97,10 +94,6 @@ public class KeyboardView extends View {
     private final Drawable mSpacebarBackground;
     private final Rect mKeyBackgroundPadding = new Rect();
     private static final float KET_TEXT_SHADOW_RADIUS_DISABLED = -1.0f;
-    protected int mCustomColor = 0;
-    // Tint of the popups. Transparent for no tint.
-    protected int mPopupTintColor = Color.TRANSPARENT;
-    protected KeyboardTheme mTheme;
 
     // The maximum key label width in the proportion to the key width.
     private static final float MAX_LABEL_RATIO = 0.90f;
@@ -171,7 +164,7 @@ public class KeyboardView extends View {
         mVerticalCorrection = keyboardViewAttr.getDimension(
                 R.styleable.KeyboardView_verticalCorrection, 0.0f);
         mCardBorderPaint.setColor(keyboardViewAttr.getColor(
-                R.styleable.KeyboardView_cardBorderColor, context.getColor(R.color.fk_classic_edge)));
+                R.styleable.KeyboardView_cardBorderColor, 0));
         mActionIconFilter = keyboardViewAttr.hasValue(R.styleable.KeyboardView_actionKeyIconColor)
                 ? new PorterDuffColorFilter(keyboardViewAttr.getColor(
                         R.styleable.KeyboardView_actionKeyIconColor, 0), PorterDuff.Mode.SRC_IN)
@@ -220,12 +213,6 @@ public class KeyboardView extends View {
         final int keyHeight = keyboard.mMostCommonKeyHeight;
         mKeyDrawParams.updateParams(keyHeight, mKeyVisualAttributes);
         mKeyDrawParams.updateParams(keyHeight, keyboard.mKeyVisualAttributes);
-        final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(getContext());
-        mCustomColor = Settings.readKeyboardColor(prefs, getContext());
-        mTheme = Settings.getKeyboardTheme(getContext());
-        // Like the keys, the popups of the FreshKey themes keep their own colour.
-        mPopupTintColor = mTheme.mCustomColorSupport && !mTheme.isFreshKey()
-                ? mCustomColor : Color.TRANSPARENT;
         invalidateAllKeys();
         requestLayout();
     }
@@ -395,15 +382,6 @@ public class KeyboardView extends View {
 
         final Paint paint = mPaint;
         final Drawable background = getBackground();
-        if (background != null && mTheme.mCustomColorSupport) {
-            if (keyboard.getClass() == MoreKeysKeyboard.class) {
-                if (mPopupTintColor != Color.TRANSPARENT) {
-                    background.setColorFilter(mPopupTintColor, PorterDuff.Mode.OVERLAY);
-                }
-            } else {
-                setBackgroundColor(mCustomColor);
-            }
-        }
         // Calculate clip region and set.
         final boolean drawAllKeys = mInvalidateAllKeys || mInvalidatedKeys.isEmpty();
         final boolean isHardwareAccelerated = canvas.isHardwareAccelerated();

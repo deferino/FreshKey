@@ -43,7 +43,6 @@
     <string name="button_default">"Predefinito"</string>
     <string name="prefs_keyboard_height_settings">Altezza tastiera</string>
     <string name="prefs_bottom_offset_portrait_settings">Offset inferiore</string>
-    <string name="keyboard_color">Cambia colore tastiera</string>
     <string name="pref_use_on_screen_summary">Mostra la tastiera sullo schermo mentre usi la tastiera fisica</string>
     <string name="pref_enable_ime_switch">"Passa a un'altra tastiera"</string>
     <string name="show_number_row">Mostra numeri in una riga separata</string>

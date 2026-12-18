@@ -44,7 +44,6 @@
     <string name="button_default">"Προεπιλογή"</string>
     <string name="prefs_keyboard_height_settings">Ύψος πληκτρολογίου</string>
     <string name="prefs_bottom_offset_portrait_settings">Κάτω μετατόπιση</string>
-    <string name="keyboard_color">Ορίστε προσαρμοσμένο χρώμα πληκτρολογίου</string>
     <string name="pref_use_on_screen_summary">Εμφάνιση πληκτρολογίου οθόνης κατά τη χρήση φυσικού πληκτρολογίου</string>
     <string name="pref_enable_ime_switch">Εναλλαγή πληκτρολογίου</string>
     <string name="show_number_row">Εμφάνιση ξεχωριστής σειράς αριθμών</string>

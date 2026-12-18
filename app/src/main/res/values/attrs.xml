@@ -45,9 +45,6 @@
         <attr name="moreKeysKeyboardStyle" format="reference" />
         <!-- MoreKeysKeyboardView style -->
         <attr name="moreKeysKeyboardViewStyle" format="reference" />
-        <attr name="popupPanelBackgroundColor" format="color" />
-        <attr name="keyPressedBackgroundColor" format="color" />
-        <attr name="keyNormalBackgroundColor" format="color" />
     </declare-styleable>
 
     <declare-styleable name="KeyboardView">
@@ -337,12 +334,6 @@
         <!-- This should be aligned with
              {@link com.deferino.freshkey.keyboard.KeyboardTheme#THEME_ID_ICS} etc. -->
         <attr name="keyboardTheme" format="enum|string">
-            <enum name="LXXLightBorder" value="1" />
-            <enum name="LXXDarkBorder" value="2" />
-            <enum name="LXXLight" value="3" />
-            <enum name="LXXDark" value="4" />
-            <enum name="LXXSystem" value="5" />
-            <enum name="LXXSystemBorder" value="6" />
             <enum name="FreshKeyDark" value="7" />
             <enum name="FreshKeyLight" value="8" />
         </attr>

@@ -347,7 +347,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         mOriginCoords[0] += getPaddingLeft();
         mOriginCoords[1] += getPaddingTop();
         mKeyPreviewChoreographer.placeAndShowKeyPreview(key, keyboard.mIconsSet, getKeyDrawParams(),
-                mOriginCoords, mDrawingPreviewPlacerView, isHardwareAccelerated(), mPopupTintColor);
+                mOriginCoords, mDrawingPreviewPlacerView, isHardwareAccelerated());
     }
 
     private void dismissKeyPreviewWithoutDelay(final Key key) {

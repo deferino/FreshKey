@@ -23,7 +23,6 @@ import android.util.Log;
 
 import com.deferino.freshkey.R;
 import com.deferino.freshkey.compat.PreferenceManagerCompat;
-import com.deferino.freshkey.ime.settings.Settings;
 
 public final class KeyboardTheme {
     private static final String TAG = KeyboardTheme.class.getSimpleName();
@@ -32,48 +31,34 @@ public final class KeyboardTheme {
 
     // These should be aligned with Keyboard.themeId and Keyboard.Case.keyboardTheme
     // attributes' values in attrs.xml.
-    public static final int THEME_ID_LIGHT_BORDER = 1;
-    public static final int THEME_ID_DARK_BORDER = 2;
-    public static final int THEME_ID_LIGHT = 3;
-    public static final int THEME_ID_DARK = 4;
-    public static final int THEME_ID_SYSTEM = 5;
-    public static final int THEME_ID_SYSTEM_BORDER = 6;
     public static final int THEME_ID_FRESHKEY_DARK = 7;
     public static final int THEME_ID_FRESHKEY_LIGHT = 8;
     public static final int DEFAULT_THEME_ID = THEME_ID_FRESHKEY_DARK;
 
     /* package private for testing */
     static final KeyboardTheme[] KEYBOARD_THEMES = {
-        new KeyboardTheme(THEME_ID_FRESHKEY_DARK, "FreshKeyDark", R.style.KeyboardTheme_FreshKey_Dark, true),
-        new KeyboardTheme(THEME_ID_FRESHKEY_LIGHT, "FreshKeyLight", R.style.KeyboardTheme_FreshKey_Light, true),
-        new KeyboardTheme(THEME_ID_SYSTEM, "LXXSystem", R.style.KeyboardTheme_LXX_System, false),
-        new KeyboardTheme(THEME_ID_SYSTEM_BORDER, "LXXSystemBorder", R.style.KeyboardTheme_LXX_System_Border, false),
-        new KeyboardTheme(THEME_ID_LIGHT, "LXXLight", R.style.KeyboardTheme_LXX_Light, true),
-        new KeyboardTheme(THEME_ID_DARK, "LXXDark", R.style.KeyboardTheme_LXX_Dark, true),
-        new KeyboardTheme(THEME_ID_LIGHT_BORDER, "LXXLightBorder", R.style.KeyboardTheme_LXX_Light_Border, true),
-        new KeyboardTheme(THEME_ID_DARK_BORDER, "LXXDarkBorder", R.style.KeyboardTheme_LXX_Dark_Border, true),
+        new KeyboardTheme(THEME_ID_FRESHKEY_DARK, "FreshKeyDark", R.style.KeyboardTheme_FreshKey_Dark,
+                R.color.fk_panel),
+        new KeyboardTheme(THEME_ID_FRESHKEY_LIGHT, "FreshKeyLight", R.style.KeyboardTheme_FreshKey_Light,
+                R.color.fk_light_panel),
     };
 
     public final int mThemeId;
     public final int mStyleId;
     public final String mThemeName;
-    public final boolean mCustomColorSupport;
+    public final int mPanelColorId;
 
     // Note: The themeId should be aligned with "themeId" attribute of Keyboard style
-    // in values/themes-<style>.xml.
+    // in values/themes-freshkey.xml.
     private KeyboardTheme(
             final int themeId,
             final String themeName,
             final int styleId,
-            final boolean customColorSupport) {
+            final int panelColorId) {
         mThemeId = themeId;
         mThemeName = themeName;
         mStyleId = styleId;
-        mCustomColorSupport = customColorSupport;
-    }
-
-    public boolean isFreshKey() {
-        return mThemeId == THEME_ID_FRESHKEY_DARK || mThemeId == THEME_ID_FRESHKEY_LIGHT;
+        mPanelColorId = panelColorId;
     }
 
     @Override
@@ -133,7 +118,7 @@ public final class KeyboardTheme {
             Log.w(TAG, "Illegal keyboard theme in preference: " + themeIdString, e);
         }
         // Remove preference that contains unknown or illegal theme id.
-        prefs.edit().remove(KEYBOARD_THEME_KEY).remove(Settings.PREF_KEYBOARD_COLOR).apply();
+        prefs.edit().remove(KEYBOARD_THEME_KEY).apply();
         return getDefaultKeyboardTheme();
     }
 }

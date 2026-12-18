@@ -17,7 +17,6 @@
 
 package com.deferino.freshkey.ime.settings;
 
-import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.os.Bundle;
@@ -46,7 +45,6 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
         setupKeyboardWidthSettings();
         setupKeyboardHeightSettings();
         setupBottomOffsetPortraitSettings();
-        setupKeyboardColorSettings();
     }
 
     @Override
@@ -55,13 +53,6 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
 
         updateGboardTvSwitch();
         ThemeSettingsFragment.updateKeyboardThemeSummary(findPreference(Settings.SCREEN_THEME));
-
-        final Preference colorPreference = findPreference(Settings.PREF_KEYBOARD_COLOR);
-        if (colorPreference.isEnabled()) {
-            final SharedPreferences prefs = getSharedPreferences();
-            final KeyboardTheme theme = KeyboardTheme.getKeyboardTheme(prefs);
-            colorPreference.setEnabled(theme.mCustomColorSupport);
-        }
     }
 
     @Override
@@ -71,9 +62,6 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
         }
         if (KeyboardTheme.KEYBOARD_THEME_KEY.equals(key)) {
             ThemeSettingsFragment.updateKeyboardThemeSummary(findPreference(Settings.SCREEN_THEME));
-
-            final KeyboardTheme theme = KeyboardTheme.getKeyboardTheme(prefs);
-            setPreferenceEnabled(Settings.PREF_KEYBOARD_COLOR, theme.mCustomColorSupport);
         }
     }
 
@@ -95,7 +83,7 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
 
     /**
      * "Gboard TV style" switch: centered compact keyboard, 80% wide, 70% high, number row on,
-     * special characters off. The chosen theme and custom colour are left alone. The switch
+     * special characters off. The chosen theme is left alone. The switch
      * always reflects the real settings: it turns itself off when one of them is changed by hand.
      * Switching it off restores the settings from before, or the standard full-width keyboard
      * when there are none saved.
@@ -387,32 +375,6 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
 
             @Override
             public void feedbackValue(final int value) {}
-        });
-    }
-
-    private void setupKeyboardColorSettings() {
-        final ColorDialogPreference pref = (ColorDialogPreference)findPreference(
-                Settings.PREF_KEYBOARD_COLOR);
-        if (pref == null) {
-            return;
-        }
-        final SharedPreferences prefs = getSharedPreferences();
-        final Context context = this.getActivity().getApplicationContext();
-        pref.setInterface(new ColorDialogPreference.ValueProxy() {
-            @Override
-            public void writeValue(final int value, final String key) {
-                prefs.edit().putInt(key, value).apply();
-            }
-
-            @Override
-            public int readValue(final String key) {
-                return Settings.readKeyboardColor(prefs, context);
-            }
-
-            @Override
-            public void writeDefaultValue(final String key) {
-                Settings.removeKeyboardColor(prefs);
-            }
         });
     }
 }

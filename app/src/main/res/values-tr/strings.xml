@@ -43,7 +43,6 @@
     <string name="button_default">"Varsayılan"</string>
     <string name="prefs_keyboard_height_settings">Klavye yüksekliği</string>
     <string name="prefs_bottom_offset_portrait_settings">Ekran dibinden uzaklık</string>
-    <string name="keyboard_color">Özel klavye rengi ayarla</string>
     <string name="show_special_chars">Özel karakterleri göster</string>
     <string name="show_language_switch_key">Dil değiştirme düğmesini göster</string>
     <string name="pref_use_on_screen">Ekran klavyesini göster</string>

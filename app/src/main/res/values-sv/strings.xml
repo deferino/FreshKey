@@ -43,7 +43,6 @@
     <string name="button_default">"Standard"</string>
     <string name="prefs_keyboard_height_settings">Tangentbordets höjd</string>
     <string name="prefs_bottom_offset_portrait_settings">Bottenförskjutning</string>
-    <string name="keyboard_color">Ange anpassad tangentbordsfärg</string>
     <string name="pref_use_on_screen_summary">Visa skärmtangentbordet när du använder det fysiska tangentbordet</string>
     <string name="pref_enable_ime_switch">Växla till andra tangentbord</string>
     <string name="show_number_row">Visa separat sifferrad</string>

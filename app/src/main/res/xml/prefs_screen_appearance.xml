@@ -39,9 +39,6 @@
         android:summary="@string/centered_floating_summary"
         android:defaultValue="false"
         android:dependency="pref_centered_keyboard" />
-    <com.deferino.freshkey.ime.settings.ColorDialogPreference
-        android:key="pref_keyboard_color"
-        android:title="@string/keyboard_color" />
     <com.deferino.freshkey.ime.settings.SeekBarDialogPreference
         android:key="pref_keyboard_width"
         android:title="@string/prefs_keyboard_width_settings"

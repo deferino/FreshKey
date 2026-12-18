@@ -65,7 +65,4 @@
     <!-- Brand -->
     <color name="fk_white">#FFFFFF</color>
     <color name="fk_icon_background">#071326</color>
-
-    <!-- Card edge of the classic keyboard themes -->
-    <color name="fk_classic_edge">#38FFFFFF</color>
 </resources>

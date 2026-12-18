@@ -43,7 +43,6 @@
     <string name="prefs_key_longpress_timeout_settings">"تأخیر فشار طولانی کلید"</string>
     <string name="button_default">"پیش‌فرض"</string>
     <string name="prefs_keyboard_height_settings">ارتفاع صفحه کلید</string>
-    <string name="keyboard_color">تنظیم رنگ صفحه کلید سفارشی</string>
     <string name="pref_enable_ime_switch">جابجایی به دیگر صفحه‌کلیدها</string>
     <string name="show_number_row">نمایش جداگانه ی شماره ردیف</string>
     <string name="space_swipe">حرکت مکان نما توسط سوایپ کلید فاصله</string>

@@ -97,16 +97,15 @@ public final class KeyPreviewChoreographer {
 
     public void placeAndShowKeyPreview(final Key key, final KeyboardIconsSet iconsSet,
             final KeyDrawParams drawParams, final int[] keyboardOrigin,
-            final ViewGroup placerView, final boolean withAnimation,
-            final int backgroundColor) {
+            final ViewGroup placerView, final boolean withAnimation) {
         final KeyPreviewView keyPreviewView = getKeyPreviewView(key, placerView);
-        placeKeyPreview(key, keyPreviewView, iconsSet, drawParams, keyboardOrigin, backgroundColor);
+        placeKeyPreview(key, keyPreviewView, iconsSet, drawParams, keyboardOrigin);
         showKeyPreview(key, keyPreviewView, withAnimation);
     }
 
     private void placeKeyPreview(final Key key, final KeyPreviewView keyPreviewView,
             final KeyboardIconsSet iconsSet, final KeyDrawParams drawParams,
-            final int[] originCoords, final int backgroundColor) {
+            final int[] originCoords) {
         final int keyWidth = key.getWidth();
         final int keyHeight = key.getHeight();
         final int bottomPadding = keyHeight;
@@ -118,7 +117,7 @@ public final class KeyPreviewChoreographer {
                 Math.round(keyHeight * 2.0f));
 
         keyPreviewView.setPadding(0, 0, 0, bottomPadding);
-        keyPreviewView.setPreviewVisual(key, iconsSet, drawParams, backgroundColor);
+        keyPreviewView.setPreviewVisual(key, iconsSet, drawParams);
         keyPreviewView.measure(
                 View.MeasureSpec.makeMeasureSpec(previewWidth, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(previewHeight, View.MeasureSpec.EXACTLY));
