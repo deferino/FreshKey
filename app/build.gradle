@@ -1,0 +1,48 @@
+apply plugin: 'com.android.application'
+
+// Optional release signing: put keystore.properties (storeFile, storePassword, keyAlias, keyPassword)
+// in the project root. It is git-ignored. Without it the release build is signed with the debug key,
+// which is fine for sideloading on your own TV.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    defaultConfig {
+        applicationId "com.deferino.freshkey"
+        compileSdk 37
+        minSdkVersion 24
+        targetSdkVersion 37
+        versionCode 10
+        versionName "1.0.9"
+    }
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            signingConfig keystorePropsFile.exists() ? signingConfigs.release : signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    namespace 'com.deferino.freshkey'
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+}
+
+dependencies {
+}

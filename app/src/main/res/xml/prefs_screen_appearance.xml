@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2014 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:latin="http://schemas.android.com/apk/res-auto"
+    android:key="screen_appearance"
+    android:title="@string/settings_screen_appearance">
+    <SwitchPreference
+        android:key="pref_gboard_tv_preset"
+        android:title="@string/gboard_tv_style"
+        android:summary="@string/gboard_tv_style_summary"
+        android:persistent="false" />
+    <PreferenceScreen
+        android:fragment="com.deferino.freshkey.ime.settings.ThemeSettingsFragment"
+        android:key="screen_theme"
+        android:title="@string/settings_screen_theme" />
+    <SwitchPreference
+        android:key="pref_centered_keyboard"
+        android:title="@string/centered_keyboard"
+        android:summary="@string/centered_keyboard_summary"
+        android:defaultValue="true" />
+    <SwitchPreference
+        android:key="pref_centered_floating"
+        android:title="@string/centered_floating"
+        android:summary="@string/centered_floating_summary"
+        android:defaultValue="false"
+        android:dependency="pref_centered_keyboard" />
+    <com.deferino.freshkey.ime.settings.ColorDialogPreference
+        android:key="pref_keyboard_color"
+        android:title="@string/keyboard_color" />
+    <com.deferino.freshkey.ime.settings.SeekBarDialogPreference
+        android:key="pref_keyboard_width"
+        android:title="@string/prefs_keyboard_width_settings"
+        android:dependency="pref_centered_keyboard"
+        latin:minValue="@integer/config_min_keyboard_width"
+        latin:maxValue="@integer/config_max_keyboard_width"
+        latin:stepValue="@integer/config_keyboard_width_step" />
+    <com.deferino.freshkey.ime.settings.SeekBarDialogPreference
+        android:key="pref_keyboard_height"
+        android:title="@string/prefs_keyboard_height_settings"
+        latin:minValue="@integer/config_min_keyboar_height"
+        latin:maxValue="@integer/config_max_keyboar_height"
+        latin:stepValue="@integer/config_keyboar_height_step" />
+    <com.deferino.freshkey.ime.settings.SeekBarDialogPreference
+        android:key="pref_bottom_offset_portrait"
+        android:title="@string/prefs_bottom_offset_portrait_settings"
+        latin:minValue="@integer/config_min_bottom_offset_portrait"
+        latin:maxValue="@integer/config_max_bottom_offset_portrait"
+        latin:stepValue="@integer/config_bottom_offset_step" />
+</PreferenceScreen>

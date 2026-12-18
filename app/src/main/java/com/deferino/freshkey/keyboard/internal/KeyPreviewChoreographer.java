@@ -1,0 +1,176 @@
+/*
+ * Copyright (C) 2014 The Android Open Source Project
+ * Modified for FreshKey. See NOTICE for the list of copyright holders.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.deferino.freshkey.keyboard.internal;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+
+import java.util.ArrayDeque;
+import java.util.HashMap;
+
+import com.deferino.freshkey.keyboard.Key;
+import com.deferino.freshkey.ime.common.CoordinateUtils;
+import com.deferino.freshkey.ime.utils.ViewLayoutUtils;
+
+/**
+ * This class controls pop up key previews. This class decides:
+ * - what kind of key previews should be shown.
+ * - where key previews should be placed.
+ * - how key previews should be shown and dismissed.
+ */
+public final class KeyPreviewChoreographer {
+    // Free {@link KeyPreviewView} pool that can be used for key preview.
+    private final ArrayDeque<KeyPreviewView> mFreeKeyPreviewViews = new ArrayDeque<>();
+    // Map from {@link Key} to {@link KeyPreviewView} that is currently being displayed as key
+    // preview.
+    private final HashMap<Key,KeyPreviewView> mShowingKeyPreviewViews = new HashMap<>();
+
+    private final KeyPreviewDrawParams mParams;
+
+    public KeyPreviewChoreographer(final KeyPreviewDrawParams params) {
+        mParams = params;
+    }
+
+    public KeyPreviewView getKeyPreviewView(final Key key, final ViewGroup placerView) {
+        KeyPreviewView keyPreviewView = mShowingKeyPreviewViews.remove(key);
+        if (keyPreviewView != null) {
+            keyPreviewView.setScaleX(1);
+            keyPreviewView.setScaleY(1);
+            return keyPreviewView;
+        }
+        keyPreviewView = mFreeKeyPreviewViews.poll();
+        if (keyPreviewView != null) {
+            keyPreviewView.setScaleX(1);
+            keyPreviewView.setScaleY(1);
+            return keyPreviewView;
+        }
+        final Context context = placerView.getContext();
+        keyPreviewView = new KeyPreviewView(context, null /* attrs */);
+        keyPreviewView.setBackgroundResource(mParams.mPreviewBackgroundResId);
+        placerView.addView(keyPreviewView, ViewLayoutUtils.newLayoutParam(placerView, 0, 0));
+        return keyPreviewView;
+    }
+
+    public void dismissKeyPreview(final Key key, final boolean withAnimation) {
+        if (key == null) {
+            return;
+        }
+        final KeyPreviewView keyPreviewView = mShowingKeyPreviewViews.get(key);
+        if (keyPreviewView == null) {
+            return;
+        }
+        final Object tag = keyPreviewView.getTag();
+        if (withAnimation) {
+            if (tag instanceof KeyPreviewAnimators) {
+                final KeyPreviewAnimators animators = (KeyPreviewAnimators)tag;
+                animators.startDismiss();
+                return;
+            }
+        }
+        // Dismiss preview without animation.
+        mShowingKeyPreviewViews.remove(key);
+        if (tag instanceof Animator) {
+            ((Animator)tag).cancel();
+        }
+        keyPreviewView.setTag(null);
+        keyPreviewView.setVisibility(View.INVISIBLE);
+        mFreeKeyPreviewViews.add(keyPreviewView);
+    }
+
+    public void placeAndShowKeyPreview(final Key key, final KeyboardIconsSet iconsSet,
+            final KeyDrawParams drawParams, final int[] keyboardOrigin,
+            final ViewGroup placerView, final boolean withAnimation,
+            final int backgroundColor) {
+        final KeyPreviewView keyPreviewView = getKeyPreviewView(key, placerView);
+        placeKeyPreview(key, keyPreviewView, iconsSet, drawParams, keyboardOrigin, backgroundColor);
+        showKeyPreview(key, keyPreviewView, withAnimation);
+    }
+
+    private void placeKeyPreview(final Key key, final KeyPreviewView keyPreviewView,
+            final KeyboardIconsSet iconsSet, final KeyDrawParams drawParams,
+            final int[] originCoords, final int backgroundColor) {
+        final int keyWidth = key.getWidth();
+        final int keyHeight = key.getHeight();
+        final int bottomPadding = keyHeight;
+        final int visibleHeight = Math.round(keyHeight * 1.15f);
+        final int previewHeight = visibleHeight + bottomPadding;
+        final int previewOffset = bottomPadding;
+        final int previewWidth = Math.min(
+                Math.round(keyWidth * 1.16f),
+                Math.round(keyHeight * 2.0f));
+
+        keyPreviewView.setPadding(0, 0, 0, bottomPadding);
+        keyPreviewView.setPreviewVisual(key, iconsSet, drawParams, backgroundColor);
+        keyPreviewView.measure(
+                View.MeasureSpec.makeMeasureSpec(previewWidth, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(previewHeight, View.MeasureSpec.EXACTLY));
+        mParams.setGeometry(keyPreviewView, previewWidth, previewHeight, previewOffset);
+        // The key preview is horizontally aligned with the center of the visible part of the
+        // parent key.
+        final int previewX = key.getX() - (previewWidth - keyWidth) / 2
+                + CoordinateUtils.x(originCoords);
+        // The key preview is placed vertically above the top edge of the parent key with an
+        // offset so that its bottom aligns with the bottom of the parent key.
+        final int previewY = key.getY() - previewHeight + previewOffset
+                + CoordinateUtils.y(originCoords);
+
+        ViewLayoutUtils.placeViewAt(
+                keyPreviewView, previewX, previewY, previewWidth, previewHeight);
+    }
+
+    void showKeyPreview(final Key key, final KeyPreviewView keyPreviewView,
+            final boolean withAnimation) {
+        if (!withAnimation) {
+            keyPreviewView.setVisibility(View.VISIBLE);
+            mShowingKeyPreviewViews.put(key, keyPreviewView);
+            return;
+        }
+
+        // Show preview with animation.
+        final Animator dismissAnimator = createDismissAnimator(key, keyPreviewView);
+        final KeyPreviewAnimators animators = new KeyPreviewAnimators(dismissAnimator);
+        keyPreviewView.setTag(animators);
+        showKeyPreview(key, keyPreviewView, false /* withAnimation */);
+    }
+
+    private Animator createDismissAnimator(final Key key, final KeyPreviewView keyPreviewView) {
+        final Animator dismissAnimator = mParams.createDismissAnimator(keyPreviewView);
+        dismissAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(final Animator animator) {
+                dismissKeyPreview(key, false /* withAnimation */);
+            }
+        });
+        return dismissAnimator;
+    }
+
+    private static class KeyPreviewAnimators extends AnimatorListenerAdapter {
+        private final Animator mDismissAnimator;
+
+        public KeyPreviewAnimators(final Animator dismissAnimator) {
+            mDismissAnimator = dismissAnimator;
+        }
+
+        public void startDismiss() {
+            mDismissAnimator.start();
+        }
+    }
+}

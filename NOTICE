@@ -1,0 +1,274 @@
+FreshKey
+Copyright 2026 FreshKey Contributors
+
+Licensed under the Apache License, Version 2.0. The full text is in the LICENSE file.
+
+Origin
+------
+FreshKey is a modified version of Simple Keyboard by Raimondas Rimkus (rkkr) and contributors
+(https://github.com/rkkr/simple-keyboard), through its Android TV fork Simple Keyboard TV
+(https://github.com/deferino/SimpleKeyboardTV). Simple Keyboard is based on the LatinIME keyboard of
+The Android Open Source Project
+(https://android.googlesource.com/platform/packages/inputmethods/LatinIME/).
+
+FreshKey is not affiliated with or endorsed by any of these projects.
+
+Changes
+-------
+The files were changed for FreshKey in 2026: new application identity, package and class names, visual
+design, fonts, icons and settings screens. The file names below are the current ones; the Java files
+were moved from the package of the original project to com.deferino.freshkey.
+
+Fonts
+-----
+DM Sans, Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts),
+SIL Open Font License 1.1. The full text is in licenses/DM-Sans-OFL.txt.
+
+Copyright notices
+-----------------
+These notices were moved here word for word from the headers of the listed files. Notices of The Android
+Open Source Project are still in the files themselves.
+
+Copyright (C) 2025 Camille019
+    app/src/main/java/com/deferino/freshkey/ime/inputlogic/InputLogic.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypeLocaleUtils.java
+
+Copyright (C) 2019 Emmanuel
+    app/src/main/java/com/deferino/freshkey/ime/FreshKeyService.java
+    app/src/main/java/com/deferino/freshkey/ime/RichInputConnection.java
+    app/src/main/java/com/deferino/freshkey/ime/inputlogic/InputLogic.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardActionListener.java
+    app/src/main/java/com/deferino/freshkey/keyboard/PointerTracker.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
+
+Copyright (C) 2025 GoodOldAbe
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypeLocaleUtils.java
+
+Copyright (C) 2021 HanefiAcar
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypeLocaleUtils.java
+
+Copyright (C) 2021 Luis
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
+
+Copyright (C) 2021 Maarten Trompper
+    app/src/main/java/com/deferino/freshkey/ime/FreshKeyService.java
+
+Copyright (C) 2022 Md Rasel Hossain
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypeLocaleUtils.java
+
+Copyright (C) 2023 Md. Rifat Hasan Jihan
+    app/src/main/java/com/deferino/freshkey/ime/inputlogic/InputLogic.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypeLocaleUtils.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
+
+Copyright (C) 2019 Micha LaQua
+    app/src/main/java/com/deferino/freshkey/ime/FreshKeyService.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/Settings.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SettingsValues.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/ResourceUtils.java
+
+Copyright (C) 2018 Raimondas
+    app/src/main/java/com/deferino/freshkey/ime/common/Constants.java
+
+Copyright (C) 2017 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/ime/InputAttributes.java
+    app/src/main/java/com/deferino/freshkey/ime/SystemBroadcastReceiver.java
+    app/src/main/java/com/deferino/freshkey/ime/define/DebugFlags.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/InputMethodSettingsImpl.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/RadioButtonPreference.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/ApplicationUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/CapsModeUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/DialogUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/FragmentUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/InputTypeUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/TypefaceUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/XmlParseUtils.java
+    app/src/main/java/com/deferino/freshkey/keyboard/MoreKeysDetector.java
+    app/src/main/java/com/deferino/freshkey/keyboard/MoreKeysPanel.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/BogusMoveEventDetector.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/DrawingPreviewPlacerView.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/ModifierKeyState.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/NonDistinctMultitouchHelper.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/ShiftKeyState.java
+
+Copyright (C) 2018 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/compat/EditorInfoCompatUtils.java
+    app/src/main/java/com/deferino/freshkey/event/InputTransaction.java
+    app/src/main/java/com/deferino/freshkey/ime/InputView.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SpacingAndPunctuations.java
+    app/src/main/java/com/deferino/freshkey/keyboard/MoreKeysKeyboardView.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardCodesSet.java
+
+Copyright (C) 2019 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/event/Event.java
+    app/src/main/java/com/deferino/freshkey/ime/common/CollectionUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/common/CoordinateUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/common/LocaleUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/LeakGuardHandlerWrapper.java
+    app/src/main/java/com/deferino/freshkey/keyboard/Keyboard.java
+    app/src/main/java/com/deferino/freshkey/keyboard/ProximityInfo.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/DrawingProxy.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyDrawParams.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeySpecParser.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyStyle.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyStylesSet.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyVisualAttributes.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardIconsSet.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/MoreKeySpec.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/UniqueKeysCache.java
+
+Copyright (C) 2020 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/compat/PreferenceManagerCompat.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/InputMethodSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SubScreenFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/ThemeSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/LanguageOnSpacebarUtils.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyDetector.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyPreviewChoreographer.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyPreviewDrawParams.java
+
+Copyright (C) 2021 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/compat/MenuItemIconColorCompat.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/LanguagesSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/keyboard/MoreKeysKeyboard.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/AlphabetShiftState.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardParams.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardRow.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsSet.java
+    app/src/main/res/menu/remove_language.xml
+
+Copyright (C) 2022 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/ime/settings/ColorDialogPreference.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SeekBarDialogPreference.java
+
+Copyright (C) 2023 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/ime/common/Constants.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SingleLanguageSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/keyboard/Key.java
+
+Copyright (C) 2024 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/ime/utils/ResourceUtils.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardId.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardLayoutSet.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardTheme.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyPreviewView.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardBuilder.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardState.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/TimerHandler.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/TimerProxy.java
+
+Copyright (C) 2025 Raimondas Rimkus
+    app/src/main/java/com/deferino/freshkey/ime/AudioAndHapticFeedbackManager.java
+    app/src/main/java/com/deferino/freshkey/ime/FreshKeyService.java
+    app/src/main/java/com/deferino/freshkey/ime/RichInputConnection.java
+    app/src/main/java/com/deferino/freshkey/ime/RichInputMethodManager.java
+    app/src/main/java/com/deferino/freshkey/ime/common/StringUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/inputlogic/InputLogic.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/AppearanceSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/KeyPressSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/PreferencesSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/Settings.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SettingsActivity.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SettingsValues.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/LocaleResourceUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/RecapitalizeStatus.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypeLocaleUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/ViewLayoutUtils.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardActionListener.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardSwitcher.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardView.java
+    app/src/main/java/com/deferino/freshkey/keyboard/MainKeyboardView.java
+    app/src/main/java/com/deferino/freshkey/keyboard/PointerTracker.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/PointerTrackerQueue.java
+    app/src/main/res/drawable/btn_keyboard_key.xml
+    app/src/main/res/drawable/btn_keyboard_key_border.xml
+    app/src/main/res/drawable/btn_keyboard_key_normal_border.xml
+    app/src/main/res/drawable/btn_keyboard_key_popup.xml
+    app/src/main/res/drawable/btn_keyboard_key_pressed_border.xml
+    app/src/main/res/drawable/btn_keyboard_spacebar.xml
+    app/src/main/res/drawable/btn_keyboard_spacebar_normal.xml
+    app/src/main/res/drawable/btn_keyboard_spacebar_pressed.xml
+    app/src/main/res/drawable/keyboard_key_feedback_background.xml
+    app/src/main/res/drawable/keyboard_popup_panel_background.xml
+    app/src/main/res/drawable-v26/ic_launcher.xml
+    app/src/main/res/values/colors.xml
+    app/src/main/res/values/icons.xml
+    app/src/main/res/values/keyboard-themes.xml
+    app/src/main/res/values/themes-lxx-system-border.xml
+    app/src/main/res/values/themes-lxx-system.xml
+    app/src/main/res/values-night/colors.xml
+    app/src/main/res/values-night-v31/colors.xml
+    app/src/main/res/values-v31/colors.xml
+
+Copyright 2026, Raimondas Rimkus
+    app/src/main/res/layout/input_view.xml
+    app/src/main/res/layout-v28/input_view.xml
+
+Copyright (C) 2018 Saadat Mateen
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
+
+Copyright (C) 2025 Shunnuo
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypeLocaleUtils.java
+
+Copyright (C) 2020 dioraman
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
+
+Copyright (C) 2023 soshial
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
+
+Copyright (C) 2020 wittmane
+    app/src/main/java/com/deferino/freshkey/ime/utils/CapsModeUtils.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyDetector.java
+    app/src/main/java/com/deferino/freshkey/keyboard/Keyboard.java
+    app/src/main/java/com/deferino/freshkey/keyboard/MoreKeysDetector.java
+    app/src/main/java/com/deferino/freshkey/keyboard/MoreKeysKeyboard.java
+    app/src/main/java/com/deferino/freshkey/keyboard/ProximityInfo.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/BogusMoveEventDetector.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyPreviewChoreographer.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardRow.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/MoreKeySpec.java
+
+Copyright (C) 2021 wittmane
+    app/src/main/java/com/deferino/freshkey/ime/FreshKeyService.java
+    app/src/main/java/com/deferino/freshkey/ime/RichInputMethodManager.java
+    app/src/main/java/com/deferino/freshkey/ime/Subtype.java
+    app/src/main/java/com/deferino/freshkey/ime/common/Constants.java
+    app/src/main/java/com/deferino/freshkey/ime/common/LocaleUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/inputlogic/InputLogic.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/InputMethodSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/InputMethodSettingsImpl.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/KeyPressSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/LanguagesSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/PreferencesSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SettingsActivity.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SingleLanguageSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/FragmentUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/LanguageOnSpacebarUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/LocaleResourceUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypeLocaleUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/SubtypePreferenceUtils.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/XmlParseUtils.java
+    app/src/main/java/com/deferino/freshkey/keyboard/Key.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardView.java
+    app/src/main/java/com/deferino/freshkey/keyboard/MainKeyboardView.java
+    app/src/main/java/com/deferino/freshkey/keyboard/PointerTracker.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyStylesSet.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardCodesSet.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardParams.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardState.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsSet.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardTextsTable.java
+
+Copyright (C) 2024 wittmane
+    app/src/main/java/com/deferino/freshkey/ime/RichInputConnection.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/AppearanceSettingsFragment.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/Settings.java
+    app/src/main/java/com/deferino/freshkey/ime/settings/SettingsValues.java
+    app/src/main/java/com/deferino/freshkey/ime/utils/ResourceUtils.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardId.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardLayoutSet.java
+    app/src/main/java/com/deferino/freshkey/keyboard/KeyboardSwitcher.java
+    app/src/main/java/com/deferino/freshkey/keyboard/internal/KeyboardBuilder.java
