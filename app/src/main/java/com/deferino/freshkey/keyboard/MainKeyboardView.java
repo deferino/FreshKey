@@ -23,9 +23,9 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Paint.Align;
+import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -73,6 +73,10 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     private final float mLanguageOnSpacebarTextRatio;
     private float mLanguageOnSpacebarTextSize;
     private final int mLanguageOnSpacebarTextColor;
+    // Leaf before the language name, or null. Its sizes are in the proportion to the key height.
+    private final Drawable mSpacebarLeaf;
+    private final float mSpacebarLeafRatio;
+    private final float mSpacebarLeafGapRatio;
     // The minimum x-scale to fit the language name on spacebar.
     private static final float MINIMUM_XSCALE_OF_LANGUAGE_NAME = 0.8f;
 
@@ -144,7 +148,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
 
         final int backgroundDimAlpha = mainKeyboardViewAttr.getInt(
                 R.styleable.MainKeyboardView_backgroundDimAlpha, 0);
-        mBackgroundDimAlphaPaint.setColor(Color.BLACK);
+        mBackgroundDimAlphaPaint.setColor(context.getColor(R.color.fk_base));
         mBackgroundDimAlphaPaint.setAlpha(backgroundDimAlpha);
         mLanguageOnSpacebarTextRatio = mainKeyboardViewAttr.getFraction(
                 R.styleable.MainKeyboardView_languageOnSpacebarTextRatio, 1, 1, 1.0f);
@@ -153,6 +157,9 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         mLanguageOnSpacebarFinalAlpha = mainKeyboardViewAttr.getInt(
                 R.styleable.MainKeyboardView_languageOnSpacebarFinalAlpha,
                 Constants.Color.ALPHA_OPAQUE);
+        mSpacebarLeaf = mainKeyboardViewAttr.getDrawable(R.styleable.MainKeyboardView_spacebarLeaf);
+        mSpacebarLeafRatio = getResources().getFraction(R.fraction.fk_space_leaf_ratio, 1, 1);
+        mSpacebarLeafGapRatio = getResources().getFraction(R.fraction.fk_space_leaf_gap_ratio, 1, 1);
         final int altCodeKeyWhileTypingFadeoutAnimatorResId = mainKeyboardViewAttr.getResourceId(
                 R.styleable.MainKeyboardView_altCodeKeyWhileTypingFadeoutAnimator, 0);
         final int altCodeKeyWhileTypingFadeinAnimatorResId = mainKeyboardViewAttr.getResourceId(
@@ -339,9 +346,8 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         getLocationInWindow(mOriginCoords);
         mOriginCoords[0] += getPaddingLeft();
         mOriginCoords[1] += getPaddingTop();
-        final int backgroundColor = mTheme.mCustomColorSupport ? mCustomColor : Color.TRANSPARENT;
         mKeyPreviewChoreographer.placeAndShowKeyPreview(key, keyboard.mIconsSet, getKeyDrawParams(),
-                mOriginCoords, mDrawingPreviewPlacerView, isHardwareAccelerated(), backgroundColor);
+                mOriginCoords, mDrawingPreviewPlacerView, isHardwareAccelerated(), mPopupTintColor);
     }
 
     private void dismissKeyPreviewWithoutDelay(final Key key) {
@@ -457,6 +463,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         // Dismiss sliding key input preview that may be being showed.
         panel.showInParent(mDrawingPreviewPlacerView);
         mMoreKeysPanel = panel;
+        invalidateKey(getFocusedKey());
     }
 
     public boolean isShowingMoreKeysPanel() {
@@ -473,6 +480,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         if (isShowingMoreKeysPanel()) {
             mMoreKeysPanel.removeFromParent();
             mMoreKeysPanel = null;
+            invalidateKey(getFocusedKey());
         }
     }
 
@@ -683,9 +691,10 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         super.onDrawKeyTopVisuals(key, canvas, paint, params);
         final int code = key.getCode();
         if (code == Constants.CODE_SPACE) {
-            // If more than one language is enabled in current input method
+            // If more than one language is enabled in current input method, or the theme has a leaf.
+            // The space key of the number layouts has an icon instead.
             final RichInputMethodManager imm = RichInputMethodManager.getInstance();
-            if (imm.hasMultipleEnabledSubtypes()) {
+            if (imm.hasMultipleEnabledSubtypes() || hasLeaf(key)) {
                 drawLanguageOnSpacebar(key, canvas, paint);
             }
         }
@@ -729,24 +738,62 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         return "";
     }
 
+    @Override
+    protected boolean isHighlighted(final Key key) {
+        // While the long-press popup is open, the focus is in the popup.
+        return super.isHighlighted(key) && !isShowingMoreKeysPanel();
+    }
+
+    private boolean hasLeaf(final Key key) {
+        final Keyboard keyboard = getKeyboard();
+        return mSpacebarLeaf != null && keyboard != null
+                && keyboard.mIconsSet.getIconDrawable(key.getIconId()) == null;
+    }
+
     private void drawLanguageOnSpacebar(final Key key, final Canvas canvas, final Paint paint) {
         final Keyboard keyboard = getKeyboard();
         if (keyboard == null) {
             return;
         }
-        final int width = key.getWidth();
         final int height = key.getHeight();
+        final boolean highlighted = isHighlighted(key);
+        final boolean hasLeaf = hasLeaf(key);
+        int leafWidth = 0;
+        int leafHeight = 0;
+        int leafSpace = 0;
+        if (hasLeaf) {
+            leafHeight = Math.round(height * mSpacebarLeafRatio);
+            leafWidth = Math.round((float) leafHeight * mSpacebarLeaf.getIntrinsicWidth()
+                    / mSpacebarLeaf.getIntrinsicHeight());
+            leafSpace = leafWidth + Math.round(height * mSpacebarLeafGapRatio);
+        }
+        final int width = key.getWidth() - leafSpace;
         paint.setTextAlign(Align.CENTER);
         paint.setTypeface(FreshKeyFonts.regular());
         paint.setTextSize(mLanguageOnSpacebarTextSize);
         final String language = layoutLanguageOnSpacebar(paint, keyboard.mId.mSubtype, width);
+        // The leaf and the name are centered together.
+        float centerX = key.getWidth() / 2;
+        if (hasLeaf) {
+            final float textWidth = language.isEmpty() ? 0.0f
+                    : TypefaceUtils.getStringWidth(language, paint);
+            final float contentWidth = language.isEmpty() ? leafWidth : leafSpace + textWidth;
+            final int leafX = Math.round((key.getWidth() - contentWidth) / 2);
+            centerX = leafX + leafSpace + textWidth / 2;
+            mSpacebarLeaf.setColorFilter(highlighted ? mFocusIconFilter : null);
+            drawIcon(canvas, mSpacebarLeaf, leafX, (height - leafHeight) / 2, leafWidth, leafHeight);
+        }
         // Draw language text with shadow
         final float descent = paint.descent();
         final float textHeight = -paint.ascent() + descent;
         final float baseline = height / 2 + textHeight / 2;
-        paint.setColor(mLanguageOnSpacebarTextColor);
-        paint.setAlpha(mLanguageOnSpacebarFinalAlpha);
-        canvas.drawText(language, width / 2, baseline - descent, paint);
+        if (highlighted) {
+            paint.setColor(mFocusTextColor);
+        } else {
+            paint.setColor(mLanguageOnSpacebarTextColor);
+            paint.setAlpha(mLanguageOnSpacebarFinalAlpha);
+        }
+        canvas.drawText(language, centerX, baseline - descent, paint);
         paint.clearShadowLayer();
         paint.setTextScaleX(1.0f);
     }

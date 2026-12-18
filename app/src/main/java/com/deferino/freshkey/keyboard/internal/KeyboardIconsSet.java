@@ -53,6 +53,8 @@ public final class KeyboardIconsSet {
     public static final String NAME_LANGUAGE_SWITCH_KEY = "language_switch_key";
     public static final String NAME_ZWNJ_KEY = "zwnj_key";
     public static final String NAME_ZWJ_KEY = "zwj_key";
+    public static final String NAME_LEFT_KEY = "left_key";
+    public static final String NAME_RIGHT_KEY = "right_key";
 
     private static final SparseIntArray ATTR_ID_TO_ICON_ID = new SparseIntArray();
 
@@ -80,6 +82,8 @@ public final class KeyboardIconsSet {
         NAME_LANGUAGE_SWITCH_KEY,         R.drawable.sym_keyboard_language_switch,
         NAME_ZWNJ_KEY,                    R.drawable.sym_keyboard_zwnj,
         NAME_ZWJ_KEY,                     R.drawable.sym_keyboard_zwj,
+        NAME_LEFT_KEY,                    R.drawable.sym_keyboard_left,
+        NAME_RIGHT_KEY,                   R.drawable.sym_keyboard_right,
     };
 
     private static final int NUM_ICONS = NAMES_AND_ATTR_IDS.length / 2;

@@ -29,8 +29,13 @@
 
     <!-- Keys -->
     <dimen name="fk_key_radius">6dp</dimen>
+    <dimen name="fk_popup_radius">11dp</dimen>
+    <dimen name="fk_popup_padding">5dp</dimen>
+    <dimen name="fk_preview_width">45dp</dimen>
+    <dimen name="fk_preview_height">5dp</dimen>
+    <dimen name="fk_preview_padding_bottom">60dp</dimen>
     <dimen name="fk_focus_growth">1dp</dimen>
-    <dimen name="fk_halo_blur">8dp</dimen>
+    <dimen name="fk_halo_extent">8dp</dimen>
     <fraction name="fk_focus_text_scale">105%</fraction>
     <fraction name="fk_key_label_ratio">47%</fraction>
     <fraction name="fk_key_icon_ratio">60%</fraction>

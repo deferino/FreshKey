@@ -156,13 +156,13 @@
         latin:parentStyle="baseForLayoutSwitchKeyStyle" />
     <key-style
         latin:styleName="cursorLeftKeyStyle"
-        latin:keySpec="&#x25C0;|!code/key_left"
+        latin:keySpec="!icon/left_key|!code/key_left"
         latin:keyLabelFlags="preserveCase|followFunctionalTextColor"
         latin:keyActionFlags="isRepeatable|noKeyPreview"
         latin:backgroundType="functional" />
     <key-style
         latin:styleName="cursorRightKeyStyle"
-        latin:keySpec="&#x25B6;|!code/key_right"
+        latin:keySpec="!icon/right_key|!code/key_right"
         latin:keyLabelFlags="preserveCase|followFunctionalTextColor"
         latin:keyActionFlags="isRepeatable|noKeyPreview"
         latin:backgroundType="functional" />

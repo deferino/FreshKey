@@ -51,6 +51,10 @@
              {@link android.graphics.drawable.StateListDrawable}, with the following possible
              states: normal, pressed. -->
         <attr name="spacebarBackground" format="reference" />
+        <!-- Edge of the centered keyboard panel. -->
+        <attr name="cardBorderColor" format="color" />
+        <!-- Icon of the confirm key. The other function keys use functionalTextColor. -->
+        <attr name="actionKeyIconColor" format="color" />
         <attr name="keyHintLetterPadding" format="dimension" />
         <!-- Bottom padding of popup hint letter to the edge of the key.-->
         <attr name="keyShiftedLetterHintPadding" format="dimension" />
@@ -65,6 +69,8 @@
         <!-- Size of the text for spacebar language label, in the proportion of key height. -->
         <attr name="languageOnSpacebarTextRatio" format="fraction" />
         <attr name="languageOnSpacebarTextColor" format="color" />
+        <!-- Drawn before the language name. If set, the name is always shown. -->
+        <attr name="spacebarLeaf" format="reference" />
         <!-- Fadeout animator for spacebar language label. -->
         <attr name="languageOnSpacebarFinalAlpha" format="integer" />
         <!-- Fadeout and fadein animator for altCodeWhileTyping keys. -->
@@ -324,6 +330,7 @@
             <enum name="LXXDark" value="4" />
             <enum name="LXXSystem" value="5" />
             <enum name="LXXSystemBorder" value="6" />
+            <enum name="FreshKey" value="7" />
         </attr>
         <!-- This should be aligned with
              {@link com.deferino.freshkey.keyboard.KeyboardId#MODE_TEXT} etc. -->

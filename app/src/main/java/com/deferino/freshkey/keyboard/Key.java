@@ -139,6 +139,7 @@ public class Key implements Comparable<Key> {
     private final int mBackgroundType;
     public static final int BACKGROUND_TYPE_NORMAL = 1;
     public static final int BACKGROUND_TYPE_FUNCTIONAL = 2;
+    public static final int BACKGROUND_TYPE_ACTION = 5;
     public static final int BACKGROUND_TYPE_SPACEBAR = 6;
 
     private final int mActionFlags;
@@ -813,6 +814,15 @@ public class Key implements Comparable<Key> {
      */
     public void onReleased() {
         mPressed = false;
+    }
+
+    public boolean isPressed() {
+        return mPressed;
+    }
+
+    /** Whether this is the confirm key: Done, Go, Search... */
+    public boolean isActionKey() {
+        return mBackgroundType == BACKGROUND_TYPE_ACTION;
     }
 
     /**
