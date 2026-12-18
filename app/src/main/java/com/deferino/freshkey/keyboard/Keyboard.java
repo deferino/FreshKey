@@ -77,6 +77,10 @@ public class Keyboard {
 
     /** The grid of the minimal TV style, or null. */
     public final MinimalKeyLayout.Grid mMinimalGrid;
+
+    /** The confirm key when it is on the right of the rows, in the minimal TV style, or null. */
+    public final Key mSideKey;
+
     public final List<Key> mAltCodeKeysWhileTyping;
     public final KeyboardIconsSet mIconsSet;
 
@@ -99,6 +103,7 @@ public class Keyboard {
         mSortedKeys = Collections.unmodifiableList(new ArrayList<>(params.mSortedKeys));
         mShiftKeys = Collections.unmodifiableList(params.mShiftKeys);
         mMinimalGrid = params.mMinimalGrid;
+        mSideKey = params.mSideKey;
         mAltCodeKeysWhileTyping = Collections.unmodifiableList(params.mAltCodeKeysWhileTyping);
         mIconsSet = params.mIconsSet;
 

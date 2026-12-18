@@ -105,6 +105,12 @@ public final class DpadNavigator {
                 return currentRow.get(nextCol);
             }
             case KeyEvent.KEYCODE_DPAD_RIGHT: {
+                final Key sideKey = keyboard.mSideKey;
+                if (sideKey != null && currentKey != sideKey
+                        && currentColIdx == currentRow.size() - 1) {
+                    // Minimal TV style: the confirm key is next to the end of every row.
+                    return sideKey;
+                }
                 final int nextCol = (currentColIdx + 1) % currentRow.size();
                 return currentRow.get(nextCol);
             }

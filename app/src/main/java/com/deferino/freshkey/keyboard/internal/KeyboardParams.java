@@ -73,6 +73,9 @@ public class KeyboardParams {
     /** The grid of the minimal TV style, or null. */
     public MinimalKeyLayout.Grid mMinimalGrid;
 
+    /** The confirm key when it is on the right of the rows, in the minimal TV style, or null. */
+    public Key mSideKey;
+
     public int mMostCommonKeyHeight = 0;
     public int mMostCommonKeyWidth = 0;
 

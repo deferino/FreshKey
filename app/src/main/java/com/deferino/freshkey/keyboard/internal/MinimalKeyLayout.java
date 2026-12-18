@@ -214,9 +214,11 @@ public final class MinimalKeyLayout {
         place(space, lastRow, startColumn, endColumn - startColumn);
 
         if (confirm != null) {
-            mKeys.add(moveToRow(confirm, mRowCount / 2,
+            final Key sideKey = moveToRow(confirm, mRowCount / 2,
                     mGridLeft + (columns + CONFIRM_KEY_DISTANCE) * mCellWidth,
-                    CONFIRM_KEY_WIDTH * mCellWidth).asConfirmKey(mParams.mId.mConfirmLabel));
+                    CONFIRM_KEY_WIDTH * mCellWidth).asConfirmKey(mParams.mId.mConfirmLabel);
+            mKeys.add(sideKey);
+            mParams.mSideKey = sideKey;
         }
         mParams.mMinimalGrid =
                 new Grid(mRowCount, columns, mFirstRowY, mRowDistance, mKeyHeight, mGap);
