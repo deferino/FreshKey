@@ -1,7 +1,15 @@
 # FreshKey
 
+<p align="center">
+  <img src="images/banner.webp" alt="FreshKey" width="420">
+</p>
+
 A light on-screen keyboard for Android TV that you drive with the remote's D-pad.
 No ads, no tracking, and no permissions at all (not even Internet).
+
+<p align="center">
+  <img src="images/keyboard.webp" alt="Keyboard on a TV screen" width="640">
+</p>
 
 ## Features
 
@@ -15,6 +23,7 @@ Added for TV:
 - Adjustable keyboard width, height and distance from the bottom edge. The defaults give a compact TV look out of the box: centered, 80% wide, 70% high, with the number row on. Sizes are relative to the screen, so it looks about the same on every TV. The "Modern TV style" switch in Appearance turns this look on or off in one press, whatever theme you use. Switching it off brings back your previous settings
 - Shows up in the TV launcher (Leanback) with its own icon and banner
 - Settings screen designed for TV: dark two-pane layout, large text, clear D-pad focus, safe-area margins
+- Its own FreshKey theme, used by default, next to the light, dark and bordered themes
 
 Also included:
 
@@ -23,6 +32,10 @@ Also included:
 - 48 layout definitions and many translations, including Turkish
 
 Not included, and not planned: emoji, GIFs, spell checking, swipe typing, voice input.
+
+<p align="center">
+  <img src="images/settings.webp" alt="Settings screen" width="640">
+</p>
 
 ## Copy and Paste keys
 
@@ -42,6 +55,25 @@ Smart selection handling, while text is highlighted by the Copy key:
 - The left and right arrow keys collapse the highlight to its start or end, so you can move the cursor freely.
 
 The comma and period keys are still available on the ?123 symbols layout, and in the Paste long-press popup.
+
+## Compared with Gboard on TV
+
+Measured with adb (`dumpsys meminfo`, `ps`, `top`). FreshKey: release build on a TV with Android 11. Gboard:
+earlier measurements from the original project. Numbers differ by device, Android version and Gboard version.
+
+| Metric | Gboard TV | FreshKey |
+| --- | --- | --- |
+| APK size | 24.1 MB | 0.78 MB |
+| RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
+| RAM, keyboard open (total PSS) | ~63-68 MB | ~29 MB (with its own settings screen open behind it) |
+| Threads, idle | 59-60 | 16 |
+| CPU, idle | 0-1% | 0% |
+| Permissions / network | Internet and microphone | None, fully offline |
+
+Gboard does a lot more (word prediction, dictionaries, voice, emoji, GIFs, cloud features), so this compares
+size and resource use, not features. FreshKey only types text.
+
+Gboard is a trademark of Google LLC. FreshKey is not affiliated with Google.
 
 ## Install
 
