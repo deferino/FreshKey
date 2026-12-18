@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 FreshKey Contributors
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1890"
+    android:viewportHeight="1890">
+    <group android:translateX="318" android:translateY="318">
+        <path android:fillColor="@color/fk_mint" android:fillType="evenOdd"
+            android:pathData="M 288 467 H 755 C 745 572 808 631 907 631 H 955 C 1011 631 1056 676 1056 732 V 887 C 1056 944 1011 990 954 990 H 290 C 234 990 188 945 188 888 L 185 570 C 185 513 231 467 288 467 Z M 288 530 H 356 C 372.016 530 385 542.984 385 559 V 619 C 385 635.016 372.016 648 356 648 H 288 C 271.984 648 259 635.016 259 619 V 559 C 259 542.984 271.984 530 288 530 Z M 454 530 H 524 C 540.016 530 553 542.984 553 559 V 619 C 553 635.016 540.016 648 524 648 H 454 C 437.984 648 425 635.016 425 619 V 559 C 425 542.984 437.984 530 454 530 Z M 624 530 H 693 C 709.016 530 722 542.984 722 559 V 619 C 722 635.016 709.016 648 693 648 H 624 C 607.984 648 595 635.016 595 619 V 559 C 595 542.984 607.984 530 624 530 Z M 267 686 H 336 C 352.016 686 365 698.984 365 715 V 777 C 365 793.016 352.016 806 336 806 H 267 C 250.984 806 238 793.016 238 777 V 715 C 238 698.984 250.984 686 267 686 Z M 427 686 H 496 C 512.016 686 525 698.984 525 715 V 777 C 525 793.016 512.016 806 496 806 H 427 C 410.984 806 398 793.016 398 777 V 715 C 398 698.984 410.984 686 427 686 Z M 586 686 H 655 C 671.016 686 684 698.984 684 715 V 777 C 684 793.016 671.016 806 655 806 H 586 C 569.984 806 557 793.016 557 777 V 715 C 557 698.984 569.984 686 586 686 Z M 746 686 H 814 C 830.016 686 843 698.984 843 715 V 777 C 843 793.016 830.016 806 814 806 H 746 C 729.984 806 717 793.016 717 777 V 715 C 717 698.984 729.984 686 746 686 Z M 905 686 H 973 C 989.016 686 1002 698.984 1002 715 V 777 C 1002 793.016 989.016 806 973 806 H 905 C 888.984 806 876 793.016 876 777 V 715 C 876 698.984 888.984 686 905 686 Z M 385.5 846 H 853.5 C 878.077 846 898 865.923 898 890.5 V 890.5 C 898 915.077 878.077 935 853.5 935 H 385.5 C 360.923 935 341 915.077 341 890.5 V 890.5 C 341 865.923 360.923 846 385.5 846 Z" />
+        <path android:fillColor="@color/fk_lime" android:pathData="M 1069 267 C 1029 301 912 288 836 369 C 777 431 774 520 805 571 C 825 491 894 414 985 384 C 891 442 821 540 829 614 C 854 586 908 585 958 552 C 1048 496 1075 376 1069 267 Z" />
+    </group>
+</vector>
