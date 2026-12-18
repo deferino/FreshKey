@@ -63,9 +63,9 @@ earlier measurements from the original project. Numbers differ by device, Androi
 
 | Metric | Gboard TV | FreshKey |
 | --- | --- | --- |
-| APK size | 24.1 MB | 0.78 MB |
+| APK size | 24.1 MB | 0.77 MB |
 | RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
-| RAM, keyboard open (total PSS) | ~63-68 MB | ~29 MB (with its own settings screen open behind it) |
+| RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it) |
 | Threads, idle | 59-60 | 16 |
 | CPU, idle | 0-1% | 0% |
 | Permissions / network | Internet and microphone | None, fully offline |

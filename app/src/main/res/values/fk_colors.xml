@@ -35,6 +35,7 @@
     <color name="fk_mint">#3EF6C5</color>
     <color name="fk_on_mint">#042535</color>
     <color name="fk_on_mint_secondary">#105355</color>
+    <color name="fk_on_mint_disabled">#99042535</color>
     <color name="fk_halo">#403EF6C5</color>
     <color name="fk_row_halo">#1C3EF6C5</color>
     <color name="fk_mint_inactive">#8C3EF6C5</color>

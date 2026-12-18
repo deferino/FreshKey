@@ -2,7 +2,7 @@
 <!-- Settings UI for TV: dark, two-pane, D-pad focus. Resources only, no extra libraries. -->
 <resources>
     <style name="TvSettingsTheme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@drawable/fk_settings_window</item>
+        <item name="android:windowBackground">@color/fk_screen</item>
         <item name="android:colorBackground">@color/fk_base</item>
         <item name="android:colorAccent">@color/fk_mint</item>
         <item name="android:colorControlActivated">@color/fk_mint</item>
