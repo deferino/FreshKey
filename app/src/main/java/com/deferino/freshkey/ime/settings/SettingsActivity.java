@@ -24,6 +24,7 @@ import android.content.DialogInterface;
 import android.app.Fragment;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
@@ -48,10 +49,11 @@ public class SettingsActivity extends PreferenceActivity {
 
     private TextView mHeaderTitle;
     private TextView mHeaderDescription;
+    private TextView mHeaderNote;
 
     /**
-     * Wraps the platform preference layout in the TV layout: a header panel on the left (screen
-     * title, description, version) and the preference list on the right.
+     * Wraps the platform preference layout in the TV layout: a header panel on the left (logo,
+     * description, version) and the screen title and the preference list on the right.
      */
     private void setupTvLayout() {
         final ViewGroup content = (ViewGroup) findViewById(android.R.id.content);
@@ -72,6 +74,7 @@ public class SettingsActivity extends PreferenceActivity {
         }
         mHeaderTitle = (TextView) root.findViewById(R.id.tv_header_title);
         mHeaderDescription = (TextView) root.findViewById(R.id.tv_header_description);
+        mHeaderNote = (TextView) root.findViewById(R.id.tv_header_note);
         try {
             final String version = getPackageManager()
                     .getPackageInfo(getPackageName(), 0).versionName;
@@ -91,12 +94,12 @@ public class SettingsActivity extends PreferenceActivity {
         final View listView = view.findViewById(android.R.id.list);
         if (listView instanceof ListView) {
             final ListView list = (ListView) listView;
-            final float density = view.getResources().getDisplayMetrics().density;
-            list.setSelector(R.drawable.tv_row_focus);
+            final Resources res = view.getResources();
+            list.setSelector(R.drawable.fk_row_focus);
             list.setDrawSelectorOnTop(false);
             list.setDivider(null);
-            list.setDividerHeight(Math.round(4 * density));
-            list.setPadding(0, Math.round(28 * density), 0, Math.round(16 * density));
+            list.setDividerHeight(res.getDimensionPixelSize(R.dimen.fk_row_gap));
+            list.setPadding(0, 0, 0, res.getDimensionPixelSize(R.dimen.fk_list_bottom));
             list.setClipToPadding(false);
             list.setVerticalScrollBarEnabled(false);
             list.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -111,6 +114,9 @@ public class SettingsActivity extends PreferenceActivity {
                 } else {
                     activity.mHeaderDescription.setText(null);
                 }
+                // The second line of the description is only for the main screen.
+                activity.mHeaderNote.setText(descriptionResId == R.string.tv_desc_main
+                        ? activity.getText(R.string.tv_desc_main_note) : null);
             }
         }
     }
@@ -145,7 +151,15 @@ public class SettingsActivity extends PreferenceActivity {
             });
             builder.setCancelable(false);
 
-            builder.create().show();
+            final AlertDialog dialog = builder.create();
+            dialog.show();
+            final TextView message = (TextView) dialog.findViewById(android.R.id.message);
+            if (message != null) {
+                message.setTypeface(FreshKeyFonts.regular());
+                message.setPadding(message.getPaddingLeft(), message.getPaddingTop(),
+                        message.getPaddingRight(), getResources().getDimensionPixelSize(
+                                R.dimen.fk_dialog_content_margin));
+            }
         }
     }
 

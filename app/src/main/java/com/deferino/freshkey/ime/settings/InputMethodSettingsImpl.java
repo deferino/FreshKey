@@ -51,7 +51,8 @@ import com.deferino.freshkey.ime.RichInputMethodManager;
 
         mSubtypeEnablerPreference = new Preference(context);
         mSubtypeEnablerPreference.setTitle(R.string.select_language);
-        mSubtypeEnablerPreference.setIcon(R.drawable.ic_tv_language);
+        mSubtypeEnablerPreference.setIcon(R.drawable.fk_ic_globe);
+        mSubtypeEnablerPreference.setWidgetLayoutResource(R.layout.tv_preference_chevron);
         mSubtypeEnablerPreference.setFragment(LanguagesSettingsFragment.class.getName());
         mSubtypeEnablerPreference.setEnabled(!restrictionKeys.contains(Settings.PREF_ENABLED_SUBTYPES));
         prefScreen.addPreference(mSubtypeEnablerPreference);

@@ -23,32 +23,32 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp">
+        android:layout_margin="@dimen/fk_dialog_content_margin">
     <LinearLayout
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
-        android:layout_margin="10dp">
+        android:layout_margin="@dimen/fk_dialog_content_margin">
         <TextView android:id="@+id/seek_bar_dialog_value"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAlignment="center"
-            android:textSize="24sp"/>
+            android:textSize="@dimen/fk_value_text"/>
     </LinearLayout>
     <SeekBar
         android:id="@+id/seek_bar_dialog_bar_red"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp"/>
+        android:layout_margin="@dimen/fk_dialog_content_margin"/>
     <SeekBar
         android:id="@+id/seek_bar_dialog_bar_green"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp"/>
+        android:layout_margin="@dimen/fk_dialog_content_margin"/>
     <SeekBar
         android:id="@+id/seek_bar_dialog_bar_blue"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp"/>
+        android:layout_margin="@dimen/fk_dialog_content_margin"/>
 </LinearLayout>

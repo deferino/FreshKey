@@ -20,31 +20,39 @@
         android:fragment="com.deferino.freshkey.ime.settings.PreferencesSettingsFragment"
         android:title="@string/settings_screen_preferences"
         android:summary="@string/tv_desc_preferences"
-        android:icon="@drawable/ic_tv_tune"
+        android:icon="@drawable/fk_ic_prefs"
         android:key="screen_preferences" />
     <PreferenceScreen
         android:fragment="com.deferino.freshkey.ime.settings.KeyPressSettingsFragment"
         android:title="@string/settings_screen_key_press"
         android:summary="@string/tv_desc_key_press"
-        android:icon="@drawable/ic_tv_keypress"
+        android:icon="@drawable/fk_ic_touch"
         android:key="screen_key_press" />
     <PreferenceScreen
         android:fragment="com.deferino.freshkey.ime.settings.AppearanceSettingsFragment"
         android:title="@string/settings_screen_appearance"
         android:summary="@string/tv_desc_appearance"
-        android:icon="@drawable/ic_tv_palette"
+        android:icon="@drawable/fk_ic_palette"
         android:key="screen_appearance" />
     <Preference
         android:title="@string/test_keyboard"
         android:summary="@string/tv_desc_test_keyboard"
-        android:icon="@drawable/ic_tv_edit"
+        android:icon="@drawable/fk_ic_keyboard"
+        android:widgetLayout="@layout/tv_preference_chevron"
         android:key="test_keyboard" />
     <Preference
+        android:layout="@layout/tv_preference_divider"
+        android:selectable="false" />
+    <Preference
         android:title="@string/privacy_policy"
-        android:icon="@drawable/ic_tv_lock"
+        android:icon="@drawable/fk_ic_lock"
+        android:layout="@layout/tv_preference_legal"
+        android:widgetLayout="@layout/tv_preference_chevron"
         android:key="privacy_policy" />
     <Preference
         android:title="@string/license"
-        android:icon="@drawable/ic_tv_document"
+        android:icon="@drawable/fk_ic_license"
+        android:layout="@layout/tv_preference_legal"
+        android:widgetLayout="@layout/tv_preference_chevron"
         android:key="license" />
 </PreferenceScreen>

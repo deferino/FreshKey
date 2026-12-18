@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings UI for TV: dark, two-pane, D-pad focus. Resources only, no extra libraries. -->
 <resources>
-    <color name="tv_bg">#0E1419</color>
-    <color name="tv_surface">#1A242C</color>
-    <color name="tv_accent">#4FC3F7</color>
-    <color name="tv_focus_fill">#213746</color>
-    <color name="tv_header_title">#FFFFFFFF</color>
-    <color name="tv_header_text">#99FFFFFF</color>
-    <color name="tv_header_hint">#61FFFFFF</color>
-
     <style name="TvSettingsTheme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/tv_bg</item>
-        <item name="android:colorBackground">@color/tv_bg</item>
-        <item name="android:colorAccent">@color/tv_accent</item>
-        <item name="android:colorControlActivated">@color/tv_accent</item>
-        <item name="android:statusBarColor">@color/tv_bg</item>
-        <item name="android:navigationBarColor">@color/tv_bg</item>
+        <item name="android:windowBackground">@drawable/fk_settings_window</item>
+        <item name="android:colorBackground">@color/fk_base</item>
+        <item name="android:colorAccent">@color/fk_mint</item>
+        <item name="android:colorControlActivated">@color/fk_mint</item>
+        <item name="android:textColorPrimary">@color/fk_text</item>
+        <item name="android:textColorSecondary">@color/fk_muted</item>
+        <item name="android:fontFamily">@font/fk_sans</item>
+        <item name="android:statusBarColor">@color/fk_base</item>
+        <item name="android:navigationBarColor">@color/fk_base</item>
         <item name="android:alertDialogTheme">@style/TvSettingsDialog</item>
         <item name="android:preferenceStyle">@style/TvPreference</item>
         <item name="android:preferenceScreenStyle">@style/TvPreference.Screen</item>
@@ -28,7 +23,9 @@
     <style name="TvPreference">
         <item name="android:layout">@layout/tv_preference</item>
     </style>
-    <style name="TvPreference.Screen" />
+    <style name="TvPreference.Screen">
+        <item name="android:widgetLayout">@layout/tv_preference_chevron</item>
+    </style>
     <style name="TvPreference.Switch">
         <item name="android:widgetLayout">@layout/tv_preference_switch</item>
     </style>
@@ -43,14 +40,50 @@
     </style>
 
     <style name="TvSettingsDialog" parent="@android:style/Theme.Material.Dialog.Alert">
-        <item name="android:colorAccent">@color/tv_accent</item>
-        <item name="android:colorControlActivated">@color/tv_accent</item>
-        <item name="android:windowBackground">@drawable/tv_dialog_bg</item>
+        <item name="android:colorAccent">@color/fk_mint</item>
+        <item name="android:colorControlActivated">@color/fk_mint</item>
+        <item name="android:textColorPrimary">@color/fk_text</item>
+        <item name="android:textColorSecondary">@color/fk_muted</item>
+        <item name="android:textColorHighlight">@color/fk_halo</item>
+        <item name="android:fontFamily">@font/fk_sans</item>
+        <item name="android:windowBackground">@drawable/fk_dialog_bg</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:backgroundDimAmount">0.84</item>
+        <item name="android:windowTitleStyle">@style/TvDialogTitle</item>
         <item name="android:buttonBarButtonStyle">@style/TvDialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/TvDialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/TvDialogButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/TvDialogButton</item>
+        <item name="android:seekBarStyle">@style/TvSeekBar</item>
+    </style>
+    <style name="TvDialogTitle">
+        <item name="android:fontFamily">@font/fk_sans</item>
+        <item name="android:textColor">@color/fk_text</item>
+        <item name="android:textSize">@dimen/fk_dialog_title</item>
+        <item name="android:letterSpacing">@dimen/fk_spacing_dialog_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
     </style>
     <style name="TvDialogButton" parent="@android:style/Widget.Material.Button.Borderless.Colored">
-        <item name="android:background">@drawable/tv_button_bg</item>
-        <item name="android:textColor">@color/tv_text_primary</item>
-        <item name="android:minWidth">88dp</item>
+        <item name="android:background">@drawable/fk_button_bg</item>
+        <item name="android:fontFamily">@font/fk_sans</item>
+        <item name="android:textColor">@color/fk_cancel_ink</item>
+        <item name="android:textSize">@dimen/fk_button_text</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/fk_button_height</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/fk_button_padding</item>
+        <item name="android:paddingEnd">@dimen/fk_button_padding</item>
+        <item name="android:layout_marginStart">@dimen/fk_dialog_gap</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="TvSeekBar" parent="@android:style/Widget.Material.SeekBar">
+        <item name="android:progressTint">@color/fk_mint</item>
+        <item name="android:progressBackgroundTint">@color/fk_muted</item>
+        <item name="android:thumbTint">@color/fk_mint</item>
     </style>
 </resources>

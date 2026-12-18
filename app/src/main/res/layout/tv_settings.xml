@@ -1,45 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings window: header panel on the left, the preference list on the right. The side and
-     top/bottom padding keeps everything inside the TV overscan safe area. -->
+<!-- Copyright (C) 2026 FreshKey Contributors
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:baselineAligned="false"
     android:orientation="horizontal"
-    android:paddingStart="48dp"
-    android:paddingEnd="48dp"
-    android:paddingTop="27dp"
-    android:paddingBottom="27dp">
+    android:paddingStart="@dimen/fk_screen_start"
+    android:paddingEnd="@dimen/fk_screen_end">
     <LinearLayout
         android:id="@+id/tv_header"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="2"
+        android:layout_weight="@integer/fk_header_weight"
         android:orientation="vertical"
-        android:paddingEnd="40dp"
-        android:paddingTop="28dp">
+        android:paddingTop="@dimen/fk_logo_top"
+        android:paddingEnd="@dimen/fk_header_text_end"
+        android:paddingBottom="@dimen/fk_version_bottom">
         <ImageView
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_launcher" />
-        <TextView
-            android:id="@+id/tv_header_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:fontFamily="sans-serif-light"
-            android:maxLines="2"
-            android:textColor="@color/tv_header_title"
-            android:textSize="34sp" />
+            android:layout_width="@dimen/fk_logo_width"
+            android:layout_height="@dimen/fk_logo_height"
+            android:contentDescription="@string/freshkey_name"
+            android:scaleType="fitStart"
+            android:src="@drawable/fk_logo" />
         <TextView
             android:id="@+id/tv_header_description"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:lineSpacingMultiplier="1.15"
-            android:textColor="@color/tv_header_text"
-            android:textSize="16sp" />
+            android:layout_marginTop="@dimen/fk_description_top"
+            android:letterSpacing="@dimen/fk_spacing_text"
+            android:lineSpacingExtra="@dimen/fk_body_line_extra"
+            android:textColor="@color/fk_text"
+            android:textSize="@dimen/fk_body_text" />
+        <TextView
+            android:id="@+id/tv_header_note"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fk_note_top"
+            android:letterSpacing="@dimen/fk_spacing_text"
+            android:lineSpacingExtra="@dimen/fk_body_line_extra"
+            android:textColor="@color/fk_muted"
+            android:textSize="@dimen/fk_body_text" />
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -48,12 +61,31 @@
             android:id="@+id/tv_header_version"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/tv_header_hint"
-            android:textSize="13sp" />
+            android:textColor="@color/fk_version"
+            android:textSize="@dimen/fk_version_text" />
     </LinearLayout>
-    <FrameLayout
-        android:id="@+id/tv_content"
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="3" />
+        android:layout_weight="@integer/fk_content_weight"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/fk_menu_title_top">
+        <TextView
+            android:id="@+id/tv_header_title"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fk_menu_title_height"
+            android:ellipsize="end"
+            android:letterSpacing="@dimen/fk_spacing_menu_title"
+            android:paddingStart="@dimen/fk_menu_title_start"
+            android:paddingEnd="@dimen/fk_menu_title_start"
+            android:singleLine="true"
+            android:textColor="@color/fk_text"
+            android:textSize="@dimen/fk_menu_title"
+            android:textStyle="bold" />
+        <FrameLayout
+            android:id="@+id/tv_content"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
 </LinearLayout>

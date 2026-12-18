@@ -22,7 +22,6 @@
     <color name="fk_field">#061429</color>
     <color name="fk_edge">#29405C</color>
     <color name="fk_divider">#20324A</color>
-    <color name="fk_overlay">#D6000818</color>
 
     <!-- Text -->
     <color name="fk_text">#F5F9FF</color>
@@ -36,6 +35,8 @@
     <color name="fk_on_mint">#042535</color>
     <color name="fk_on_mint_secondary">#105355</color>
     <color name="fk_halo">#403EF6C5</color>
+    <color name="fk_row_halo">#1C3EF6C5</color>
+    <color name="fk_mint_inactive">#8C3EF6C5</color>
     <color name="fk_lime">#B4FA5A</color>
 
     <!-- Keys -->

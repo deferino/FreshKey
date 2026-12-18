@@ -132,7 +132,9 @@
     <string name="prefs_keyboard_width_settings">Keyboard width</string>
     <string name="gboard_tv_style">Modern TV style</string>
     <string name="gboard_tv_style_summary">Compact centered keyboard with a number row. Turning it off brings back your previous settings</string>
-    <string name="tv_desc_main">A lightweight keyboard made for the TV remote. No ads, no tracking, no permissions.</string>
+    <string name="tv_settings_title">Settings</string>
+    <string name="tv_desc_main">A lightweight keyboard for the TV remote.</string>
+    <string name="tv_desc_main_note">No ads, no tracking, no permissions.</string>
     <string name="tv_desc_languages">Choose the languages and layouts you type with.</string>
     <string name="tv_desc_language_layouts">Turn on the layouts you want to use for this language.</string>
     <string name="tv_desc_preferences">Typing behaviour and which keys are shown</string>

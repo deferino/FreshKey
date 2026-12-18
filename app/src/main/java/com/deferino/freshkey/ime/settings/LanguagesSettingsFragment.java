@@ -350,13 +350,15 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
         // the builder's context carries the dialog theme, so the buttons look like dialog buttons
         final Context context = builder.getContext();
         final DisplayMetrics metrics = context.getResources().getDisplayMetrics();
-        final int gap = (int) (8 * metrics.density);
+        final int gap = context.getResources().getDimensionPixelSize(R.dimen.fk_dialog_gap);
 
         final ListView listView = new ListView(context);
         listView.setId(View.generateViewId());
         listView.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
         listView.setAdapter(new ArrayAdapter<CharSequence>(context,
-                android.R.layout.simple_list_item_multiple_choice, names));
+                R.layout.tv_choice_item, names));
+        listView.setSelector(R.drawable.fk_row_bg);
+        listView.setDivider(null);
 
         final Button positiveButton = createDialogButton(context, positiveButtonRes);
         positiveButton.setId(View.generateViewId());
@@ -371,10 +373,11 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
         final LinearLayout buttons = new LinearLayout(context);
         buttons.setOrientation(LinearLayout.VERTICAL);
         buttons.setGravity(Gravity.CENTER_VERTICAL);
-        buttons.addView(positiveButton, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        buttons.addView(negativeButton, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        final LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        buttonParams.setMargins(gap, gap, gap, gap);
+        buttons.addView(positiveButton, buttonParams);
+        buttons.addView(negativeButton, buttonParams);
 
         final LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.HORIZONTAL);
@@ -432,7 +435,8 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
     private static Button createDialogButton(final Context context, final int textRes) {
         final Button button = new Button(context, null, android.R.attr.buttonBarButtonStyle);
         button.setText(textRes);
-        button.setMinWidth((int) (112 * context.getResources().getDisplayMetrics().density));
+        button.setMinWidth(context.getResources().getDimensionPixelSize(
+                R.dimen.fk_button_column_width));
         return button;
     }
 
@@ -467,6 +471,7 @@ public final class LanguagesSettingsFragment extends PreferenceFragment {
 
             setTitle(LocaleResourceUtils.getLocaleDisplayNameInSystemLocale(localeString));
             setFragment(SingleLanguageSettingsFragment.class.getName());
+            setWidgetLayoutResource(R.layout.tv_preference_chevron);
         }
 
         @Override

@@ -27,6 +27,7 @@ import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceScreen;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
@@ -78,7 +79,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
     @Override
     public void onViewCreated(final View view, final Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        SettingsActivity.setupScreen(this, view, getString(R.string.freshkey_name),
+        SettingsActivity.setupScreen(this, view, getString(R.string.tv_settings_title),
                 R.string.tv_desc_main);
     }
 
@@ -87,19 +88,32 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
         if (context == null) {
             return;
         }
-        final EditText editText = new EditText(context);
+        final AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        // The builder's context carries the dialog theme.
+        final View content = LayoutInflater.from(builder.getContext())
+                .inflate(R.layout.tv_test_dialog, null);
+        final EditText editText = (EditText) content.findViewById(R.id.tv_test_input);
         editText.setSingleLine(true);
         editText.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_ACTION_DONE);
-        final AlertDialog dialog = new AlertDialog.Builder(context)
-                .setTitle(R.string.test_keyboard)
-                .setView(editText)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
+        final AlertDialog dialog = builder.setView(content).create();
+        content.findViewById(R.id.tv_test_cancel).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(final View view) {
+                dialog.dismiss();
+            }
+        });
         if (dialog.getWindow() != null) {
             dialog.getWindow().setSoftInputMode(
                     WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
         }
         dialog.show();
+        if (dialog.getWindow() != null) {
+            final Resources res = getResources();
+            final int width = res.getDimensionPixelSize(R.dimen.fk_test_dialog_width)
+                    + 2 * res.getDimensionPixelSize(R.dimen.fk_dialog_inset);
+            dialog.getWindow().setLayout(Math.min(width, res.getDisplayMetrics().widthPixels),
+                    WindowManager.LayoutParams.WRAP_CONTENT);
+        }
         editText.requestFocus();
         editText.postDelayed(new Runnable() {
             @Override

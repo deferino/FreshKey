@@ -50,7 +50,8 @@
             android:name=".ime.settings.SettingsActivity"
             android:label="@string/freshkey_name"
             android:exported="true"
-            android:theme="@style/platformSettingsTheme">
+            android:theme="@style/platformSettingsTheme"
+            android:windowSoftInputMode="adjustNothing">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
