@@ -19,10 +19,11 @@ package com.deferino.freshkey.keyboard.internal;
 
 import android.graphics.Typeface;
 
+import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 import com.deferino.freshkey.ime.utils.ResourceUtils;
 
 public final class KeyDrawParams {
-    public Typeface mTypeface = Typeface.DEFAULT;
+    public Typeface mTypeface = FreshKeyFonts.regular();
 
     public int mLetterSize;
     public int mLabelSize;

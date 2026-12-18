@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 FreshKey Contributors
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<!-- Every colour of the FreshKey design lives here. -->
+<resources>
+    <!-- Surfaces -->
+    <color name="fk_base">#020E23</color>
+    <color name="fk_panel">#0E1D32</color>
+    <color name="fk_dialog">#101F35</color>
+    <color name="fk_field">#061429</color>
+    <color name="fk_edge">#29405C</color>
+    <color name="fk_divider">#20324A</color>
+    <color name="fk_overlay">#D6000818</color>
+
+    <!-- Text -->
+    <color name="fk_text">#F5F9FF</color>
+    <color name="fk_muted">#ACBBCF</color>
+    <color name="fk_chevron">#8198B6</color>
+    <color name="fk_version">#D6ECFF</color>
+    <color name="fk_disabled">#66ACBBCF</color>
+
+    <!-- Focus and accents -->
+    <color name="fk_mint">#3EF6C5</color>
+    <color name="fk_on_mint">#042535</color>
+    <color name="fk_on_mint_secondary">#105355</color>
+    <color name="fk_halo">#403EF6C5</color>
+    <color name="fk_lime">#B4FA5A</color>
+
+    <!-- Keys -->
+    <color name="fk_key">#223650</color>
+    <color name="fk_action">#193E4C</color>
+    <color name="fk_action_glyph">#85F7DC</color>
+    <color name="fk_done">#145C56</color>
+    <color name="fk_on_done">#79FFDB</color>
+    <color name="fk_on_space">#BACEDF</color>
+
+    <!-- Dialog buttons -->
+    <color name="fk_cancel">#20344F</color>
+    <color name="fk_on_cancel">#D0DEEF</color>
+
+    <!-- Brand -->
+    <color name="fk_white">#FFFFFF</color>
+    <color name="fk_icon_background">#071326</color>
+
+    <!-- Card edge of the classic keyboard themes -->
+    <color name="fk_classic_edge">#38FFFFFF</color>
+</resources>

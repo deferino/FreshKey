@@ -74,7 +74,11 @@ public final class TypefaceUtils {
         final int labelSize = (int)paint.getTextSize();
         final Typeface face = paint.getTypeface();
         final int codePointOffset = referenceChar << 15;
-        if (face == Typeface.DEFAULT) {
+        if (face == FreshKeyFonts.regular()) {
+            return codePointOffset + labelSize + 0x3000;
+        } else if (face == FreshKeyFonts.bold()) {
+            return codePointOffset + labelSize + 0x4000;
+        } else if (face == Typeface.DEFAULT) {
             return codePointOffset + labelSize;
         } else if (face == Typeface.DEFAULT_BOLD) {
             return codePointOffset + labelSize + 0x1000;

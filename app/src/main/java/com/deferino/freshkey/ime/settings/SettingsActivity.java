@@ -40,6 +40,7 @@ import android.view.inputmethod.InputMethodManager;
 
 import com.deferino.freshkey.R;
 import com.deferino.freshkey.ime.utils.FragmentUtils;
+import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 
 public class SettingsActivity extends PreferenceActivity {
     private static final String DEFAULT_FRAGMENT = SettingsFragment.class.getName();
@@ -166,6 +167,7 @@ public class SettingsActivity extends PreferenceActivity {
 
     @Override
     protected void onCreate(final Bundle savedState) {
+        FreshKeyFonts.init(this);
         super.onCreate(savedState);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

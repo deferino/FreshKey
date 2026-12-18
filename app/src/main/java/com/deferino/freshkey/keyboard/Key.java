@@ -37,6 +37,7 @@ import com.deferino.freshkey.keyboard.internal.KeyboardRow;
 import com.deferino.freshkey.keyboard.internal.MoreKeySpec;
 import com.deferino.freshkey.ime.common.Constants;
 import com.deferino.freshkey.ime.common.StringUtils;
+import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 
 import static com.deferino.freshkey.ime.common.Constants.CODE_OUTPUT_TEXT;
 import static com.deferino.freshkey.ime.common.Constants.CODE_SHIFT;
@@ -541,9 +542,13 @@ public class Key implements Comparable<Key> {
     }
 
     public final Typeface selectTypeface(final KeyDrawParams params) {
+        if ((mLabelFlags & LABEL_FLAGS_FOLLOW_FUNCTIONAL_TEXT_COLOR) != 0) {
+            // The labels of the layout switch keys ("?123", "ABC") are bold.
+            return FreshKeyFonts.bold();
+        }
         switch (mLabelFlags & LABEL_FLAGS_FONT_MASK) {
         case LABEL_FLAGS_FONT_NORMAL:
-            return Typeface.DEFAULT;
+            return FreshKeyFonts.regular();
         case LABEL_FLAGS_FONT_MONO_SPACE:
             return Typeface.MONOSPACE;
         case LABEL_FLAGS_FONT_DEFAULT:
@@ -616,7 +621,7 @@ public class Key implements Comparable<Key> {
         if (previewHasLetterSize()) {
             return selectTypeface(params);
         }
-        return Typeface.DEFAULT_BOLD;
+        return FreshKeyFonts.bold();
     }
 
     public final boolean isAlignHintLabelToBottom(final int defaultFlags) {

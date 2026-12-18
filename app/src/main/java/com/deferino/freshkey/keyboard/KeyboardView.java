@@ -29,7 +29,6 @@ import android.graphics.Paint.Align;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
@@ -44,6 +43,7 @@ import com.deferino.freshkey.keyboard.internal.KeyDrawParams;
 import com.deferino.freshkey.keyboard.internal.KeyVisualAttributes;
 import com.deferino.freshkey.ime.common.Constants;
 import com.deferino.freshkey.ime.settings.Settings;
+import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 import com.deferino.freshkey.ime.utils.TypefaceUtils;
 
 /**
@@ -523,7 +523,7 @@ public class KeyboardView extends View {
             paint.setTextSize(key.selectHintTextSize(params));
             paint.setColor(key.selectHintTextColor(params));
             // TODO: Should add a way to specify type face for hint letters
-            paint.setTypeface(Typeface.DEFAULT_BOLD);
+            paint.setTypeface(FreshKeyFonts.bold());
             blendAlpha(paint, params.mAnimAlpha);
             final float labelCharHeight = TypefaceUtils.getReferenceCharHeight(paint);
             final float labelCharWidth = TypefaceUtils.getReferenceCharWidth(paint);

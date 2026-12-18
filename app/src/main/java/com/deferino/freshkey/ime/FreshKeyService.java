@@ -67,6 +67,7 @@ import com.deferino.freshkey.ime.settings.Settings;
 import com.deferino.freshkey.ime.settings.SettingsActivity;
 import com.deferino.freshkey.ime.settings.SettingsValues;
 import com.deferino.freshkey.ime.utils.ApplicationUtils;
+import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 import com.deferino.freshkey.ime.utils.LeakGuardHandlerWrapper;
 import com.deferino.freshkey.ime.utils.ResourceUtils;
 import com.deferino.freshkey.ime.utils.ViewLayoutUtils;
@@ -250,6 +251,7 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
 
     @Override
     public void onCreate() {
+        FreshKeyFonts.init(this);
         Settings.init(this);
         DebugFlags.init(PreferenceManagerCompat.getDeviceSharedPreferences(this));
         RichInputMethodManager.init(this);

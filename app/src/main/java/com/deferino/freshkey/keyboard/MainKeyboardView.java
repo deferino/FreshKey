@@ -26,7 +26,6 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Paint.Align;
-import android.graphics.Typeface;
 import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -52,6 +51,7 @@ import com.deferino.freshkey.ime.Subtype;
 import com.deferino.freshkey.ime.RichInputMethodManager;
 import com.deferino.freshkey.ime.common.Constants;
 import com.deferino.freshkey.ime.common.CoordinateUtils;
+import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 import com.deferino.freshkey.ime.utils.LanguageOnSpacebarUtils;
 import com.deferino.freshkey.ime.utils.LocaleResourceUtils;
 import com.deferino.freshkey.ime.utils.TypefaceUtils;
@@ -737,7 +737,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         final int width = key.getWidth();
         final int height = key.getHeight();
         paint.setTextAlign(Align.CENTER);
-        paint.setTypeface(Typeface.DEFAULT);
+        paint.setTypeface(FreshKeyFonts.regular());
         paint.setTextSize(mLanguageOnSpacebarTextSize);
         final String language = layoutLanguageOnSpacebar(paint, keyboard.mId.mSubtype, width);
         // Draw language text with shadow

@@ -22,6 +22,7 @@ import android.graphics.Typeface;
 import android.util.SparseIntArray;
 
 import com.deferino.freshkey.R;
+import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 import com.deferino.freshkey.ime.utils.ResourceUtils;
 
 public final class KeyVisualAttributes {
@@ -96,7 +97,7 @@ public final class KeyVisualAttributes {
 
     private KeyVisualAttributes(final TypedArray keyAttr) {
         if (keyAttr.hasValue(R.styleable.Keyboard_Key_keyTypeface)) {
-            mTypeface = Typeface.defaultFromStyle(
+            mTypeface = FreshKeyFonts.fromStyle(
                     keyAttr.getInt(R.styleable.Keyboard_Key_keyTypeface, Typeface.NORMAL));
         } else {
             mTypeface = null;
