@@ -17,19 +17,19 @@
 <resources>
     <!-- Surfaces -->
     <color name="fk_base">#020E23</color>
-    <color name="fk_screen">#234663</color>
+    <color name="fk_screen">#000B22</color>
     <color name="fk_panel">#0E1D32</color>
     <color name="fk_dialog">#101F35</color>
     <color name="fk_field">#061429</color>
     <color name="fk_edge">#29405C</color>
-    <color name="fk_divider">#3D6484</color>
+    <color name="fk_divider">#20324A</color>
 
     <!-- Text -->
     <color name="fk_text">#F5F9FF</color>
     <color name="fk_muted">#ACBBCF</color>
     <color name="fk_chevron">#8198B6</color>
     <color name="fk_version">#D6ECFF</color>
-    <color name="fk_disabled">#80ACBBCF</color>
+    <color name="fk_disabled">#66ACBBCF</color>
 
     <!-- Focus and accents -->
     <color name="fk_mint">#3EF6C5</color>
@@ -48,6 +48,15 @@
     <color name="fk_done">#145C56</color>
     <color name="fk_on_done">#79FFDB</color>
     <color name="fk_on_space">#BACEDF</color>
+
+    <!-- FreshKey Light: the surfaces and keys that differ from FreshKey Dark -->
+    <color name="fk_light_panel">#234663</color>
+    <color name="fk_light_key">#406987</color>
+    <color name="fk_light_action">#1E5A70</color>
+    <color name="fk_light_done">#16675F</color>
+    <color name="fk_light_hint">#D6ECFF</color>
+    <color name="fk_light_edge">#3D6484</color>
+    <color name="fk_light_disabled">#80ACBBCF</color>
 
     <!-- Dialog buttons -->
     <color name="fk_cancel">#20344F</color>

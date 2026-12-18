@@ -22,9 +22,29 @@
         <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.FreshKey</item>
         <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.FreshKey</item>
         <item name="functionalTextColor">@color/fk_action_glyph</item>
-        <item name="popupPanelBackgroundColor">@color/fk_dialog</item>
+        <item name="popupPanelBackgroundColor">?attr/fkPopupColor</item>
         <item name="keyPressedBackgroundColor">@color/fk_mint</item>
-        <item name="keyNormalBackgroundColor">@color/fk_key</item>
+        <item name="keyNormalBackgroundColor">?attr/fkKeyColor</item>
+    </style>
+    <style name="KeyboardTheme.FreshKey.Dark">
+        <item name="fkPanelColor">@color/fk_panel</item>
+        <item name="fkPopupColor">@color/fk_dialog</item>
+        <item name="fkEdgeColor">@color/fk_edge</item>
+        <item name="fkKeyColor">@color/fk_key</item>
+        <item name="fkActionColor">@color/fk_action</item>
+        <item name="fkDoneColor">@color/fk_done</item>
+        <item name="fkHintColor">@color/fk_muted</item>
+        <item name="fkLanguageColor">@color/fk_on_space</item>
+    </style>
+    <style name="KeyboardTheme.FreshKey.Light">
+        <item name="fkPanelColor">@color/fk_light_panel</item>
+        <item name="fkPopupColor">@color/fk_light_panel</item>
+        <item name="fkEdgeColor">@color/fk_light_edge</item>
+        <item name="fkKeyColor">@color/fk_light_key</item>
+        <item name="fkActionColor">@color/fk_light_action</item>
+        <item name="fkDoneColor">@color/fk_light_done</item>
+        <item name="fkHintColor">@color/fk_light_hint</item>
+        <item name="fkLanguageColor">@color/fk_light_hint</item>
     </style>
     <style
         name="Keyboard.FreshKey"
@@ -35,18 +55,18 @@
         name="KeyboardView.FreshKey"
         parent="KeyboardView"
     >
-        <item name="android:background">@color/fk_panel</item>
-        <item name="cardBorderColor">@color/fk_edge</item>
+        <item name="android:background">?attr/fkPanelColor</item>
+        <item name="cardBorderColor">?attr/fkEdgeColor</item>
         <item name="actionKeyIconColor">@color/fk_on_done</item>
         <item name="keyBackground">@drawable/fk_key_bg</item>
         <item name="functionalKeyBackground">@drawable/fk_action_bg</item>
         <item name="spacebarBackground">@drawable/fk_key_bg</item>
         <item name="keyLabelSize">@fraction/fk_key_label_ratio</item>
         <item name="keyTextColor">@color/fk_text</item>
-        <item name="keyTextInactivatedColor">@color/fk_muted</item>
-        <item name="keyHintLetterColor">@color/fk_muted</item>
-        <item name="keyHintLabelColor">@color/fk_muted</item>
-        <item name="keyShiftedLetterHintInactivatedColor">@color/fk_muted</item>
+        <item name="keyTextInactivatedColor">?attr/fkHintColor</item>
+        <item name="keyHintLetterColor">?attr/fkHintColor</item>
+        <item name="keyHintLabelColor">?attr/fkHintColor</item>
+        <item name="keyShiftedLetterHintInactivatedColor">?attr/fkHintColor</item>
         <item name="keyShiftedLetterHintActivatedColor">@color/fk_text</item>
         <item name="keyPreviewTextColor">@color/fk_on_mint</item>
     </style>
@@ -60,7 +80,7 @@
         <item name="keyPreviewOffset">@dimen/config_key_preview_offset_lxx</item>
         <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_lxx</item>
         <item name="languageOnSpacebarTextRatio">@fraction/fk_space_text_ratio</item>
-        <item name="languageOnSpacebarTextColor">@color/fk_on_space</item>
+        <item name="languageOnSpacebarTextColor">?attr/fkLanguageColor</item>
         <item name="languageOnSpacebarFinalAlpha">255</item>
         <item name="spacebarLeaf">@drawable/fk_leaf</item>
     </style>

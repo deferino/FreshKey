@@ -88,6 +88,9 @@ public final class ThemeSettingsFragment extends SubScreenFragment
             final KeyboardThemePreference pref = (KeyboardThemePreference)preference;
             mSelectedThemeId = pref.mThemeId;
             updateSelected();
+            if (getActivity() instanceof SettingsActivity) {
+                ((SettingsActivity) getActivity()).showColorsOf(mSelectedThemeId);
+            }
         }
     }
 

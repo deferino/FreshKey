@@ -21,7 +21,8 @@
 <resources>
     <!-- For keyboard color scheme option dialog. -->
     <string-array name="keyboard_theme_names" translatable="false">
-        <item>@string/keyboard_theme_freshkey</item>
+        <item>@string/keyboard_theme_freshkey_dark</item>
+        <item>@string/keyboard_theme_freshkey_light</item>
         <item>@string/keyboard_theme_system</item>
         <item>@string/keyboard_theme_system_border</item>
         <item>@string/keyboard_theme_light</item>
@@ -32,6 +33,7 @@
 
     <integer-array name="keyboard_theme_ids" translatable="false">
         <item>7</item>
+        <item>8</item>
         <item>5</item>
         <item>6</item>
         <item>3</item>
@@ -42,6 +44,7 @@
 
     <string-array name="keyboard_theme_ids_string" translatable="false">
         <item>7</item>
+        <item>8</item>
         <item>5</item>
         <item>6</item>
         <item>3</item>
@@ -52,6 +55,7 @@
 
     <array name="keyboard_theme_colors" translatable="false">
         <item>@color/fk_panel</item>
+        <item>@color/fk_light_panel</item>
         <item>@color/background_lxx_system</item>
         <item>@color/background_lxx_system</item>
         <item>@color/background_lxx_light</item>

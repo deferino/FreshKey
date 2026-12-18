@@ -42,6 +42,7 @@ import android.view.inputmethod.InputMethodManager;
 import com.deferino.freshkey.R;
 import com.deferino.freshkey.ime.utils.FragmentUtils;
 import com.deferino.freshkey.ime.utils.FreshKeyFonts;
+import com.deferino.freshkey.keyboard.KeyboardTheme;
 
 public class SettingsActivity extends PreferenceActivity {
     private static final String DEFAULT_FRAGMENT = SettingsFragment.class.getName();
@@ -50,6 +51,29 @@ public class SettingsActivity extends PreferenceActivity {
     private TextView mHeaderTitle;
     private TextView mHeaderDescription;
     private TextView mHeaderNote;
+    private boolean mLightColors;
+
+    private static boolean hasLightColors(final int keyboardThemeId) {
+        return keyboardThemeId == KeyboardTheme.THEME_ID_FRESHKEY_LIGHT;
+    }
+
+    /**
+     * Shows the settings in the colors that belong to a keyboard theme. FreshKey Light has its own
+     * background, all the other themes use the dark one.
+     */
+    void showColorsOf(final int keyboardThemeId) {
+        final boolean light = hasLightColors(keyboardThemeId);
+        if (light == mLightColors) {
+            return;
+        }
+        mLightColors = light;
+        getTheme().applyStyle(light ? R.style.TvSettingsColors_Light : R.style.TvSettingsColors,
+                true /* force */);
+        final int color = light ? R.color.fk_light_panel : R.color.fk_screen;
+        getWindow().setBackgroundDrawableResource(color);
+        getWindow().setStatusBarColor(getColor(color));
+        getWindow().setNavigationBarColor(getColor(color));
+    }
 
     /**
      * Wraps the platform preference layout in the TV layout: a header panel on the left (logo,
@@ -125,6 +149,12 @@ public class SettingsActivity extends PreferenceActivity {
     protected void onStart() {
         super.onStart();
 
+        if (hasLightColors(KeyboardTheme.getKeyboardTheme(this).mThemeId) != mLightColors) {
+            // The theme was changed in another screen.
+            recreate();
+            return;
+        }
+
         boolean enabled = false;
         try {
             enabled = isInputMethodOfThisImeEnabled();
@@ -182,6 +212,10 @@ public class SettingsActivity extends PreferenceActivity {
     @Override
     protected void onCreate(final Bundle savedState) {
         FreshKeyFonts.init(this);
+        mLightColors = hasLightColors(KeyboardTheme.getKeyboardTheme(this).mThemeId);
+        if (mLightColors) {
+            getTheme().applyStyle(R.style.TvSettingsColors_Light, true /* force */);
+        }
         super.onCreate(savedState);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

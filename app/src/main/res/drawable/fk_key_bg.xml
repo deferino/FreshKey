@@ -19,28 +19,28 @@
     <item android:state_active="true">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/fk_key_radius" />
-            <solid android:color="@color/fk_done" />
+            <solid android:color="?attr/fkDoneColor" />
         </shape>
     </item>
     <!-- Shift with caps lock on -->
     <item android:state_checkable="true" android:state_checked="true">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/fk_key_radius" />
-            <solid android:color="@color/fk_done" />
+            <solid android:color="?attr/fkDoneColor" />
         </shape>
     </item>
     <!-- Shift -->
     <item android:state_checkable="true">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/fk_key_radius" />
-            <solid android:color="@color/fk_action" />
+            <solid android:color="?attr/fkActionColor" />
         </shape>
     </item>
     <item android:state_empty="true" android:drawable="@android:color/transparent" />
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/fk_key_radius" />
-            <solid android:color="@color/fk_key" />
+            <solid android:color="?attr/fkKeyColor" />
         </shape>
     </item>
 </selector>

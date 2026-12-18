@@ -23,7 +23,7 @@ Added for TV:
 - Adjustable keyboard width, height and distance from the bottom edge. The defaults give a compact TV look out of the box: centered, 80% wide, 70% high, with the number row on. Sizes are relative to the screen, so it looks about the same on every TV. The "Modern TV style" switch in Appearance turns this look on or off in one press, whatever theme you use. Switching it off brings back your previous settings
 - Shows up in the TV launcher (Leanback) with its own icon and banner
 - Settings screen designed for TV: dark two-pane layout, large text, clear D-pad focus, safe-area margins
-- Its own FreshKey theme, used by default, next to the light, dark and bordered themes
+- Two themes of its own, FreshKey Dark (the default) and FreshKey Light, next to the light, dark and bordered themes. The background of the settings follows them
 
 Also included:
 
@@ -35,6 +35,11 @@ Not included, and not planned: emoji, GIFs, spell checking, swipe typing, voice 
 
 <p align="center">
   <img src="images/settings.webp" alt="Settings screen" width="640">
+</p>
+
+<p align="center">
+  <img src="images/keyboard-light.webp" alt="Keyboard with the FreshKey Light theme" width="420">
+  <img src="images/settings-light.webp" alt="Settings screen with the FreshKey Light theme" width="420">
 </p>
 
 ## Copy and Paste keys

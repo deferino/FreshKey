@@ -38,12 +38,14 @@ public final class KeyboardTheme {
     public static final int THEME_ID_DARK = 4;
     public static final int THEME_ID_SYSTEM = 5;
     public static final int THEME_ID_SYSTEM_BORDER = 6;
-    public static final int THEME_ID_FRESHKEY = 7;
-    public static final int DEFAULT_THEME_ID = THEME_ID_FRESHKEY;
+    public static final int THEME_ID_FRESHKEY_DARK = 7;
+    public static final int THEME_ID_FRESHKEY_LIGHT = 8;
+    public static final int DEFAULT_THEME_ID = THEME_ID_FRESHKEY_DARK;
 
     /* package private for testing */
     static final KeyboardTheme[] KEYBOARD_THEMES = {
-        new KeyboardTheme(THEME_ID_FRESHKEY, "FreshKey", R.style.KeyboardTheme_FreshKey, true),
+        new KeyboardTheme(THEME_ID_FRESHKEY_DARK, "FreshKeyDark", R.style.KeyboardTheme_FreshKey_Dark, true),
+        new KeyboardTheme(THEME_ID_FRESHKEY_LIGHT, "FreshKeyLight", R.style.KeyboardTheme_FreshKey_Light, true),
         new KeyboardTheme(THEME_ID_SYSTEM, "LXXSystem", R.style.KeyboardTheme_LXX_System, false),
         new KeyboardTheme(THEME_ID_SYSTEM_BORDER, "LXXSystemBorder", R.style.KeyboardTheme_LXX_System_Border, false),
         new KeyboardTheme(THEME_ID_LIGHT, "LXXLight", R.style.KeyboardTheme_LXX_Light, true),
@@ -68,6 +70,10 @@ public final class KeyboardTheme {
         mThemeName = themeName;
         mStyleId = styleId;
         mCustomColorSupport = customColorSupport;
+    }
+
+    public boolean isFreshKey() {
+        return mThemeId == THEME_ID_FRESHKEY_DARK || mThemeId == THEME_ID_FRESHKEY_LIGHT;
     }
 
     @Override

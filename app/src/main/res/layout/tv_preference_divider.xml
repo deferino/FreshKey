@@ -23,5 +23,5 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/fk_divider_line"
         android:layout_gravity="center_vertical"
-        android:background="@color/fk_divider" />
+        android:background="?attr/fkDividerColor" />
 </FrameLayout>

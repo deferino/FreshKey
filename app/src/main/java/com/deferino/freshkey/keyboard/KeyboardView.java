@@ -223,9 +223,8 @@ public class KeyboardView extends View {
         final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(getContext());
         mCustomColor = Settings.readKeyboardColor(prefs, getContext());
         mTheme = Settings.getKeyboardTheme(getContext());
-        // Like the keys, the popups of the FreshKey theme keep their own colour.
-        mPopupTintColor = mTheme.mCustomColorSupport
-                && mTheme.mThemeId != KeyboardTheme.THEME_ID_FRESHKEY
+        // Like the keys, the popups of the FreshKey themes keep their own colour.
+        mPopupTintColor = mTheme.mCustomColorSupport && !mTheme.isFreshKey()
                 ? mCustomColor : Color.TRANSPARENT;
         invalidateAllKeys();
         requestLayout();

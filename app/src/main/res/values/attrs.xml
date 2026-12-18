@@ -19,6 +19,19 @@
 -->
 
 <resources>
+    <!-- Colors that differ between the FreshKey Dark and FreshKey Light keyboards. -->
+    <attr name="fkPanelColor" format="color" />
+    <attr name="fkPopupColor" format="color" />
+    <attr name="fkEdgeColor" format="color" />
+    <attr name="fkKeyColor" format="color" />
+    <attr name="fkActionColor" format="color" />
+    <attr name="fkDoneColor" format="color" />
+    <attr name="fkHintColor" format="color" />
+    <attr name="fkLanguageColor" format="color" />
+    <!-- The same for the settings screens. -->
+    <attr name="fkDividerColor" format="color" />
+    <attr name="fkDisabledColor" format="color" />
+
     <declare-styleable name="KeyboardTheme">
         <!-- InputView style -->
         <attr name="inputViewStyle" format="reference" />
@@ -330,7 +343,8 @@
             <enum name="LXXDark" value="4" />
             <enum name="LXXSystem" value="5" />
             <enum name="LXXSystemBorder" value="6" />
-            <enum name="FreshKey" value="7" />
+            <enum name="FreshKeyDark" value="7" />
+            <enum name="FreshKeyLight" value="8" />
         </attr>
         <!-- This should be aligned with
              {@link com.deferino.freshkey.keyboard.KeyboardId#MODE_TEXT} etc. -->

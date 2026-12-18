@@ -11,12 +11,30 @@
         <item name="android:fontFamily">@font/fk_sans</item>
         <item name="android:statusBarColor">@color/fk_screen</item>
         <item name="android:navigationBarColor">@color/fk_screen</item>
+        <item name="fkDividerColor">@color/fk_divider</item>
+        <item name="fkDisabledColor">@color/fk_disabled</item>
         <item name="android:alertDialogTheme">@style/TvSettingsDialog</item>
         <item name="android:preferenceStyle">@style/TvPreference</item>
         <item name="android:preferenceScreenStyle">@style/TvPreference.Screen</item>
         <item name="android:switchPreferenceStyle">@style/TvPreference.Switch</item>
         <item name="android:dialogPreferenceStyle">@style/TvPreference.Dialog</item>
         <item name="android:preferenceCategoryStyle">@style/TvPreference.Category</item>
+    </style>
+
+    <!-- Applied over TvSettingsTheme: the background follows the keyboard theme. -->
+    <style name="TvSettingsColors">
+        <item name="android:windowBackground">@color/fk_screen</item>
+        <item name="android:statusBarColor">@color/fk_screen</item>
+        <item name="android:navigationBarColor">@color/fk_screen</item>
+        <item name="fkDividerColor">@color/fk_divider</item>
+        <item name="fkDisabledColor">@color/fk_disabled</item>
+    </style>
+    <style name="TvSettingsColors.Light">
+        <item name="android:windowBackground">@color/fk_light_panel</item>
+        <item name="android:statusBarColor">@color/fk_light_panel</item>
+        <item name="android:navigationBarColor">@color/fk_light_panel</item>
+        <item name="fkDividerColor">@color/fk_light_edge</item>
+        <item name="fkDisabledColor">@color/fk_light_disabled</item>
     </style>
 
     <!-- The platform preference styles are private, so these are complete styles of their own. -->

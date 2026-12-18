@@ -15,8 +15,8 @@
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="@dimen/fk_popup_radius" />
-    <solid android:color="@color/fk_dialog" />
-    <stroke android:width="@dimen/fk_panel_border" android:color="@color/fk_edge" />
+    <solid android:color="?attr/fkPopupColor" />
+    <stroke android:width="@dimen/fk_panel_border" android:color="?attr/fkEdgeColor" />
     <padding
         android:bottom="@dimen/fk_popup_padding"
         android:left="@dimen/fk_popup_padding"
