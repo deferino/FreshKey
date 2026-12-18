@@ -9,8 +9,8 @@
         <item name="android:textColorPrimary">@color/fk_text</item>
         <item name="android:textColorSecondary">@color/fk_muted</item>
         <item name="android:fontFamily">@font/fk_sans</item>
-        <item name="android:statusBarColor">@color/fk_base</item>
-        <item name="android:navigationBarColor">@color/fk_base</item>
+        <item name="android:statusBarColor">@color/fk_screen</item>
+        <item name="android:navigationBarColor">@color/fk_screen</item>
         <item name="android:alertDialogTheme">@style/TvSettingsDialog</item>
         <item name="android:preferenceStyle">@style/TvPreference</item>
         <item name="android:preferenceScreenStyle">@style/TvPreference.Screen</item>

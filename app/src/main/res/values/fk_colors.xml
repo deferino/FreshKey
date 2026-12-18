@@ -17,19 +17,19 @@
 <resources>
     <!-- Surfaces -->
     <color name="fk_base">#020E23</color>
-    <color name="fk_screen">#000B22</color>
+    <color name="fk_screen">#234663</color>
     <color name="fk_panel">#0E1D32</color>
     <color name="fk_dialog">#101F35</color>
     <color name="fk_field">#061429</color>
     <color name="fk_edge">#29405C</color>
-    <color name="fk_divider">#20324A</color>
+    <color name="fk_divider">#3D6484</color>
 
     <!-- Text -->
     <color name="fk_text">#F5F9FF</color>
     <color name="fk_muted">#ACBBCF</color>
     <color name="fk_chevron">#8198B6</color>
     <color name="fk_version">#D6ECFF</color>
-    <color name="fk_disabled">#66ACBBCF</color>
+    <color name="fk_disabled">#80ACBBCF</color>
 
     <!-- Focus and accents -->
     <color name="fk_mint">#3EF6C5</color>
