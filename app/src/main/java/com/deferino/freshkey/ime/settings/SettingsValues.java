@@ -49,6 +49,7 @@ public class SettingsValues {
     public final boolean mShowNumberRow;
     public final boolean mSpaceSwipeEnabled;
     public final boolean mDeleteSwipeEnabled;
+    public final boolean mKeyFramesEnabled;
     public final boolean mMinimalStyleEnabled;
     public final boolean mCenteredKeyboardEnabled;
     public final boolean mCenteredFloatingEnabled;
@@ -95,6 +96,7 @@ public class SettingsValues {
         mShowNumberRow = Settings.readShowNumberRow(prefs);
         mSpaceSwipeEnabled = Settings.readSpaceSwipeEnabled(prefs);
         mDeleteSwipeEnabled = Settings.readDeleteSwipeEnabled(prefs);
+        mKeyFramesEnabled = Settings.readKeyFramesEnabled(prefs);
         mMinimalStyleEnabled = Settings.readMinimalStyleEnabled(prefs);
         // The panel of the minimal style is always as wide as the screen.
         mCenteredKeyboardEnabled = !mMinimalStyleEnabled

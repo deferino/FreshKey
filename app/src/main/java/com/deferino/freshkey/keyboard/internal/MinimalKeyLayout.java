@@ -43,7 +43,7 @@ public final class MinimalKeyLayout {
     /** The smallest distance from the confirm key to the edge of the panel, in cells. */
     private static final float EDGE_DISTANCE = 0.4f;
     /** Width of the number and phone layouts, in cells. */
-    private static final float NUMBER_LAYOUT_WIDTH = 6.0f;
+    private static final float NUMBER_LAYOUT_WIDTH = 7.5f;
 
     /** The place of the rows and columns. All the pages of a language have the same one. */
     public static final class Grid {

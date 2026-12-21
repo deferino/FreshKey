@@ -139,6 +139,8 @@ public class Key implements Comparable<Key> {
     private final int mBackgroundType;
     public static final int BACKGROUND_TYPE_NORMAL = 1;
     public static final int BACKGROUND_TYPE_FUNCTIONAL = 2;
+    private static final int BACKGROUND_TYPE_EMPTY = 0;
+    private static final int BACKGROUND_TYPE_STICKY_OFF = 3;
     private static final int BACKGROUND_TYPE_STICKY_ON = 4;
     public static final int BACKGROUND_TYPE_ACTION = 5;
     public static final int BACKGROUND_TYPE_SPACEBAR = 6;
@@ -863,6 +865,16 @@ public class Key implements Comparable<Key> {
     /** Whether this is the confirm key: Done, Go, Search... */
     public boolean isActionKey() {
         return mBackgroundType == BACKGROUND_TYPE_ACTION;
+    }
+
+    /** Whether this is drawn as a function key: ?123, Delete, Copy, Shift... */
+    public boolean isFunctionKey() {
+        return mBackgroundType == BACKGROUND_TYPE_FUNCTIONAL
+                || mBackgroundType == BACKGROUND_TYPE_STICKY_OFF;
+    }
+
+    public boolean hasBackground() {
+        return mBackgroundType != BACKGROUND_TYPE_EMPTY;
     }
 
     /** Whether this is the Shift key while caps lock is on. */

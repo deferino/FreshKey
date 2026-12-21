@@ -30,6 +30,7 @@
     <declare-styleable name="FreshKeyColors">
         <attr name="fkKeyColor" format="color" />
         <attr name="fkDoneColor" format="color" />
+        <attr name="fkFrameColor" format="color" />
     </declare-styleable>
     <!-- The same for the settings screens. -->
     <attr name="fkDividerColor" format="color" />
@@ -66,6 +67,14 @@
         <attr name="spacebarBackground" format="reference" />
         <!-- Edge of the centered keyboard panel. -->
         <attr name="cardBorderColor" format="color" />
+        <!-- Light on the edges of the panel and the focused key, for the glass theme only. -->
+        <attr name="glossColor" format="color" />
+        <!-- Panel for the minimal TV style, when it is not the usual one. -->
+        <attr name="minimalPanelBackground" format="reference" />
+        <!-- Picture of a key for the GlassKeyPainter, which then draws all the keys at once. -->
+        <attr name="glassKeyPicture" format="reference" />
+        <!-- Color at the top of the focused key when there is a glossColor. -->
+        <attr name="focusTopColor" format="color" />
         <!-- Icon of the confirm key. The other function keys use functionalTextColor. -->
         <attr name="actionKeyIconColor" format="color" />
         <attr name="keyHintLetterPadding" format="dimension" />
@@ -339,6 +348,7 @@
         <attr name="keyboardTheme" format="enum|string">
             <enum name="FreshKeyDark" value="7" />
             <enum name="FreshKeyLight" value="8" />
+            <enum name="FreshKeyGlass" value="9" />
         </attr>
         <!-- This should be aligned with
              {@link com.deferino.freshkey.keyboard.KeyboardId#MODE_TEXT} etc. -->

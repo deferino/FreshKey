@@ -281,6 +281,7 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
                 settingsValues.mCenteredKeyboardEnabled,
                 settingsValues.mCenteredFloatingEnabled);
         mKeyboardView.setMinimalStyle(settingsValues.mMinimalStyleEnabled);
+        mKeyboardView.setKeyFrames(settingsValues.mKeyFramesEnabled);
     }
 
     public enum KeyboardSwitchState {

@@ -24,6 +24,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Paint.Align;
@@ -31,8 +32,10 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
@@ -41,6 +44,7 @@ import android.view.ViewOutlineProvider;
 import java.util.HashSet;
 
 import com.deferino.freshkey.R;
+import com.deferino.freshkey.keyboard.internal.GlassKeyPainter;
 import com.deferino.freshkey.keyboard.internal.KeyDrawParams;
 import com.deferino.freshkey.keyboard.internal.KeyVisualAttributes;
 import com.deferino.freshkey.ime.common.Constants;
@@ -132,8 +136,25 @@ public class KeyboardView extends View {
     private boolean mCenteredMode = false;
     private boolean mFloatingMode = false;
     private final Paint mCardBorderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final int mCardBorderColor;
     private final RectF mCardBorderRect = new RectF();
     private final float mCardRadius;
+    // Glass theme: the light on the edges. The color is 0 in the other themes.
+    private final int mGlossColor;
+    private final int mFocusTopColor;
+    private final Paint mFocusGlossPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int mGlossKeyHeight;
+    // Draws all the keys of the glass theme at once, or null when they are drawn one by one.
+    private final GlassKeyPainter mGlassKeyPainter;
+
+    // A thin line around the keys: a setting for all the themes.
+    private boolean mKeyFrames = false;
+    private final Paint mFramePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    // Panel of the glass theme in the minimal style, where the labels have no key behind them.
+    private final Drawable mPanelBackground;
+    private final Drawable mMinimalPanelBackground;
+
     // Size of an icon in the proportion to the key height.
     private final float mKeyIconRatio;
 
@@ -175,12 +196,22 @@ public class KeyboardView extends View {
                 R.styleable.KeyboardView_keyTextShadowRadius, KET_TEXT_SHADOW_RADIUS_DISABLED);
         mVerticalCorrection = keyboardViewAttr.getDimension(
                 R.styleable.KeyboardView_verticalCorrection, 0.0f);
-        mCardBorderPaint.setColor(keyboardViewAttr.getColor(
-                R.styleable.KeyboardView_cardBorderColor, 0));
+        mCardBorderColor = keyboardViewAttr.getColor(R.styleable.KeyboardView_cardBorderColor, 0);
+        mCardBorderPaint.setColor(mCardBorderColor);
         mActionIconFilter = keyboardViewAttr.hasValue(R.styleable.KeyboardView_actionKeyIconColor)
                 ? new PorterDuffColorFilter(keyboardViewAttr.getColor(
                         R.styleable.KeyboardView_actionKeyIconColor, 0), PorterDuff.Mode.SRC_IN)
                 : null;
+        mGlossColor = keyboardViewAttr.getColor(R.styleable.KeyboardView_glossColor, 0);
+        mFocusTopColor = keyboardViewAttr.getColor(R.styleable.KeyboardView_focusTopColor, 0);
+        mPanelBackground = getBackground();
+        mMinimalPanelBackground = keyboardViewAttr.getDrawable(
+                R.styleable.KeyboardView_minimalPanelBackground);
+        final int glassKeyPictureId = keyboardViewAttr.getResourceId(
+                R.styleable.KeyboardView_glassKeyPicture, 0);
+        // The hardware accelerated canvas has drawVertices() since Android 10.
+        mGlassKeyPainter = (glassKeyPictureId != 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+                ? new GlassKeyPainter(context, glassKeyPictureId) : null;
         mConfirmTextColor = keyboardViewAttr.getColor(
                 R.styleable.KeyboardView_actionKeyIconColor, 0);
         keyboardViewAttr.recycle();
@@ -196,6 +227,8 @@ public class KeyboardView extends View {
         final Resources res = getResources();
         mCardBorderPaint.setStyle(Paint.Style.STROKE);
         mCardBorderPaint.setStrokeWidth(res.getDimension(R.dimen.fk_panel_border));
+        mFocusGlossPaint.setStyle(Paint.Style.STROKE);
+        mFocusGlossPaint.setStrokeWidth(res.getDimension(R.dimen.fk_panel_border));
         mCardRadius = res.getDimension(R.dimen.fk_panel_radius);
         mKeyIconRatio = res.getFraction(R.fraction.fk_key_icon_ratio, 1, 1);
         mFocusPaint.setColor(context.getColor(R.color.fk_mint));
@@ -211,6 +244,9 @@ public class KeyboardView extends View {
         final TypedArray themeAttr = context.obtainStyledAttributes(R.styleable.FreshKeyColors);
         mBarPaint.setColor(themeAttr.getColor(R.styleable.FreshKeyColors_fkKeyColor, 0));
         mConfirmPaint.setColor(themeAttr.getColor(R.styleable.FreshKeyColors_fkDoneColor, 0));
+        mFramePaint.setColor(themeAttr.getColor(R.styleable.FreshKeyColors_fkFrameColor, 0));
+        mFramePaint.setStyle(Paint.Style.STROKE);
+        mFramePaint.setStrokeWidth(res.getDimension(R.dimen.fk_key_frame));
         themeAttr.recycle();
         mGlowPaint.setColor(context.getColor(R.color.fk_glow_step));
         mGlowStepSize = res.getDimension(R.dimen.fk_glow_step_size);
@@ -235,8 +271,39 @@ public class KeyboardView extends View {
         final int keyHeight = keyboard.mMostCommonKeyHeight;
         mKeyDrawParams.updateParams(keyHeight, mKeyVisualAttributes);
         mKeyDrawParams.updateParams(keyHeight, keyboard.mKeyVisualAttributes);
+        updateFocusGloss(keyHeight);
+        if (mGlassKeyPainter != null) {
+            mGlassKeyPainter.setKeys(keyboard.getSortedKeys());
+        }
         invalidateAllKeys();
         requestLayout();
+    }
+
+    // The shaders of the glass theme are only made again when the size changes. A key is drawn from
+    // its own top left corner, so one shader is enough for all of them.
+    private void updateFocusGloss(final int keyHeight) {
+        if (mGlossColor == 0 || keyHeight == mGlossKeyHeight) {
+            return;
+        }
+        mGlossKeyHeight = keyHeight;
+        mFocusPaint.setShader(new LinearGradient(0, 0, 0, keyHeight,
+                mFocusTopColor, mFocusPaint.getColor(), Shader.TileMode.CLAMP));
+        mFocusGlossPaint.setShader(new LinearGradient(0, 0, 0, keyHeight,
+                mGlossColor, Color.TRANSPARENT, Shader.TileMode.CLAMP));
+    }
+
+    @Override
+    protected void onSizeChanged(final int width, final int height, final int oldWidth,
+            final int oldHeight) {
+        super.onSizeChanged(width, height, oldWidth, oldHeight);
+        if (mGlossColor == 0 || width == 0 || height == 0) {
+            return;
+        }
+        // Bright in the top left corner and in the opposite one. The paint has to be opaque for that.
+        mCardBorderPaint.setAlpha(Constants.Color.ALPHA_OPAQUE);
+        mCardBorderPaint.setShader(new LinearGradient(0, 0, width, height,
+                new int[] { mGlossColor, mCardBorderColor, mGlossColor },
+                null /* positions: even */, Shader.TileMode.CLAMP));
     }
 
     /**
@@ -293,10 +360,24 @@ public class KeyboardView extends View {
     /** Switches the minimal TV style. To be called after {@link #setCenteredMode}. */
     public void setMinimalStyle(final boolean enabled) {
         mMinimalStyle = enabled;
+        if (mMinimalPanelBackground != null) {
+            final Drawable background = enabled ? mMinimalPanelBackground : mPanelBackground;
+            if (getBackground() != background) {
+                setBackground(background);
+            }
+        }
         if (enabled) {
             final Resources res = getResources();
             setPadding(0, res.getDimensionPixelSize(R.dimen.fk_minimal_padding_top),
                     0, res.getDimensionPixelSize(R.dimen.fk_minimal_padding_bottom));
+        }
+    }
+
+    /** Switches the thin line around the keys. */
+    public void setKeyFrames(final boolean enabled) {
+        if (mKeyFrames != enabled) {
+            mKeyFrames = enabled;
+            invalidateAllKeys();
         }
     }
 
@@ -429,6 +510,11 @@ public class KeyboardView extends View {
                 canvas.drawColor(Color.BLACK, PorterDuff.Mode.CLEAR);
                 background.draw(canvas);
             }
+            if (mGlassKeyPainter != null && !mMinimalStyle && isHardwareAccelerated) {
+                canvas.translate(getPaddingLeft(), getPaddingTop());
+                mGlassKeyPainter.draw(canvas);
+                canvas.translate(-getPaddingLeft(), -getPaddingTop());
+            }
             // Draw all keys. The focused key is the last one: it is larger than the others.
             Key focusedKey = null;
             for (final Key key : keyboard.getSortedKeys()) {
@@ -436,6 +522,12 @@ public class KeyboardView extends View {
                     focusedKey = key;
                 } else {
                     onDrawKey(key, canvas, paint);
+                }
+            }
+            if (mKeyFrames) {
+                // After all the keys: the same shapes one after the other are drawn together.
+                for (final Key key : keyboard.getSortedKeys()) {
+                    onDrawKeyFrame(key, canvas);
                 }
             }
             if (focusedKey != null) {
@@ -458,6 +550,9 @@ public class KeyboardView extends View {
                     canvas.restore();
                 }
                 onDrawKey(key, canvas, paint);
+                if (mKeyFrames) {
+                    onDrawKeyFrame(key, canvas);
+                }
             }
         }
 
@@ -480,7 +575,7 @@ public class KeyboardView extends View {
                 onDrawMinimalKeyShape(key, canvas);
             } else if (isHighlighted(key)) {
                 onDrawKeyHighlight(key, canvas);
-            } else {
+            } else if (mGlassKeyPainter == null || !canvas.isHardwareAccelerated()) {
                 final Drawable background = key.selectBackgroundDrawable(
                         mKeyBackground, mFunctionalKeyBackground, mSpacebarBackground);
                 if (background != null) {
@@ -491,6 +586,23 @@ public class KeyboardView extends View {
         onDrawKeyTopVisuals(key, canvas, paint, params);
 
         canvas.translate(-keyDrawX, -keyDrawY);
+    }
+
+    private void onDrawKeyFrame(final Key key, final Canvas canvas) {
+        if (key.isSpacer() || !key.hasBackground() || isHighlighted(key)) {
+            return;
+        }
+        final float radius;
+        if (mMinimalStyle) {
+            radius = setMinimalShape(key);
+        } else {
+            radius = mFocusRadius;
+            mFocusRect.set(0, 0, key.getWidth(), key.getHeight());
+        }
+        final float inset = mFramePaint.getStrokeWidth() / 2;
+        mFocusRect.inset(inset, inset);
+        mFocusRect.offset(key.getX() + getPaddingLeft(), key.getY() + getPaddingTop());
+        canvas.drawRoundRect(mFocusRect, radius - inset, radius - inset, mFramePaint);
     }
 
     /** Whether the key is drawn as a bright key with dark text: the focused and the pressed key. */
@@ -511,35 +623,45 @@ public class KeyboardView extends View {
         }
         mFocusRect.set(-growth, -growth, width + growth, height + growth);
         canvas.drawRoundRect(mFocusRect, mFocusRadius, mFocusRadius, mFocusPaint);
+        drawFocusGloss(canvas, mFocusRadius);
     }
 
-    // Minimal TV style: a circle, or a bar for the wide keys.
+    private boolean isSpaceBar(final Key key) {
+        return key.getCode() == Constants.CODE_SPACE
+                && mKeyboard.mIconsSet.getIconDrawable(key.getIconId()) == null;
+    }
+
+    // Minimal TV style: a circle, or a bar for the wide keys. Puts the shape of the key into
+    // mFocusRect, from the corner of the key, and returns its radius.
+    private float setMinimalShape(final Key key) {
+        final float keyWidth = key.getWidth();
+        final float keyHeight = key.getHeight();
+        final boolean isWide = keyWidth > keyHeight * MAX_CIRCLE_ASPECT;
+        final boolean isBar = isWide && (isSpaceBar(key) || key.isActionKey());
+        final float height = isBar ? keyHeight * mBarHeightRatio : Math.min(keyWidth, keyHeight);
+        // The keys of the phone layout have the digit and its letters next to each other.
+        final float width = isBar || (isWide && key.isAlignLabelOffCenter()) ? keyWidth : height;
+        mFocusRect.set((keyWidth - width) / 2, (keyHeight - height) / 2,
+                (keyWidth + width) / 2, (keyHeight + height) / 2);
+        return height / 2;
+    }
+
     private void onDrawMinimalKeyShape(final Key key, final Canvas canvas) {
         final boolean highlighted = isHighlighted(key);
-        final boolean isSpaceBar = key.getCode() == Constants.CODE_SPACE
-                && mKeyboard.mIconsSet.getIconDrawable(key.getIconId()) == null;
         final Paint paint;
         if (highlighted) {
             paint = mFocusPaint;
         } else if (key.isActionKey() || key.isLocked()) {
             paint = mConfirmPaint;
-        } else if (isSpaceBar) {
+        } else if (isSpaceBar(key)) {
             paint = mBarPaint;
         } else {
             return;
         }
-        final float keyWidth = key.getWidth();
-        final float keyHeight = key.getHeight();
-        final boolean isWide = keyWidth > keyHeight * MAX_CIRCLE_ASPECT;
-        final boolean isBar = isWide && (isSpaceBar || key.isActionKey());
-        final float height = isBar ? keyHeight * mBarHeightRatio : Math.min(keyWidth, keyHeight);
-        // The keys of the phone layout have the digit and its letters next to each other.
-        final float width = isBar || (isWide && key.isAlignLabelOffCenter()) ? keyWidth : height;
         final boolean glows = highlighted && !key.isPressed();
         final float growth = glows ? mFocusGrowth : 0;
-        final float radius = height / 2 + growth;
-        mFocusRect.set((keyWidth - width) / 2 - growth, (keyHeight - height) / 2 - growth,
-                (keyWidth + width) / 2 + growth, (keyHeight + height) / 2 + growth);
+        final float radius = setMinimalShape(key) + growth;
+        mFocusRect.inset(-growth, -growth);
         if (glows) {
             // Steps of different sizes on top of each other, so that the glow fades outwards.
             for (int step = GLOW_STEPS; step > 0; step--) {
@@ -550,6 +672,17 @@ public class KeyboardView extends View {
             }
         }
         canvas.drawRoundRect(mFocusRect, radius, radius, paint);
+        if (highlighted) {
+            drawFocusGloss(canvas, radius);
+        }
+    }
+
+    private void drawFocusGloss(final Canvas canvas, final float radius) {
+        if (mGlossColor != 0) {
+            final float inset = mFocusGlossPaint.getStrokeWidth() / 2;
+            mFocusRect.inset(inset, inset);
+            canvas.drawRoundRect(mFocusRect, radius - inset, radius - inset, mFocusGlossPaint);
+        }
     }
 
     // Draw key background.

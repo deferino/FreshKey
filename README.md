@@ -24,7 +24,8 @@ Added for TV:
 - Adjustable keyboard width, height and distance from the bottom edge. The defaults give a compact TV look out of the box: centered, 80% wide, 70% high, with the number row on. Sizes are relative to the screen, so it looks about the same on every TV. The "Modern TV style" switch in Appearance turns this look on or off in one press, whatever theme you use. Switching it off brings back your previous settings
 - Shows up in the TV launcher (Leanback) with its own icon and banner
 - Settings screen designed for TV: dark two-pane layout, large text, clear D-pad focus, safe-area margins
-- Two themes: FreshKey Dark (the default) and FreshKey Light. The background of the settings follows them
+- Three themes: FreshKey Dark (the default), FreshKey Light and FreshKey Glass, a translucent one that shows what is behind the keyboard. There is no blur, so it is drawn as fast as the others
+- Optional "Key frames" (in Appearance): a thin line around the keys, in every theme
 
 Also included:
 
@@ -46,6 +47,11 @@ Not included, and not planned: emoji, GIFs, spell checking, swipe typing, voice 
 <p align="center">
   <img src="images/keyboard-minimal.webp" alt="Keyboard in the minimal TV style" width="420">
   <img src="images/keyboard-minimal-light.webp" alt="Keyboard in the minimal TV style with the FreshKey Light theme" width="420">
+</p>
+
+<p align="center">
+  <img src="images/keyboard-glass.webp" alt="Keyboard with the FreshKey Glass theme" width="420">
+  <img src="images/keyboard-glass-frames.webp" alt="Keyboard with the FreshKey Glass theme and key frames" width="420">
 </p>
 
 ## Copy and Paste keys
@@ -75,9 +81,9 @@ earlier measurements from the original project. Numbers differ by device, Androi
 
 | Metric | Gboard TV | FreshKey |
 | --- | --- | --- |
-| APK size | 24.1 MB | 0.76 MB |
+| APK size | 24.1 MB | 0.77 MB |
 | RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
-| RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it) |
+| RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it), up to 0.7 MB more with FreshKey Glass |
 | Threads, idle | 59-60 | 16 |
 | CPU, idle | 0-1% | 0% |
 | Permissions / network | Internet and microphone | None, fully offline |

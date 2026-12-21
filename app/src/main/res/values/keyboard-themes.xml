@@ -23,15 +23,18 @@
     <string-array name="keyboard_theme_names" translatable="false">
         <item>@string/keyboard_theme_freshkey_dark</item>
         <item>@string/keyboard_theme_freshkey_light</item>
+        <item>@string/keyboard_theme_freshkey_glass</item>
     </string-array>
 
     <integer-array name="keyboard_theme_ids" translatable="false">
         <item>7</item>
         <item>8</item>
+        <item>9</item>
     </integer-array>
 
     <string-array name="keyboard_theme_ids_string" translatable="false">
         <item>7</item>
         <item>8</item>
+        <item>9</item>
     </string-array>
 </resources>

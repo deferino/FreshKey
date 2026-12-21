@@ -34,6 +34,11 @@
         android:key="screen_theme"
         android:title="@string/settings_screen_theme" />
     <SwitchPreference
+        android:key="pref_key_frames"
+        android:title="@string/key_frames"
+        android:summary="@string/key_frames_summary"
+        android:defaultValue="false" />
+    <SwitchPreference
         android:key="pref_centered_keyboard"
         android:title="@string/centered_keyboard"
         android:summary="@string/centered_keyboard_summary"
