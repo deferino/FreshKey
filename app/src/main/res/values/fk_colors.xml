@@ -76,6 +76,18 @@
     <color name="fk_glass_focus_top">#A6FFE6</color>
     <color name="fk_glass_hint">#D6ECFF</color>
 
+    <!-- FreshKey Light Glass: the colors that differ from FreshKey Glass -->
+    <color name="fk_light_glass_key">#61C0E4FA</color>
+    <color name="fk_light_glass_action">#6650D0C6</color>
+    <color name="fk_light_glass_done">#CC1FA08C</color>
+    <color name="fk_light_glass_panel_top">#E0234F70</color>
+    <color name="fk_light_glass_panel">#E61C3F5B</color>
+    <color name="fk_light_glass_flat_top">#F0285473</color>
+    <color name="fk_light_glass_flat">#F5204460</color>
+    <color name="fk_light_glass_popup">#F52F5A7A</color>
+    <color name="fk_light_glass_bar">#33B4DCF7</color>
+    <color name="fk_light_glass_bar_done">#CC16675F</color>
+
     <!-- Dialog buttons -->
     <color name="fk_cancel">#20344F</color>
     <color name="fk_on_cancel">#D0DEEF</color>

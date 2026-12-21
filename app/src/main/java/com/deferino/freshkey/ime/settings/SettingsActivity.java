@@ -54,12 +54,13 @@ public class SettingsActivity extends PreferenceActivity {
     private boolean mLightColors;
 
     private static boolean hasLightColors(final int keyboardThemeId) {
-        return keyboardThemeId == KeyboardTheme.THEME_ID_FRESHKEY_LIGHT;
+        return keyboardThemeId == KeyboardTheme.THEME_ID_FRESHKEY_LIGHT
+                || keyboardThemeId == KeyboardTheme.THEME_ID_FRESHKEY_LIGHT_GLASS;
     }
 
     /**
-     * Shows the settings in the colors that belong to a keyboard theme. FreshKey Light has its own
-     * background, all the other themes use the dark one.
+     * Shows the settings in the colors that belong to a keyboard theme. FreshKey Light and FreshKey
+     * Light Glass have their own background, all the other themes use the dark one.
      */
     void showColorsOf(final int keyboardThemeId) {
         final boolean light = hasLightColors(keyboardThemeId);

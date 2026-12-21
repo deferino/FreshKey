@@ -15,4 +15,4 @@
 -->
 <nine-patch xmlns:android="http://schemas.android.com/apk/res/android"
     android:src="@drawable/fk_glass_shape"
-    android:tint="@color/fk_glass_action" />
+    android:tint="?attr/fkGlassActionColor" />

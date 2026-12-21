@@ -18,16 +18,16 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Confirm key (Done, Go, Search...) -->
     <item android:state_active="true">
-        <nine-patch android:src="@drawable/fk_glass_shape" android:tint="@color/fk_glass_done" />
+        <nine-patch android:src="@drawable/fk_glass_shape" android:tint="?attr/fkGlassDoneColor" />
     </item>
     <!-- Shift with caps lock on -->
     <item android:state_checkable="true" android:state_checked="true">
-        <nine-patch android:src="@drawable/fk_glass_shape" android:tint="@color/fk_glass_done" />
+        <nine-patch android:src="@drawable/fk_glass_shape" android:tint="?attr/fkGlassDoneColor" />
     </item>
     <!-- Shift -->
     <item android:state_checkable="true" android:drawable="@drawable/fk_glass_action_bg" />
     <item android:state_empty="true" android:drawable="@android:color/transparent" />
     <item>
-        <nine-patch android:src="@drawable/fk_glass_shape" android:tint="@color/fk_glass_key" />
+        <nine-patch android:src="@drawable/fk_glass_shape" android:tint="?attr/fkGlassKeyColor" />
     </item>
 </selector>

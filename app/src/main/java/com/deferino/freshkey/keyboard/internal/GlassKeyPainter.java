@@ -18,6 +18,7 @@ package com.deferino.freshkey.keyboard.internal;
 
 import android.content.Context;
 import android.content.res.Resources;
+import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.BitmapShader;
@@ -61,9 +62,11 @@ public final class GlassKeyPainter {
         final Bitmap picture = BitmapFactory.decodeResource(res, pictureId);
         mSize = picture.getWidth();
         mPaint.setShader(new BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
-        mKeyColor = context.getColor(R.color.fk_glass_key);
-        mActionColor = context.getColor(R.color.fk_glass_action);
-        mDoneColor = context.getColor(R.color.fk_glass_done);
+        final TypedArray colors = context.obtainStyledAttributes(R.styleable.GlassKeyColors);
+        mKeyColor = colors.getColor(R.styleable.GlassKeyColors_fkGlassKeyColor, 0);
+        mActionColor = colors.getColor(R.styleable.GlassKeyColors_fkGlassActionColor, 0);
+        mDoneColor = colors.getColor(R.styleable.GlassKeyColors_fkGlassDoneColor, 0);
+        colors.recycle();
     }
 
     /** Prepares the drawing. To be called when the keyboard changes. */

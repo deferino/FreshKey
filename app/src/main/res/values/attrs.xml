@@ -31,6 +31,15 @@
         <attr name="fkKeyColor" format="color" />
         <attr name="fkDoneColor" format="color" />
     </declare-styleable>
+    <!-- Only in the glass themes: the panel gets darker from the top to fkPanelColor. -->
+    <attr name="fkPanelTopColor" format="color" />
+    <attr name="fkFlatPanelTopColor" format="color" />
+    <attr name="fkFlatPanelColor" format="color" />
+    <declare-styleable name="GlassKeyColors">
+        <attr name="fkGlassKeyColor" format="color" />
+        <attr name="fkGlassActionColor" format="color" />
+        <attr name="fkGlassDoneColor" format="color" />
+    </declare-styleable>
     <!-- The same for the settings screens. -->
     <attr name="fkDividerColor" format="color" />
     <attr name="fkDisabledColor" format="color" />
@@ -348,6 +357,7 @@
             <enum name="FreshKeyDark" value="7" />
             <enum name="FreshKeyLight" value="8" />
             <enum name="FreshKeyGlass" value="9" />
+            <enum name="FreshKeyLightGlass" value="10" />
         </attr>
         <!-- This should be aligned with
              {@link com.deferino.freshkey.keyboard.KeyboardId#MODE_TEXT} etc. -->
