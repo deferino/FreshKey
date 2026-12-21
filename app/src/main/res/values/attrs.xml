@@ -26,12 +26,14 @@
     <attr name="fkActionColor" format="color" />
     <attr name="fkHintColor" format="color" />
     <attr name="fkLanguageColor" format="color" />
+    <attr name="fkTextColor" format="color" />
     <!-- These are read by the KeyboardView too. -->
     <declare-styleable name="FreshKeyColors">
         <attr name="fkKeyColor" format="color" />
         <attr name="fkDoneColor" format="color" />
     </declare-styleable>
     <declare-styleable name="TextsPanelColors">
+        <attr name="fkTextColor" />
         <attr name="fkHintColor" />
         <attr name="functionalTextColor" />
     </declare-styleable>
@@ -85,6 +87,14 @@
         <attr name="flatPanelBackground" format="reference" />
         <!-- Picture of a key for the GlassKeyPainter, which then draws all the keys at once. -->
         <attr name="glassKeyPicture" format="reference" />
+        <!-- Place around a key in that picture, for its shadow. -->
+        <attr name="glassKeyMargin" format="dimension" />
+        <!-- Whether the GlossPainter draws the focused key and the keys that have a shape of their
+             own without key frames, for the aurora theme only. -->
+        <attr name="glossyShapes" format="boolean" />
+        <!-- Corners of the panel and the focused key, when they are not the usual ones. -->
+        <attr name="panelRadius" format="dimension" />
+        <attr name="focusRadius" format="dimension" />
         <!-- Color at the top of the focused key when there is a glossColor. -->
         <attr name="focusTopColor" format="color" />
         <!-- Icon of the confirm key. The other function keys use functionalTextColor. -->
@@ -103,6 +113,7 @@
         <!-- Size of the text for spacebar language label, in the proportion of key height. -->
         <attr name="languageOnSpacebarTextRatio" format="fraction" />
         <attr name="languageOnSpacebarTextColor" format="color" />
+        <attr name="languageOnSpacebarBold" format="boolean" />
         <!-- Drawn before the language name. If set, the name is always shown. -->
         <attr name="spacebarLeaf" format="reference" />
         <!-- Fadeout animator for spacebar language label. -->
@@ -362,6 +373,7 @@
             <enum name="FreshKeyLight" value="8" />
             <enum name="FreshKeyGlass" value="9" />
             <enum name="FreshKeyLightGlass" value="10" />
+            <enum name="FreshKeyAurora" value="11" />
         </attr>
         <!-- This should be aligned with
              {@link com.deferino.freshkey.keyboard.KeyboardId#MODE_TEXT} etc. -->

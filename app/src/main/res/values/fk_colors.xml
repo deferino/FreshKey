@@ -88,6 +88,73 @@
     <color name="fk_light_glass_bar">#33B4DCF7</color>
     <color name="fk_light_glass_bar_done">#CC16675F</color>
 
+    <!-- FreshKey Aurora: dark letters on a bright picture. The keys are the picture fk_aurora_keys. -->
+    <color name="fk_aurora_panel">#CFE9F8</color>
+    <color name="fk_aurora_text">#0B2947</color>
+    <color name="fk_aurora_glyph">#123A57</color>
+    <color name="fk_aurora_on_done">#005358</color>
+    <color name="fk_aurora_hint">#173E5C</color>
+    <color name="fk_aurora_popup">#E9F5FC</color>
+    <color name="fk_aurora_edge">#7FB2DE</color>
+    <color name="fk_aurora_border">#8CFFFFFF</color>
+    <color name="fk_aurora_gloss">#FAFFFFFF</color>
+    <color name="fk_aurora_light">#BFFFFFFF</color>
+    <color name="fk_aurora_shadow">#0A1E5F8C</color>
+    <color name="fk_aurora_focus_shadow">#0E085A6A</color>
+    <color name="fk_aurora_leaf_top">#8CE22E</color>
+    <color name="fk_aurora_leaf_bottom">#45AD38</color>
+    <!-- From the middle to the edge, in equal steps. -->
+    <array name="fk_aurora_focus_fill">
+        <item>#8AFDE6</item>
+        <item>#52F9D0</item>
+        <item>#3AF2C7</item>
+        <item>#20DFBF</item>
+        <item>#0CCFB8</item>
+    </array>
+    <!-- From the top to the bottom, in equal steps. -->
+    <array name="fk_aurora_focus_shine">
+        <item>#CCFFFFFF</item>
+        <item>#40FFFFFF</item>
+    </array>
+    <array name="fk_aurora_focus_rim">
+        <item>#F2FFFFFF</item>
+        <item>#66FFFFFF</item>
+        <item>#1AFFFFFF</item>
+        <item>#40078A88</item>
+        <item>#73078A88</item>
+    </array>
+    <array name="fk_aurora_bar_fill">
+        <item>#F2F4FAFD</item>
+        <item>#F2CFE5F2</item>
+        <item>#F2BFDDEC</item>
+        <item>#F2B6D8EC</item>
+        <item>#F2BBDBEE</item>
+        <item>#F2D0E8F6</item>
+    </array>
+    <array name="fk_aurora_done_fill">
+        <item>#F0E0FBFA</item>
+        <item>#F0BBF1EF</item>
+        <item>#F0A0E8E6</item>
+        <item>#F091E2E2</item>
+        <item>#F084DDDF</item>
+        <item>#F076D8DC</item>
+    </array>
+    <array name="fk_aurora_bar_rim">
+        <item>#F2FAFDFE</item>
+        <item>#99EAF5F9</item>
+        <item>#80E0F0F7</item>
+        <item>#99E6F2F8</item>
+        <item>#E0F3F9FB</item>
+    </array>
+    <!-- Only for Android versions before 10. -->
+    <color name="fk_aurora_rim">#B3F3F9FB</color>
+    <color name="fk_aurora_key_top">#8FE2EBF1</color>
+    <color name="fk_aurora_key_bottom">#667FA8C0</color>
+    <color name="fk_aurora_action_top">#EBE2F7FC</color>
+    <color name="fk_aurora_action_bottom">#9E9ACADD</color>
+    <color name="fk_aurora_done_top">#F0D0F8F6</color>
+    <color name="fk_aurora_done_bottom">#F076D8DC</color>
+
     <!-- Dialog buttons -->
     <color name="fk_cancel">#20344F</color>
     <color name="fk_on_cancel">#D0DEEF</color>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 FreshKey Contributors
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<!-- The shape of fk_leaf in the greens for a bright panel. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="14dp"
+    android:height="17dp"
+    android:viewportWidth="297"
+    android:viewportHeight="355">
+    <group
+        android:translateX="-779"
+        android:translateY="-264">
+        <path
+            android:pathData="M 1069 267 C 1029 301 912 288 836 369 C 777 431 774 520 805 571 C 825 491 894 414 985 384 C 891 442 821 540 829 614 C 854 586 908 585 958 552 C 1048 496 1075 376 1069 267 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="1069"
+                    android:startY="267"
+                    android:endX="829"
+                    android:endY="614"
+                    android:startColor="@color/fk_aurora_leaf_top"
+                    android:endColor="@color/fk_aurora_leaf_bottom" />
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

@@ -49,6 +49,14 @@
     <fraction name="fk_space_leaf_ratio">54%</fraction>
     <fraction name="fk_space_leaf_gap_ratio">24%</fraction>
 
+    <!-- FreshKey Aurora. The margin is the place for the shadow around the keys in the picture. -->
+    <dimen name="fk_aurora_panel_radius">18dp</dimen>
+    <dimen name="fk_aurora_key_radius">7.5dp</dimen>
+    <dimen name="fk_aurora_key_margin">4dp</dimen>
+    <dimen name="fk_aurora_rim">0.75dp</dimen>
+    <dimen name="fk_aurora_light_inset">2.25dp</dimen>
+    <dimen name="fk_aurora_shadow_step">1dp</dimen>
+
     <!-- List of the saved texts and the clipboard history, in the place of the keys. The rows get
          the height that is left over. -->
     <dimen name="fk_texts_max_width">640dp</dimen>

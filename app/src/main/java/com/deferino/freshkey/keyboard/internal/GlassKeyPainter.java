@@ -32,11 +32,14 @@ import com.deferino.freshkey.keyboard.Key;
 import java.util.List;
 
 /**
- * Draws the keys of the glass theme, without their labels, with one drawing command. A drawable per
- * key can't be put together by the graphics library when it has a picture or a gradient: a frame
- * takes about 30% longer then. One command is not slower than the plain keys of the other themes.
+ * Draws the keys of the glass and aurora themes, without their labels, with one drawing command. A
+ * drawable per key can't be put together by the graphics library when it has a picture or a
+ * gradient: a frame takes about 30% longer then. One command is not slower than the plain keys of
+ * the other themes.
  *
  * Every key is a 3x3 grid, like a nine-patch, so that only the middle of the picture is stretched.
+ * The picture is a white key that gets the colors of the theme, or three keys under each other that
+ * have their own colors: a letter, a function key and the confirm key.
  */
 public final class GlassKeyPainter {
     private static final int GRID = 4;
@@ -47,6 +50,8 @@ public final class GlassKeyPainter {
 
     private final Paint mPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final int mSize;
+    private final float mMargin;
+    private final boolean mHasPictureForEveryKind;
     private final int mKeyColor;
     private final int mActionColor;
     private final int mDoneColor;
@@ -57,10 +62,13 @@ public final class GlassKeyPainter {
     private short[] mIndices;
     private int mKeyCount;
 
-    public GlassKeyPainter(final Context context, final int pictureId) {
+    /** @param margin the place around the key in the picture, which is drawn outside of the key. */
+    public GlassKeyPainter(final Context context, final int pictureId, final float margin) {
         final Resources res = context.getResources();
         final Bitmap picture = BitmapFactory.decodeResource(res, pictureId);
         mSize = picture.getWidth();
+        mMargin = margin;
+        mHasPictureForEveryKind = picture.getHeight() > mSize;
         mPaint.setShader(new BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         final TypedArray colors = context.obtainStyledAttributes(R.styleable.GlassKeyColors);
         mKeyColor = colors.getColor(R.styleable.GlassKeyColors_fkGlassKeyColor, 0);
@@ -83,8 +91,13 @@ public final class GlassKeyPainter {
         mKeyCount = 0;
         for (final Key key : keys) {
             if (!key.isSpacer() && key.hasBackground()) {
-                addKey(key, key.isActionKey() || key.isLocked() ? mDoneColor
-                        : key.isFunctionKey() ? mActionColor : mKeyColor);
+                if (key.isActionKey() || key.isLocked()) {
+                    addKey(key, mDoneColor, 2 /* kind */);
+                } else if (key.isFunctionKey()) {
+                    addKey(key, mActionColor, 1 /* kind */);
+                } else {
+                    addKey(key, mKeyColor, 0 /* kind */);
+                }
             }
         }
     }
@@ -106,20 +119,23 @@ public final class GlassKeyPainter {
         }
     }
 
-    private void addKey(final Key key, final int color) {
+    private void addKey(final Key key, final int color, final int kind) {
         // Corners in their own size, but smaller when the key is too small for them.
         final float textureCorner = mSize * CORNER_RATIO;
-        final float corner = Math.min(textureCorner,
-                Math.min(key.getWidth(), key.getHeight()) / 2.0f);
+        final float width = key.getWidth() + 2 * mMargin;
+        final float height = key.getHeight() + 2 * mMargin;
+        final float corner = Math.min(textureCorner, Math.min(width, height) / 2.0f);
+        final float textureTop = mHasPictureForEveryKind ? kind * mSize : 0;
         int vertex = mKeyCount * VERTICES_PER_KEY;
         for (int row = 0; row < GRID; row++) {
             for (int column = 0; column < GRID; column++) {
                 mPositions[vertex * 2] =
-                        key.getX() + getGridPosition(column, key.getWidth(), corner);
+                        key.getX() - mMargin + getGridPosition(column, width, corner);
                 mPositions[vertex * 2 + 1] =
-                        key.getY() + getGridPosition(row, key.getHeight(), corner);
+                        key.getY() - mMargin + getGridPosition(row, height, corner);
                 mTexturePositions[vertex * 2] = getGridPosition(column, mSize, textureCorner);
-                mTexturePositions[vertex * 2 + 1] = getGridPosition(row, mSize, textureCorner);
+                mTexturePositions[vertex * 2 + 1] =
+                        textureTop + getGridPosition(row, mSize, textureCorner);
                 mColors[vertex] = color;
                 vertex++;
             }

@@ -22,6 +22,7 @@
         <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.FreshKey</item>
         <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.FreshKey</item>
         <item name="functionalTextColor">@color/fk_action_glyph</item>
+        <item name="fkTextColor">@color/fk_text</item>
     </style>
     <style name="KeyboardTheme.FreshKey.Dark">
         <item name="fkPanelColor">@color/fk_panel</item>
@@ -75,6 +76,21 @@
         <item name="fkKeyColor">@color/fk_light_glass_bar</item>
         <item name="fkDoneColor">@color/fk_light_glass_bar_done</item>
     </style>
+    <style name="KeyboardTheme.FreshKey.Aurora">
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.FreshKey.Aurora</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.FreshKey.Aurora</item>
+        <item name="functionalTextColor">@color/fk_aurora_glyph</item>
+        <item name="fkTextColor">@color/fk_aurora_text</item>
+        <item name="fkPanelColor">@color/fk_aurora_panel</item>
+        <item name="fkPopupColor">@color/fk_aurora_popup</item>
+        <item name="fkEdgeColor">@color/fk_aurora_edge</item>
+        <item name="fkHintColor">@color/fk_aurora_hint</item>
+        <item name="fkLanguageColor">@color/fk_aurora_text</item>
+        <!-- The keys have their colors in the picture. -->
+        <item name="fkGlassKeyColor">@color/fk_white</item>
+        <item name="fkGlassActionColor">@color/fk_white</item>
+        <item name="fkGlassDoneColor">@color/fk_white</item>
+    </style>
     <style
         name="Keyboard.FreshKey"
         parent="Keyboard"
@@ -91,12 +107,12 @@
         <item name="functionalKeyBackground">@drawable/fk_action_bg</item>
         <item name="spacebarBackground">@drawable/fk_key_bg</item>
         <item name="keyLabelSize">@fraction/fk_key_label_ratio</item>
-        <item name="keyTextColor">@color/fk_text</item>
+        <item name="keyTextColor">?attr/fkTextColor</item>
         <item name="keyTextInactivatedColor">?attr/fkHintColor</item>
         <item name="keyHintLetterColor">?attr/fkHintColor</item>
         <item name="keyHintLabelColor">?attr/fkHintColor</item>
         <item name="keyShiftedLetterHintInactivatedColor">?attr/fkHintColor</item>
-        <item name="keyShiftedLetterHintActivatedColor">@color/fk_text</item>
+        <item name="keyShiftedLetterHintActivatedColor">?attr/fkTextColor</item>
         <item name="keyPreviewTextColor">@color/fk_on_mint</item>
     </style>
     <style
@@ -127,6 +143,25 @@
         <item name="focusTopColor">@color/fk_glass_focus_top</item>
     </style>
     <style
+        name="MainKeyboardView.FreshKey.Aurora"
+        parent="MainKeyboardView.FreshKey"
+    >
+        <item name="android:background">@drawable/fk_aurora_panel</item>
+        <item name="cardBorderColor">@color/fk_aurora_border</item>
+        <item name="glossColor">@color/fk_aurora_gloss</item>
+        <item name="actionKeyIconColor">@color/fk_aurora_on_done</item>
+        <item name="keyBackground">@drawable/fk_aurora_key_bg</item>
+        <item name="functionalKeyBackground">@drawable/fk_aurora_action_shape</item>
+        <item name="spacebarBackground">@drawable/fk_aurora_key_bg</item>
+        <item name="glassKeyPicture">@drawable/fk_aurora_keys</item>
+        <item name="glassKeyMargin">@dimen/fk_aurora_key_margin</item>
+        <item name="glossyShapes">true</item>
+        <item name="panelRadius">@dimen/fk_aurora_panel_radius</item>
+        <item name="focusRadius">@dimen/fk_aurora_key_radius</item>
+        <item name="languageOnSpacebarBold">true</item>
+        <item name="spacebarLeaf">@drawable/fk_aurora_leaf</item>
+    </style>
+    <style
         name="MoreKeysKeyboard.FreshKey"
         parent="Keyboard.FreshKey"
     >
@@ -149,5 +184,12 @@
     >
         <item name="glossColor">@color/fk_glass_gloss</item>
         <item name="focusTopColor">@color/fk_glass_focus_top</item>
+    </style>
+    <style
+        name="MoreKeysKeyboardView.FreshKey.Aurora"
+        parent="MoreKeysKeyboardView.FreshKey"
+    >
+        <item name="glossyShapes">true</item>
+        <item name="focusRadius">@dimen/fk_aurora_key_radius</item>
     </style>
 </resources>

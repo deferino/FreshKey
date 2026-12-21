@@ -73,6 +73,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     private final float mLanguageOnSpacebarTextRatio;
     private float mLanguageOnSpacebarTextSize;
     private final int mLanguageOnSpacebarTextColor;
+    private final boolean mLanguageOnSpacebarBold;
     // Leaf before the language name, or null. Its sizes are in the proportion to the key height.
     private final Drawable mSpacebarLeaf;
     private final float mSpacebarLeafRatio;
@@ -157,6 +158,8 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
                 R.styleable.MainKeyboardView_languageOnSpacebarTextRatio, 1, 1, 1.0f);
         mLanguageOnSpacebarTextColor = mainKeyboardViewAttr.getColor(
                 R.styleable.MainKeyboardView_languageOnSpacebarTextColor, 0);
+        mLanguageOnSpacebarBold = mainKeyboardViewAttr.getBoolean(
+                R.styleable.MainKeyboardView_languageOnSpacebarBold, false);
         mLanguageOnSpacebarFinalAlpha = mainKeyboardViewAttr.getInt(
                 R.styleable.MainKeyboardView_languageOnSpacebarFinalAlpha,
                 Constants.Color.ALPHA_OPAQUE);
@@ -839,7 +842,8 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         }
         final int width = key.getWidth() - leafSpace;
         paint.setTextAlign(Align.CENTER);
-        paint.setTypeface(FreshKeyFonts.regular());
+        paint.setTypeface(mLanguageOnSpacebarBold
+                ? FreshKeyFonts.bold() : FreshKeyFonts.regular());
         paint.setTextSize(mLanguageOnSpacebarTextSize);
         final String language = layoutLanguageOnSpacebar(paint, keyboard.mId.mSubtype, width);
         // The leaf and the name are centered together.

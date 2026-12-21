@@ -35,6 +35,7 @@ public final class KeyboardTheme {
     public static final int THEME_ID_FRESHKEY_LIGHT = 8;
     public static final int THEME_ID_FRESHKEY_GLASS = 9;
     public static final int THEME_ID_FRESHKEY_LIGHT_GLASS = 10;
+    public static final int THEME_ID_FRESHKEY_AURORA = 11;
     public static final int DEFAULT_THEME_ID = THEME_ID_FRESHKEY_DARK;
 
     /* package private for testing */
@@ -47,6 +48,8 @@ public final class KeyboardTheme {
                 R.color.fk_glass_panel),
         new KeyboardTheme(THEME_ID_FRESHKEY_LIGHT_GLASS, "FreshKeyLightGlass",
                 R.style.KeyboardTheme_FreshKey_LightGlass, R.color.fk_light_glass_panel),
+        new KeyboardTheme(THEME_ID_FRESHKEY_AURORA, "FreshKeyAurora", R.style.KeyboardTheme_FreshKey_Aurora,
+                R.color.fk_aurora_panel),
     };
 
     public final int mThemeId;

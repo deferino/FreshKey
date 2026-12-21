@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 FreshKey Contributors
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<!-- The keys of the FreshKey Aurora theme, with the same states as fk_key_bg. Only for Android versions
+     before 10: the GlassKeyPainter draws them on the others. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Confirm key (Done, Go, Search...) -->
+    <item android:state_active="true" android:drawable="@drawable/fk_aurora_done_shape" />
+    <!-- Shift with caps lock on -->
+    <item android:state_checkable="true" android:state_checked="true" android:drawable="@drawable/fk_aurora_done_shape" />
+    <!-- Shift -->
+    <item android:state_checkable="true" android:drawable="@drawable/fk_aurora_action_shape" />
+    <item android:state_empty="true" android:drawable="@android:color/transparent" />
+    <item android:drawable="@drawable/fk_aurora_key_shape" />
+</selector>

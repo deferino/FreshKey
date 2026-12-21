@@ -151,10 +151,10 @@ final class TextsPanel {
         mHint = mRes.getString(R.string.texts_hint);
 
         final TypedArray colors = context.obtainStyledAttributes(R.styleable.TextsPanelColors);
+        mTextColor = colors.getColor(R.styleable.TextsPanelColors_fkTextColor, 0);
         mHintColor = colors.getColor(R.styleable.TextsPanelColors_fkHintColor, 0);
         mActionColor = colors.getColor(R.styleable.TextsPanelColors_functionalTextColor, 0);
         colors.recycle();
-        mTextColor = context.getColor(R.color.fk_text);
         mFocusTextColor = context.getColor(R.color.fk_on_mint);
         mTextSize = mRes.getDimension(R.dimen.fk_texts_text);
         mTitleSize = mRes.getDimension(R.dimen.fk_texts_title);

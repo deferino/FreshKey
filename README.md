@@ -21,11 +21,11 @@ Added for TV:
 - Saved texts and clipboard history, one press away ([details](#saved-texts-and-clipboard-history))
 - Copy and Paste keys in place of the comma and period keys, with long-press Copy for the whole text ([details](#copy-and-paste-keys))
 - Centered compact keyboard, or a floating card with a gap from the bottom edge
-- Optional "Minimal TV style" (in Appearance): keys without frames on a panel as wide as the screen, the focus as a circle, common punctuation next to the letters and the confirm key on the right. It works with every language and both themes
+- Optional "Minimal TV style" (in Appearance): keys without frames on a panel as wide as the screen, the focus as a circle, common punctuation next to the letters and the confirm key on the right. It works with every language and every theme
 - Adjustable keyboard width, height and distance from the bottom edge. The defaults give a compact TV look out of the box: centered, 80% wide, 70% high, with the number row on. Sizes are relative to the screen, so it looks about the same on every TV. The "Modern TV style" switch in Appearance turns this look on or off in one press, whatever theme you use. Switching it off brings back your previous settings
 - Shows up in the TV launcher (Leanback) with its own icon and banner
 - Settings screen designed for TV: dark two-pane layout, large text, clear D-pad focus, safe-area margins
-- Four themes: FreshKey Dark (the default), FreshKey Light, and a translucent version of each that shows what is behind the keyboard: FreshKey Glass and FreshKey Light Glass. There is no blur, so they are drawn as fast as the others. The background of the settings follows the theme
+- Five themes. FreshKey Dark (the default) and FreshKey Light, a translucent version of each that shows what is behind the keyboard (FreshKey Glass and FreshKey Light Glass), and FreshKey Aurora: dark letters on bright glass keys over a soft picture. There is no blur, so they are drawn as fast as the others. The background of the settings follows the theme
 - "Key frames" (in Appearance): every key is a box, or, switched off, a flat design with the letters right on the panel. Works in every theme
 
 Also included:
@@ -58,6 +58,11 @@ Not included, and not planned: emoji, GIFs, spell checking, swipe typing, voice 
 <p align="center">
   <img src="images/keyboard-light-glass.webp" alt="Keyboard with the FreshKey Light Glass theme" width="420">
   <img src="images/keyboard-light-glass-flat.webp" alt="Keyboard with the FreshKey Light Glass theme, without key frames" width="420">
+</p>
+
+<p align="center">
+  <img src="images/keyboard-aurora.webp" alt="Keyboard with the FreshKey Aurora theme" width="420">
+  <img src="images/keyboard-aurora-flat.webp" alt="Keyboard with the FreshKey Aurora theme, without key frames" width="420">
 </p>
 
 ## Copy and Paste keys
@@ -106,7 +111,7 @@ earlier measurements from the original project. Numbers differ by device, Androi
 
 | Metric | Gboard TV | FreshKey |
 | --- | --- | --- |
-| APK size | 24.1 MB | 0.79 MB |
+| APK size | 24.1 MB | 0.81 MB |
 | RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
 | RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it), up to about 1 MB more with the Glass themes |
 | Threads, idle | 59-60 | 16 |
