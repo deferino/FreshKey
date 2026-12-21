@@ -54,11 +54,16 @@
         android:icon="@drawable/fk_ic_lock"
         android:layout="@layout/tv_preference_legal"
         android:widgetLayout="@layout/tv_preference_chevron"
-        android:key="privacy_policy" />
+        android:fragment="com.deferino.freshkey.ime.settings.TextPageFragment"
+        android:key="privacy_policy">
+        <extra android:name="title" android:value="@string/privacy_policy" />
+        <extra android:name="text" android:value="@string/privacy_policy_text" />
+    </Preference>
     <Preference
         android:title="@string/license"
         android:icon="@drawable/fk_ic_license"
         android:layout="@layout/tv_preference_legal"
         android:widgetLayout="@layout/tv_preference_chevron"
+        android:fragment="com.deferino.freshkey.ime.settings.LicenseSettingsFragment"
         android:key="license" />
 </PreferenceScreen>

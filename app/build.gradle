@@ -1,3 +1,5 @@
+import javax.inject.Inject
+
 apply plugin: 'com.android.application'
 
 // Optional release signing: put keystore.properties (storeFile, storePassword, keyAlias, keyPassword)
@@ -45,4 +47,33 @@ android {
 }
 
 dependencies {
+}
+
+// The license texts are shown in the settings. Their only copy is in the root of the project.
+abstract class CopyLegalTexts extends DefaultTask {
+    @InputFiles
+    abstract ConfigurableFileCollection getTexts()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDirectory()
+
+    @Inject
+    abstract FileSystemOperations getFileSystem()
+
+    @TaskAction
+    void copyTexts() {
+        fileSystem.sync {
+            from texts
+            into outputDirectory
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def copyLegalTexts = tasks.register("copy${variant.name.capitalize()}LegalTexts", CopyLegalTexts) {
+            texts.from rootProject.files('LICENSE', 'NOTICE', 'licenses/DM-Sans-OFL.txt')
+        }
+        variant.sources.assets.addGeneratedSourceDirectory(copyLegalTexts) { it.outputDirectory }
+    }
 }

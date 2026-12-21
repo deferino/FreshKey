@@ -1,0 +1,42 @@
+FreshKey, Android TV ve Google TV için kumandayla yazmaya göre yapılmış küçük bir klavyedir. Hangi tuşta olduğunuz her zaman kolayca görünür, bütün tuşlara yön tuşları ve OK ile ulaşılır.
+
+Kumandaya göre
+• Ekranın ortasında kompakt klavye; arkasındakini görmeye devam edersiniz
+• Daha fazla karakter için OK tuşunu basılı tutun
+• Kopyala, yapıştır ve imleç tuşları klavyenin üzerinde
+• Kumandanın mavi tuşu kayıtlı metinlerinizi açar
+
+Kayıtlı metinler ve pano
+• E-posta adresi gibi sık yazdıklarınızı kaydedin, tek tuşla yazın
+• Son kopyaladığınız 10 metinden birini seçin
+• İki liste de TV'nizde kalır, istediğiniz an silebilirsiniz
+
+Altı tema
+• Dark, Light, Glass, Light Glass, Aurora ve Aurora Glass
+• Tuş çerçeveleri açık ya da kapalı
+• Ekran genişliğinde yalın stil
+• Genişliği, yüksekliği ve konumu ayarlayabilirsiniz
+
+Gizli
+• Hiçbir izin istemez, internet izni bile yoktur
+• Reklam, izleme ve hesap yoktur
+• Açık kaynaklıdır
+
+Hafif
+• Uygulama 1 MB'tan küçüktür
+• Ek kütüphane ve arka plan görevi yoktur
+
+Diller
+60'tan fazla dil, birçoğunda birden çok düzen. Birden fazla dil kullanabilir ve klavyeden aralarında geçiş yapabilirsiniz.
+
+Başlarken
+1. FreshKey'i açın ve çıkan mesajda Tamam'a basın.
+2. TV'nizin klavye ayarlarında FreshKey'i etkinleştirin.
+3. Geçerli klavye olarak FreshKey'i seçin.
+Bu ayarların adları TV'nin markasına göre değişir.
+
+Bilmeniz iyi olur
+FreshKey yalnız yazı yazar. Kelime önerisi, sesle yazma ve emoji yoktur.
+Telefonunuzdaki kumanda uygulaması bağlıysa TV, telefonun klavyesini kullanabilir.
+
+Android TV ve Google TV, Google LLC'nin ticari markalarıdır. FreshKey'in Google ile bağlantısı yoktur.

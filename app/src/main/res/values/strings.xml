@@ -120,7 +120,14 @@
     <string name="generic_language_layouts"><xliff:g id="LANGUAGE_NAME" example="English (US)">%s</xliff:g> keyboard layouts</string>
     <string name="change_keyboard">Change keyboard</string>
     <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_policy_text"><b>FreshKey does not collect, send, share or sell your data.</b> What you type stays on your device.\n\n<b>No permissions.</b> The app asks for no permissions at all, not even for the Internet, so it cannot send anything over the network. It has no ads, no analytics and no accounts.\n\n<b>Stored on this device.</b> Your settings, the texts that you save yourself, and the clipboard history: the last 10 texts copied while FreshKey is your keyboard, in whichever app. Copies made in password fields with the Copy key and copies that an app marks as sensitive are left out. An app that does not mark a password cannot be recognized, so clear the history after copying one.\n\n<b>Delete it at any time.</b> You can delete single texts, clear the history, or switch it off, which deletes it too. Uninstalling FreshKey deletes everything.\n\n<b>Backup.</b> If the backup of Android is on, the system may back up your settings. The saved texts and the clipboard history are left out of the backup and of the transfer to a new device. The app does not encrypt them; like the data of any app, other apps cannot read them.\n\n<b>Questions.</b> The developer of FreshKey is deferino. The e-mail address is on the page of FreshKey in Google Play.</string>
     <string name="license">License</string>
+    <string name="license_app">License of FreshKey</string>
+    <string name="license_notices">Origin and copyright notices</string>
+    <string name="license_notices_summary">The projects FreshKey is based on and their authors</string>
+    <string name="license_font">License of the font</string>
+    <string name="tv_desc_license">FreshKey is open source software.</string>
+    <string name="tv_desc_text_page">Scroll with the up and down buttons.</string>
     <string name="test_keyboard">Test keyboard</string>
     <string name="centered_keyboard">Centered compact keyboard (Modern TV style)</string>
     <string name="centered_keyboard_summary">Display the keyboard as a compact card in the center of the screen</string>

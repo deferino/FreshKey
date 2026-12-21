@@ -1,0 +1,1 @@
+The first release of FreshKey: a light keyboard for the TV remote with six themes, saved texts and a clipboard history.

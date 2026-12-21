@@ -21,6 +21,6 @@
 <resources>
     <string name="freshkey_name" translatable="false">FreshKey</string>
     <string name="freshkey_settings" translatable="false">FreshKey Settings</string>
-    <string name="privacy_policy_url" translatable="false">https://github.com/deferino/FreshKey/blob/master/PRIVACY.md</string>
-    <string name="license_url" translatable="false">https://github.com/deferino/FreshKey/blob/master/LICENSE</string>
+    <string name="license_app_name" translatable="false">Apache License 2.0</string>
+    <string name="license_font_name" translatable="false">DM Sans, SIL Open Font License 1.1</string>
 </resources>

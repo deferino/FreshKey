@@ -121,6 +121,11 @@
     <dimen name="fk_category_text">13sp</dimen>
     <dimen name="fk_category_padding_bottom">4dp</dimen>
 
+    <!-- Settings: a page with a text to read -->
+    <dimen name="fk_text_page_text">14.5sp</dimen>
+    <dimen name="fk_text_page_bottom">27dp</dimen>
+    <dimen name="fk_text_page_scrollbar">4dp</dimen>
+
     <!-- Dialogs -->
     <dimen name="fk_dialog_radius">17.5dp</dimen>
     <dimen name="fk_dialog_border">1dp</dimen>

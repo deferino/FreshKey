@@ -162,6 +162,13 @@ keyAlias=...
 keyPassword=...
 ```
 
+### Bundle for Google Play
+
+Google Play does not accept the debug key. `scripts/create-upload-key.ps1` creates your own key, asks for a
+password for it and writes `keystore.properties`. After that, `scripts\build.bat auto bundle` (or
+`./gradlew bundleRelease`) makes the signed bundle: `app/build/outputs/bundle/release/app-release.aab`.
+The manifest requires `android.software.leanback`, so Google Play offers the app only to TVs.
+
 ### Windows helper scripts
 
 `scripts/` has batch files that build and install in one step. Copy `scripts/tv.example.txt` to
@@ -171,7 +178,7 @@ keyPassword=...
 ## Notes
 
 - Application ID, namespace and Java package: `com.deferino.freshkey`.
-- Privacy: see [PRIVACY.md](PRIVACY.md).
+- Privacy: see [PRIVACY.md](PRIVACY.md). The policy and the licenses can be read in the settings of the app too.
 
 ## Licence
 

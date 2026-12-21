@@ -18,15 +18,11 @@
 package com.deferino.freshkey.ime.settings;
 
 import android.app.AlertDialog;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.Intent;
 import android.content.res.Resources;
-import android.net.Uri;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceScreen;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
@@ -38,8 +34,6 @@ import com.deferino.freshkey.R;
 import com.deferino.freshkey.ime.utils.ApplicationUtils;
 
 public final class SettingsFragment extends InputMethodSettingsFragment {
-    private static final String TAG = "SettingsFragment";
-
     @Override
     public void onCreate(final Bundle icicle) {
         super.onCreate(icicle);
@@ -47,7 +41,6 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
         final PreferenceScreen preferenceScreen = getPreferenceScreen();
         preferenceScreen.setTitle(
                 ApplicationUtils.getActivityTitleResId(getActivity(), SettingsActivity.class));
-        final Resources res = getResources();
 
         final Preference testKeyboardPref = findPreference("test_keyboard");
         if (testKeyboardPref != null) {
@@ -59,21 +52,6 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
                 }
             });
         }
-
-        findPreference("privacy_policy").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
-            @Override
-            public boolean onPreferenceClick(Preference preference) {
-                openUrl(res.getString(R.string.privacy_policy_url));
-                return true;
-            }
-        });
-        findPreference("license").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
-            @Override
-            public boolean onPreferenceClick(Preference preference) {
-                openUrl(res.getString(R.string.license_url));
-                return true;
-            }
-        });
     }
 
     @Override
@@ -133,12 +111,4 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
         }, 150);
     }
 
-    private void openUrl(String uri) {
-        try {
-            final Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
-            startActivity(browserIntent);
-        } catch (ActivityNotFoundException e) {
-            Log.e(TAG, "Browser not found");
-        }
-    }
 }

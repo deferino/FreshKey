@@ -58,7 +58,14 @@
     <string name="generic_language_layouts"><xliff:g id="LANGUAGE_NAME">%s</xliff:g> klavye düzenleri</string>
     <string name="change_keyboard">Klavyeyi değiştir</string>
     <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="privacy_policy_text"><b>FreshKey verilerinizi toplamaz, göndermez, paylaşmaz ve satmaz.</b> Yazdıklarınız cihazınızda kalır.\n\n<b>İzin yok.</b> Uygulama hiçbir izin istemez, internet izni bile yoktur; bu yüzden ağ üzerinden bir şey gönderemez. Reklam, izleme ve hesap yoktur.\n\n<b>Bu cihazda saklananlar.</b> Ayarlarınız, kendi kaydettiğiniz metinler ve pano geçmişi: FreshKey klavyeniz olarak seçiliyken hangi uygulamada olursa olsun kopyalanan son 10 metin. Parola alanlarında Kopyala tuşuyla yapılan kopyalar ve uygulamaların hassas olarak işaretlediği kopyalar alınmaz. Parolayı işaretlemeyen bir uygulama anlaşılamaz; böyle bir kopyadan sonra geçmişi temizleyin.\n\n<b>İstediğiniz an silin.</b> Metinleri tek tek silebilir, geçmişi temizleyebilir ya da kapatabilirsiniz; kapatınca geçmiş de silinir. FreshKey kaldırılınca hepsi silinir.\n\n<b>Yedekleme.</b> Android yedeklemesi açıksa sistem ayarlarınızı yedekleyebilir. Kayıtlı metinler ve pano geçmişi yedeğe ve yeni cihaza aktarıma dahil edilmez. Uygulama bunları şifrelemez; her uygulamanın verisi gibi diğer uygulamalar okuyamaz.\n\n<b>Sorularınız.</b> FreshKey\'in geliştiricisi deferino\'dur. E-posta adresi, FreshKey\'in Google Play sayfasındadır.</string>
     <string name="license">Lisans</string>
+    <string name="license_app">FreshKey lisansı</string>
+    <string name="license_notices">Köken ve telif bildirimleri</string>
+    <string name="license_notices_summary">FreshKey\'in dayandığı projeler ve yazarları</string>
+    <string name="license_font">Yazı tipi lisansı</string>
+    <string name="tv_desc_license">FreshKey açık kaynaklı bir yazılımdır.</string>
+    <string name="tv_desc_text_page">Yukarı ve aşağı tuşlarıyla kaydırın.</string>
     <string name="test_keyboard">Klavyeyi test et</string>
     <string name="centered_keyboard">Ortalanmış kompakt klavye (Modern TV stili)</string>
     <string name="centered_keyboard_summary">Klavyeyi tüm ekran yerine ekranın ortasında kompakt olarak göster</string>
