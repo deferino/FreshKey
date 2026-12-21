@@ -40,6 +40,7 @@ import com.deferino.freshkey.R;
 import com.deferino.freshkey.keyboard.internal.KeyboardBuilder;
 import com.deferino.freshkey.keyboard.internal.KeyboardParams;
 import com.deferino.freshkey.keyboard.internal.MinimalKeyLayout;
+import com.deferino.freshkey.keyboard.internal.TextsKey;
 import com.deferino.freshkey.keyboard.internal.UniqueKeysCache;
 import com.deferino.freshkey.ime.Subtype;
 import com.deferino.freshkey.ime.utils.InputTypeUtils;
@@ -106,6 +107,7 @@ public final class KeyboardLayoutSet {
         int mKeyboardBottomOffset;
         boolean mShowMoreKeys;
         boolean mShowNumberRow;
+        boolean mTextsKeyEnabled;
         float mMinimalStyleScale;
         String mConfirmLabel;
         // Sparse array of KeyboardLayoutSet element parameters indexed by element's id.
@@ -186,6 +188,9 @@ public final class KeyboardLayoutSet {
         builder.setAllowRedundantMoreKes(elementParams.mAllowRedundantMoreKeys);
         final int keyboardXmlId = elementParams.mKeyboardXmlId;
         builder.load(keyboardXmlId, id);
+        if (id.mTextsKeyEnabled && id.isAlphabetKeyboard()) {
+            TextsKey.addTo(params);
+        }
         if (id.isMinimalStyle()) {
             MinimalKeyLayout.arrange(params, baseGrid);
         }
@@ -264,6 +269,11 @@ public final class KeyboardLayoutSet {
 
         public Builder setShowNumberRow(final boolean enabled) {
             mParams.mShowNumberRow = enabled;
+            return this;
+        }
+
+        public Builder setTextsKeyEnabled(final boolean enabled) {
+            mParams.mTextsKeyEnabled = enabled;
             return this;
         }
 

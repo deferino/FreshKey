@@ -59,6 +59,8 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
     public static final String PREF_SHOW_NUMBER_ROW = "pref_show_number_row";
     public static final String PREF_SPACE_SWIPE = "pref_space_swipe";
     public static final String PREF_DELETE_SWIPE = "pref_delete_swipe";
+    public static final String PREF_TEXTS_KEY = "pref_texts_key";
+    public static final String PREF_CLIPBOARD_HISTORY = "pref_clipboard_history";
     public static final String PREF_KEY_FRAMES = "pref_key_frames";
     public static final String PREF_MINIMAL_STYLE = "pref_minimal_style";
     public static final String PREF_CENTERED_KEYBOARD = "pref_centered_keyboard";
@@ -153,6 +155,8 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
                     case PREF_ENABLE_IME_SWITCH:
                     case PREF_DELETE_SWIPE:
                     case PREF_SPACE_SWIPE:
+                    case PREF_TEXTS_KEY:
+                    case PREF_CLIPBOARD_HISTORY:
                     case PREF_KEY_FRAMES:
                     case PREF_MINIMAL_STYLE:
                     case PREF_CENTERED_KEYBOARD:
@@ -237,6 +241,14 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
 
     public static boolean readDeleteSwipeEnabled(final SharedPreferences prefs) {
         return prefs.getBoolean(PREF_DELETE_SWIPE, false);
+    }
+
+    public static boolean readTextsKeyEnabled(final SharedPreferences prefs) {
+        return prefs.getBoolean(PREF_TEXTS_KEY, true);
+    }
+
+    public static boolean readClipboardHistoryEnabled(final SharedPreferences prefs) {
+        return prefs.getBoolean(PREF_CLIPBOARD_HISTORY, true);
     }
 
     public static boolean readKeyFramesEnabled(final SharedPreferences prefs) {

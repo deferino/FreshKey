@@ -38,7 +38,9 @@ import java.util.concurrent.Executors;
 
 import com.deferino.freshkey.ime.common.Constants;
 import com.deferino.freshkey.ime.common.StringUtils;
+import com.deferino.freshkey.ime.settings.Settings;
 import com.deferino.freshkey.ime.settings.SpacingAndPunctuations;
+import com.deferino.freshkey.ime.texts.ClipboardRecorder;
 import com.deferino.freshkey.ime.utils.CapsModeUtils;
 
 /**
@@ -284,13 +286,24 @@ public final class RichInputConnection {
         }
     }
 
+    /** The whole text of the field without the spaces around it, or null when it is empty. */
+    public String getTypedText() {
+        final CharSequence text = getEditorFullText();
+        final String typed = (text == null) ? "" : text.toString().trim();
+        return typed.isEmpty() ? null : typed;
+    }
+
     private void copyToClipboard(final CharSequence text) {
         if (text == null || text.length() == 0) {
             return;
         }
         final ClipboardManager clipboard = (ClipboardManager) mService.getSystemService(Context.CLIPBOARD_SERVICE);
         if (clipboard != null) {
-            clipboard.setPrimaryClip(ClipData.newPlainText("text", text));
+            final ClipData clip = ClipData.newPlainText("text", text);
+            if (Settings.getInstance().getCurrent().mInputAttributes.mIsPasswordField) {
+                ClipboardRecorder.markSensitive(clip);
+            }
+            clipboard.setPrimaryClip(clip);
         }
     }
 

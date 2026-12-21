@@ -65,6 +65,8 @@ public final class KeyboardId {
     public final String mCustomActionLabel;
     public final boolean mShowMoreKeys;
     public final boolean mShowNumberRow;
+    /** Whether the letters have the key for the saved texts and the clipboard history. */
+    public final boolean mTextsKeyEnabled;
     /** Scale of the key grid in the minimal TV style, or 0 in the other styles. */
     public final float mMinimalStyleScale;
     /** Text of the confirm key in the minimal TV style, or null for its icon. */
@@ -87,6 +89,7 @@ public final class KeyboardId {
                 ? mEditorInfo.actionLabel.toString() : null;
         mShowMoreKeys = params.mShowMoreKeys;
         mShowNumberRow = params.mShowNumberRow;
+        mTextsKeyEnabled = params.mTextsKeyEnabled;
         mMinimalStyleScale = params.mMinimalStyleScale;
         mConfirmLabel = params.mConfirmLabel;
 
@@ -110,6 +113,7 @@ public final class KeyboardId {
                 id.navigatePrevious(),
                 id.mSubtype,
                 id.mThemeId,
+                id.mTextsKeyEnabled,
                 id.mMinimalStyleScale,
                 id.mConfirmLabel
         });
@@ -133,6 +137,7 @@ public final class KeyboardId {
                 && other.navigatePrevious() == navigatePrevious()
                 && other.mSubtype.equals(mSubtype)
                 && other.mThemeId == mThemeId
+                && other.mTextsKeyEnabled == mTextsKeyEnabled
                 && other.mMinimalStyleScale == mMinimalStyleScale
                 && TextUtils.equals(other.mConfirmLabel, mConfirmLabel);
     }

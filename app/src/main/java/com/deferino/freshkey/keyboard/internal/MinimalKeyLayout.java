@@ -152,6 +152,7 @@ public final class MinimalKeyLayout {
         final Key delete = take(Constants.CODE_DELETE);
         final Key symbols = take(Constants.CODE_SWITCH_ALPHA_SYMBOL);
         final Key language = take(Constants.CODE_LANGUAGE_SWITCH);
+        final Key texts = take(Constants.CODE_TEXTS);
         final Key copy = take(Constants.CODE_COPY);
         final Key paste = take(Constants.CODE_PASTE);
         final Key space = take(Constants.CODE_SPACE);
@@ -208,6 +209,7 @@ public final class MinimalKeyLayout {
         startColumn += place(symbols, lastRow, startColumn, 1);
         startColumn += place(shift, lastRow, startColumn, 1);
         startColumn += place(language, lastRow, startColumn, 1);
+        startColumn += place(texts, lastRow, startColumn, 1);
         endColumn -= place(right, lastRow, endColumn - 1, 1);
         endColumn -= place(left, lastRow, endColumn - 1, 1);
         endColumn -= place(copy, lastRow, endColumn - 1, 1);

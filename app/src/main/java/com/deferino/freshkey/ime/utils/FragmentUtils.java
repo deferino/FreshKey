@@ -25,6 +25,7 @@ import com.deferino.freshkey.ime.settings.LanguagesSettingsFragment;
 import com.deferino.freshkey.ime.settings.PreferencesSettingsFragment;
 import com.deferino.freshkey.ime.settings.SettingsFragment;
 import com.deferino.freshkey.ime.settings.SingleLanguageSettingsFragment;
+import com.deferino.freshkey.ime.settings.TextsSettingsFragment;
 import com.deferino.freshkey.ime.settings.ThemeSettingsFragment;
 
 public class FragmentUtils {
@@ -34,6 +35,7 @@ public class FragmentUtils {
         sSettingsFragments.add(KeyPressSettingsFragment.class.getName());
         sSettingsFragments.add(AppearanceSettingsFragment.class.getName());
         sSettingsFragments.add(ThemeSettingsFragment.class.getName());
+        sSettingsFragments.add(TextsSettingsFragment.class.getName());
         sSettingsFragments.add(SettingsFragment.class.getName());
         sSettingsFragments.add(LanguagesSettingsFragment.class.getName());
         sSettingsFragments.add(SingleLanguageSettingsFragment.class.getName());

@@ -121,6 +121,7 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
         builder.setLanguageSwitchKeyEnabled(mService.shouldShowLanguageSwitchKey());
         builder.setShowSpecialChars(settingsValues.mShowSpecialChars);
         builder.setShowNumberRow(settingsValues.mShowNumberRow);
+        builder.setTextsKeyEnabled(settingsValues.mTextsKeyEnabled);
         if (settingsValues.mMinimalStyleEnabled) {
             builder.setMinimalStyle(
                     settingsValues.mKeyboardWidthScale / SettingsValues.DEFAULT_WIDTH_SCALE,

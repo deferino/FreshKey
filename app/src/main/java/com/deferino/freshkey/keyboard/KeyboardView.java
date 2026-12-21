@@ -451,7 +451,7 @@ public class KeyboardView extends View {
         drawPanelBorder(canvas);
     }
 
-    private void drawPanelBorder(final Canvas canvas) {
+    protected final void drawPanelBorder(final Canvas canvas) {
         if (mCenteredMode) {
             drawCenteredCardBorder(canvas);
         } else if (mMinimalStyle) {
@@ -593,10 +593,14 @@ public class KeyboardView extends View {
 
     // The focused key grows a little and glows. While it is pressed it goes back to its own size.
     private void onDrawKeyHighlight(final Key key, final Canvas canvas) {
-        final int width = key.getWidth();
-        final int height = key.getHeight();
+        drawHighlight(canvas, key.getWidth(), key.getHeight(), key.isPressed());
+    }
+
+    /** Draws the bright box of the focus from the corner of the canvas. */
+    protected final void drawHighlight(final Canvas canvas, final int width, final int height,
+            final boolean pressed) {
         int growth = 0;
-        if (!key.isPressed()) {
+        if (!pressed) {
             growth = mFocusGrowth;
             final int extent = mFocusHaloExtent;
             mFocusHalo.setBounds(-extent, -extent, width + extent, height + extent);
@@ -605,6 +609,13 @@ public class KeyboardView extends View {
         mFocusRect.set(-growth, -growth, width + growth, height + growth);
         canvas.drawRoundRect(mFocusRect, mFocusRadius, mFocusRadius, mFocusPaint);
         drawFocusGloss(canvas, mFocusRadius);
+    }
+
+    /** Draws the box behind a text of the list, in the styles that have boxes. */
+    protected final void drawTextBox(final Canvas canvas, final int width, final int height) {
+        if (mKeyFrames && !mMinimalStyle) {
+            canvas.drawRoundRect(0, 0, width, height, mFocusRadius, mFocusRadius, mBarPaint);
+        }
     }
 
     private boolean isSpaceBar(final Key key) {

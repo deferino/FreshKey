@@ -66,6 +66,8 @@ public final class Constants {
      */
     // The code to show input method picker.
     public static final int CUSTOM_CODE_SHOW_INPUT_METHOD_PICKER = 1;
+    // The code to open the settings screen of the saved texts.
+    public static final int CUSTOM_CODE_EDIT_SAVED_TEXTS = 2;
 
     /**
      * Some common keys code. Must be positive.
@@ -106,6 +108,7 @@ public final class Constants {
     public static final int CODE_CURSOR_RIGHT = -15;
     public static final int CODE_COPY = -16;
     public static final int CODE_COPY_ALL = -17;
+    public static final int CODE_TEXTS = -18;
 
     public static boolean isLetterCode(final int code) {
         return code >= CODE_SPACE;
@@ -122,6 +125,7 @@ public final class Constants {
         case CODE_PASTE: return "paste";
         case CODE_COPY: return "copy";
         case CODE_COPY_ALL: return "copyAll";
+        case CODE_TEXTS: return "texts";
         case CODE_ACTION_NEXT: return "actionNext";
         case CODE_ACTION_PREVIOUS: return "actionPrevious";
         case CODE_LANGUAGE_SWITCH: return "languageSwitch";

@@ -102,6 +102,9 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     // TODO: Consider extending to support multiple more keys panels
     private MoreKeysPanel mMoreKeysPanel;
 
+    // The saved texts and the clipboard history, or null while the keys are shown.
+    private TextsPanel mTextsPanel;
+
     private final KeyDetector mKeyDetector;
     private final NonDistinctMultitouchHelper mNonDistinctMultitouchHelper;
 
@@ -491,6 +494,40 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         }
     }
 
+    /**
+     * Shows the saved texts and the clipboard history in the place of the keys.
+     * @param typedText the text of the field, which can be saved, or null.
+     */
+    public void showTexts(final String typedText) {
+        if (getKeyboard() == null || mIsDpadCenterDown || isShowingMoreKeysPanel()) {
+            return;
+        }
+        mTextsPanel = new TextsPanel(this, mKeyboardActionListener, typedText);
+        invalidate();
+    }
+
+    public boolean isShowingTexts() {
+        return mTextsPanel != null;
+    }
+
+    public void hideTexts() {
+        if (mTextsPanel != null) {
+            mTextsPanel.cancelPress();
+            mTextsPanel = null;
+            invalidateAllKeys();
+        }
+    }
+
+    @Override
+    protected void onDraw(final Canvas canvas) {
+        if (mTextsPanel != null) {
+            mTextsPanel.draw(canvas);
+            drawPanelBorder(canvas);
+            return;
+        }
+        super.onDraw(canvas);
+    }
+
     public void startDoubleTapShiftKeyTimer() {
         mTimerHandler.startDoubleTapShiftKeyTimer();
     }
@@ -507,6 +544,9 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     public boolean onTouchEvent(final MotionEvent event) {
         if (getKeyboard() == null) {
             return false;
+        }
+        if (mTextsPanel != null) {
+            return mTextsPanel.onTouchEvent(event);
         }
         if (mNonDistinctMultitouchHelper != null) {
             if (event.getPointerCount() > 1 && mTimerHandler.isInKeyRepeat()) {
@@ -545,11 +585,13 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     }
 
     public void closing() {
+        hideTexts();
         cancelAllOngoingEvents();
         mMoreKeysKeyboardCache.clear();
     }
 
     public void onHideWindow() {
+        hideTexts();
         onDismissMoreKeysPanel();
         mIsDpadCenterDown = false;
         mIgnoreNextDpadCenterUp = false;
@@ -568,6 +610,9 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         final Keyboard keyboard = getKeyboard();
         if (keyboard == null) {
             return false;
+        }
+        if (mTextsPanel != null) {
+            return mTextsPanel.onArrow(keyCode);
         }
         if (isShowingMoreKeysPanel() && mMoreKeysPanel instanceof MoreKeysKeyboardView) {
             return ((MoreKeysKeyboardView) mMoreKeysPanel).moveDpadFocus(keyCode);
@@ -602,6 +647,14 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         final Keyboard keyboard = getKeyboard();
         if (keyboard == null) {
             return false;
+        }
+        if (mTextsPanel != null) {
+            if (event.getRepeatCount() == 0) {
+                mTextsPanel.onPress();
+            } else if (event.isLongPress()) {
+                mTextsPanel.onLongPress();
+            }
+            return true;
         }
         if (event.getRepeatCount() > 0 || mIsDpadCenterDown) {
             if (event.isLongPress() && !isShowingMoreKeysPanel()) {
@@ -640,6 +693,10 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     }
 
     public boolean handleDpadCenterUp(final KeyEvent event) {
+        if (mTextsPanel != null) {
+            mTextsPanel.onRelease();
+            return true;
+        }
         if (mIgnoreNextDpadCenterUp) {
             mIgnoreNextDpadCenterUp = false;
             mIsDpadCenterDown = false;
@@ -670,6 +727,12 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     }
 
     public boolean handleBackKey() {
+        if (mTextsPanel != null) {
+            if (!mTextsPanel.onBack()) {
+                hideTexts();
+            }
+            return true;
+        }
         if (isShowingMoreKeysPanel()) {
             PointerTracker.detachMoreKeysPanelsForDpad();
             onDismissMoreKeysPanel();

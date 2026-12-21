@@ -102,13 +102,19 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
                 dialog.dismiss();
             }
         });
+        showWithKeyboard(dialog, editText);
+    }
+
+    /** Shows a dialog with a text field and opens the keyboard for the field. */
+    static void showWithKeyboard(final AlertDialog dialog, final EditText editText) {
+        final Context context = editText.getContext();
         if (dialog.getWindow() != null) {
             dialog.getWindow().setSoftInputMode(
                     WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
         }
         dialog.show();
         if (dialog.getWindow() != null) {
-            final Resources res = getResources();
+            final Resources res = context.getResources();
             final int width = res.getDimensionPixelSize(R.dimen.fk_test_dialog_width)
                     + 2 * res.getDimensionPixelSize(R.dimen.fk_dialog_inset);
             dialog.getWindow().setLayout(Math.min(width, res.getDisplayMetrics().widthPixels),

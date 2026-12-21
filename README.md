@@ -18,6 +18,7 @@ Added for TV:
 - Navigate the keys with the D-pad and press OK to type, with a clear focus highlight on the active key
 - The long-press alternatives popup (accents, symbols) also works with the D-pad
 - Left/right cursor keys in the bottom row
+- Saved texts and clipboard history, one press away ([details](#saved-texts-and-clipboard-history))
 - Copy and Paste keys in place of the comma and period keys, with long-press Copy for the whole text ([details](#copy-and-paste-keys))
 - Centered compact keyboard, or a floating card with a gap from the bottom edge
 - Optional "Minimal TV style" (in Appearance): keys without frames on a panel as wide as the screen, the focus as a circle, common punctuation next to the letters and the confirm key on the right. It works with every language and both themes
@@ -79,6 +80,25 @@ Smart selection handling, while text is highlighted by the Copy key:
 
 The comma and period keys are still available on the ?123 symbols layout, and in the Paste long-press popup.
 
+## Saved texts and clipboard history
+
+<p align="center">
+  <img src="images/keyboard-texts.webp" alt="The list with the saved texts and the clipboard history" width="640">
+</p>
+
+The bookmark key (left of the spacebar) or the blue button of the remote opens a list in the place of the keys:
+the texts you saved on the left, the last 10 copied texts on the right.
+
+- **OK:** types the text. A text that does not fit in its row is shown in full at the bottom.
+- **Long press on OK:** saves a copied text, moves a saved text to the top, or deletes it.
+- **Save what is typed:** saves the content of the text field. It is not offered in password fields.
+- **Add or edit:** opens "Saved texts and clipboard" in the settings, where you can add, change and delete texts.
+- **Clear history:** press it twice.
+- **Back** or the blue button closes the list.
+
+The same settings screen hides the bookmark key (the blue button keeps working) and switches the clipboard history
+off, which also deletes it. Both lists stay on the device: see [PRIVACY.md](PRIVACY.md).
+
 ## Compared with Gboard on TV
 
 Measured with adb (`dumpsys meminfo`, `ps`, `top`). FreshKey: release build on a TV with Android 11. Gboard:
@@ -86,7 +106,7 @@ earlier measurements from the original project. Numbers differ by device, Androi
 
 | Metric | Gboard TV | FreshKey |
 | --- | --- | --- |
-| APK size | 24.1 MB | 0.77 MB |
+| APK size | 24.1 MB | 0.79 MB |
 | RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
 | RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it), up to about 1 MB more with the Glass themes |
 | Threads, idle | 59-60 | 16 |

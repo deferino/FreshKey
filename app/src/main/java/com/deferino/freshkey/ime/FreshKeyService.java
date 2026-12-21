@@ -67,6 +67,8 @@ import com.deferino.freshkey.ime.inputlogic.InputLogic;
 import com.deferino.freshkey.ime.settings.Settings;
 import com.deferino.freshkey.ime.settings.SettingsActivity;
 import com.deferino.freshkey.ime.settings.SettingsValues;
+import com.deferino.freshkey.ime.settings.TextsSettingsFragment;
+import com.deferino.freshkey.ime.texts.ClipboardRecorder;
 import com.deferino.freshkey.ime.utils.ApplicationUtils;
 import com.deferino.freshkey.ime.utils.FreshKeyFonts;
 import com.deferino.freshkey.ime.utils.LeakGuardHandlerWrapper;
@@ -97,6 +99,7 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
     final KeyboardSwitcher mKeyboardSwitcher;
 
     private AlertDialog mOptionsDialog;
+    private ClipboardRecorder mClipboardRecorder;
 
     public final UIHandler mHandler = new UIHandler(this);
 
@@ -261,6 +264,7 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
         KeyboardSwitcher.init(this);
         AudioAndHapticFeedbackManager.init(this);
         super.onCreate();
+        mClipboardRecorder = new ClipboardRecorder(this);
 
         // TODO: Resolve mutual dependencies of {@link #loadSettings()} and
         // {@link #resetDictionaryFacilitatorIfNecessary()}.
@@ -279,10 +283,12 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
         mSettings.loadSettings(inputAttributes);
         final SettingsValues currentSettingsValues = mSettings.getCurrent();
         AudioAndHapticFeedbackManager.getInstance().onSettingsChanged(currentSettingsValues);
+        mClipboardRecorder.setEnabled(currentSettingsValues.mClipboardHistoryEnabled);
     }
 
     @Override
     public void onDestroy() {
+        mClipboardRecorder.setEnabled(false);
         mSettings.onDestroy();
         unregisterReceiver(mRingerModeChangeReceiver);
         super.onDestroy();
@@ -640,6 +646,9 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
         switch (requestCode) {
             case Constants.CUSTOM_CODE_SHOW_INPUT_METHOD_PICKER:
                 return showInputMethodPicker();
+            case Constants.CUSTOM_CODE_EDIT_SAVED_TEXTS:
+                launchSettings(TextsSettingsFragment.class.getName());
+                return true;
         }
         return false;
     }
@@ -651,6 +660,15 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
         mOptionsDialog = mRichImm.showSubtypePicker(this,
                 mKeyboardSwitcher.getMainKeyboardView().getWindowToken(), this);
         return mOptionsDialog != null;
+    }
+
+    private void showTexts() {
+        final MainKeyboardView mainKeyboardView = mKeyboardSwitcher.getMainKeyboardView();
+        if (mainKeyboardView != null) {
+            // What is typed in a password field is never offered for saving.
+            mainKeyboardView.showTexts(mSettings.getCurrent().mInputAttributes.mIsPasswordField
+                    ? null : mInputLogic.mConnection.getTypedText());
+        }
     }
 
     public Locale getCurrentLayoutLocale() {
@@ -750,6 +768,10 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
             onUpWithSpacePointerActive();
             return;
         }
+        if (codePoint == Constants.CODE_TEXTS) {
+            showTexts();
+            return;
+        }
         final Event event = createSoftwareKeypressEvent(getCodePointForKeyboard(codePoint), isKeyRepeat);
         onEvent(event);
     }
@@ -778,12 +800,14 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
                         break;
                     case KeyEvent.KEYCODE_BACK:
                     case KeyEvent.KEYCODE_ESCAPE:
-                        if (mainKeyboardView.isShowingMoreKeysPanel()) {
+                        if (mainKeyboardView.isShowingMoreKeysPanel()
+                                || mainKeyboardView.isShowingTexts()) {
                             return true;
                         }
                         break;
                     case KeyEvent.KEYCODE_BUTTON_B:
-                        if (mainKeyboardView.isShowingMoreKeysPanel()) {
+                        if (mainKeyboardView.isShowingMoreKeysPanel()
+                                || mainKeyboardView.isShowingTexts()) {
                             return true;
                         }
                         requestHideSelf(0);
@@ -823,6 +847,15 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
                     case KeyEvent.KEYCODE_PROG_YELLOW:
                         if (event.getRepeatCount() == 0 && mRichImm.hasMultipleEnabledSubtypes()) {
                             switchToNextSubtype();
+                        }
+                        return true;
+                    case KeyEvent.KEYCODE_PROG_BLUE:
+                        if (event.getRepeatCount() == 0) {
+                            if (mainKeyboardView.isShowingTexts()) {
+                                mainKeyboardView.hideTexts();
+                            } else {
+                                showTexts();
+                            }
                         }
                         return true;
                     case KeyEvent.KEYCODE_CHANNEL_DOWN:
@@ -880,6 +913,7 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
                     case KeyEvent.KEYCODE_BUTTON_R1:
                     case KeyEvent.KEYCODE_PROG_GREEN:
                     case KeyEvent.KEYCODE_PROG_YELLOW:
+                    case KeyEvent.KEYCODE_PROG_BLUE:
                     case KeyEvent.KEYCODE_CHANNEL_DOWN:
                     case KeyEvent.KEYCODE_PAGE_DOWN:
                     case KeyEvent.KEYCODE_CHANNEL_UP:
@@ -1019,6 +1053,11 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
     };
 
     public void launchSettings() {
+        launchSettings(null /* fragment */);
+    }
+
+    /** Opens the settings, on the screen of the fragment or on the main screen. */
+    private void launchSettings(final String fragment) {
         requestHideSelf(0);
         final MainKeyboardView mainKeyboardView = mKeyboardSwitcher.getMainKeyboardView();
         if (mainKeyboardView != null) {
@@ -1029,6 +1068,9 @@ public class FreshKeyService extends InputMethodService implements KeyboardActio
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (fragment != null) {
+            intent.putExtra(SettingsActivity.EXTRA_SHOW_FRAGMENT, fragment);
+        }
         startActivity(intent);
     }
 

@@ -34,6 +34,12 @@
         android:summary="@string/tv_desc_appearance"
         android:icon="@drawable/fk_ic_palette"
         android:key="screen_appearance" />
+    <PreferenceScreen
+        android:fragment="com.deferino.freshkey.ime.settings.TextsSettingsFragment"
+        android:title="@string/settings_screen_texts"
+        android:summary="@string/tv_desc_texts"
+        android:icon="@drawable/fk_ic_texts"
+        android:key="screen_texts" />
     <Preference
         android:title="@string/test_keyboard"
         android:summary="@string/tv_desc_test_keyboard"

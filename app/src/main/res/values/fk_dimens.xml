@@ -49,6 +49,19 @@
     <fraction name="fk_space_leaf_ratio">54%</fraction>
     <fraction name="fk_space_leaf_gap_ratio">24%</fraction>
 
+    <!-- List of the saved texts and the clipboard history, in the place of the keys. The rows get
+         the height that is left over. -->
+    <dimen name="fk_texts_max_width">640dp</dimen>
+    <dimen name="fk_texts_column_gap">12dp</dimen>
+    <dimen name="fk_texts_title">12sp</dimen>
+    <dimen name="fk_texts_title_height">19dp</dimen>
+    <dimen name="fk_texts_text">13.5sp</dimen>
+    <dimen name="fk_texts_row_height">25dp</dimen>
+    <dimen name="fk_texts_row_gap">3dp</dimen>
+    <dimen name="fk_texts_row_padding">9dp</dimen>
+    <dimen name="fk_texts_hint">10.5sp</dimen>
+    <dimen name="fk_texts_hint_height">16dp</dimen>
+
     <!-- Settings: header pane. The two panes share the width in the proportion of the reference. -->
     <dimen name="fk_screen_start">65dp</dimen>
     <dimen name="fk_screen_end">56dp</dimen>
@@ -76,9 +89,9 @@
     <dimen name="fk_menu_title_top">41dp</dimen>
     <dimen name="fk_menu_title_height">41.5dp</dimen>
     <dimen name="fk_menu_title_start">10dp</dimen>
-    <dimen name="fk_list_bottom">16dp</dimen>
+    <dimen name="fk_list_bottom">12dp</dimen>
     <dimen name="fk_row_height">56dp</dimen>
-    <dimen name="fk_legal_height">45dp</dimen>
+    <dimen name="fk_legal_height">36dp</dimen>
     <dimen name="fk_row_gap">3.5dp</dimen>
     <dimen name="fk_row_radius">12.5dp</dimen>
     <dimen name="fk_row_padding">17.5dp</dimen>
@@ -91,7 +104,7 @@
     <dimen name="fk_legal_title">15.5sp</dimen>
     <dimen name="fk_row_help">13sp</dimen>
     <dimen name="fk_chevron_size">16.5dp</dimen>
-    <dimen name="fk_divider_height">12dp</dimen>
+    <dimen name="fk_divider_height">8dp</dimen>
     <dimen name="fk_divider_line">1dp</dimen>
     <dimen name="fk_divider_inset">8dp</dimen>
     <dimen name="fk_category_text">13sp</dimen>
@@ -113,6 +126,7 @@
     <dimen name="fk_test_title_height">30dp</dimen>
     <dimen name="fk_test_icon">23dp</dimen>
     <dimen name="fk_test_icon_gap">10dp</dimen>
+    <dimen name="fk_text_dialog_top">40dp</dimen>
     <dimen name="fk_input_top">13dp</dimen>
     <dimen name="fk_input_radius">9dp</dimen>
     <dimen name="fk_input_border">1.5dp</dimen>
