@@ -30,7 +30,6 @@
         <item name="fkKeyColor">@color/fk_key</item>
         <item name="fkActionColor">@color/fk_action</item>
         <item name="fkDoneColor">@color/fk_done</item>
-        <item name="fkFrameColor">@color/fk_frame</item>
         <item name="fkHintColor">@color/fk_muted</item>
         <item name="fkLanguageColor">@color/fk_on_space</item>
     </style>
@@ -41,7 +40,6 @@
         <item name="fkKeyColor">@color/fk_light_key</item>
         <item name="fkActionColor">@color/fk_light_action</item>
         <item name="fkDoneColor">@color/fk_light_done</item>
-        <item name="fkFrameColor">@color/fk_light_frame</item>
         <item name="fkHintColor">@color/fk_light_hint</item>
         <item name="fkLanguageColor">@color/fk_light_hint</item>
     </style>
@@ -53,7 +51,6 @@
         <item name="fkEdgeColor">@color/fk_glass_edge</item>
         <item name="fkKeyColor">@color/fk_glass_bar</item>
         <item name="fkDoneColor">@color/fk_glass_bar_done</item>
-        <item name="fkFrameColor">@color/fk_glass_frame</item>
         <item name="fkHintColor">@color/fk_glass_hint</item>
         <item name="fkLanguageColor">@color/fk_glass_hint</item>
     </style>
@@ -103,7 +100,7 @@
         <item name="keyBackground">@drawable/fk_glass_key_bg</item>
         <item name="functionalKeyBackground">@drawable/fk_glass_action_bg</item>
         <item name="spacebarBackground">@drawable/fk_glass_key_bg</item>
-        <item name="minimalPanelBackground">@drawable/fk_glass_panel_minimal</item>
+        <item name="flatPanelBackground">@drawable/fk_glass_panel_flat</item>
         <item name="glassKeyPicture">@drawable/fk_glass_shape</item>
         <item name="glossColor">@color/fk_glass_gloss</item>
         <item name="focusTopColor">@color/fk_glass_focus_top</item>

@@ -240,7 +240,7 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
     }
 
     public static boolean readKeyFramesEnabled(final SharedPreferences prefs) {
-        return prefs.getBoolean(PREF_KEY_FRAMES, false);
+        return prefs.getBoolean(PREF_KEY_FRAMES, true);
     }
 
     public static boolean readMinimalStyleEnabled(final SharedPreferences prefs) {

@@ -235,12 +235,13 @@ public final class AppearanceSettingsFragment extends SubScreenFragment {
 
     /**
      * The panel of the minimal style is as wide as the screen, so it can't be centered or floating.
-     * There the width setting changes the distance between the keys.
+     * There the width setting changes the distance between the keys. Its keys have no frames.
      */
     private void updateMinimalStyleDependents() {
         final SharedPreferences prefs = getSharedPreferences();
         final boolean minimal = Settings.readMinimalStyleEnabled(prefs);
         setPreferenceEnabled(Settings.PREF_CENTERED_KEYBOARD, !minimal);
+        setPreferenceEnabled(Settings.PREF_KEY_FRAMES, !minimal);
         setPreferenceEnabled(Settings.PREF_KEYBOARD_WIDTH,
                 minimal || Settings.readCenteredKeyboardEnabled(prefs));
     }

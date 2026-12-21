@@ -30,7 +30,6 @@
     <declare-styleable name="FreshKeyColors">
         <attr name="fkKeyColor" format="color" />
         <attr name="fkDoneColor" format="color" />
-        <attr name="fkFrameColor" format="color" />
     </declare-styleable>
     <!-- The same for the settings screens. -->
     <attr name="fkDividerColor" format="color" />
@@ -69,8 +68,8 @@
         <attr name="cardBorderColor" format="color" />
         <!-- Light on the edges of the panel and the focused key, for the glass theme only. -->
         <attr name="glossColor" format="color" />
-        <!-- Panel for the minimal TV style, when it is not the usual one. -->
-        <attr name="minimalPanelBackground" format="reference" />
+        <!-- Panel for keys without frames, when it is not the usual one. -->
+        <attr name="flatPanelBackground" format="reference" />
         <!-- Picture of a key for the GlassKeyPainter, which then draws all the keys at once. -->
         <attr name="glassKeyPicture" format="reference" />
         <!-- Color at the top of the focused key when there is a glossColor. -->

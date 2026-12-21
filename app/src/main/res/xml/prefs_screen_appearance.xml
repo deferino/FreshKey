@@ -37,7 +37,7 @@
         android:key="pref_key_frames"
         android:title="@string/key_frames"
         android:summary="@string/key_frames_summary"
-        android:defaultValue="false" />
+        android:defaultValue="true" />
     <SwitchPreference
         android:key="pref_centered_keyboard"
         android:title="@string/centered_keyboard"

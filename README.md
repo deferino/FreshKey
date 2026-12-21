@@ -25,7 +25,7 @@ Added for TV:
 - Shows up in the TV launcher (Leanback) with its own icon and banner
 - Settings screen designed for TV: dark two-pane layout, large text, clear D-pad focus, safe-area margins
 - Three themes: FreshKey Dark (the default), FreshKey Light and FreshKey Glass, a translucent one that shows what is behind the keyboard. There is no blur, so it is drawn as fast as the others
-- Optional "Key frames" (in Appearance): a thin line around the keys, in every theme
+- "Key frames" (in Appearance): every key is a box, or, switched off, a flat design with the letters right on the panel. Works in every theme
 
 Also included:
 
@@ -51,7 +51,7 @@ Not included, and not planned: emoji, GIFs, spell checking, swipe typing, voice 
 
 <p align="center">
   <img src="images/keyboard-glass.webp" alt="Keyboard with the FreshKey Glass theme" width="420">
-  <img src="images/keyboard-glass-frames.webp" alt="Keyboard with the FreshKey Glass theme and key frames" width="420">
+  <img src="images/keyboard-glass-flat.webp" alt="Keyboard with the FreshKey Glass theme, without key frames" width="420">
 </p>
 
 ## Copy and Paste keys
@@ -83,7 +83,7 @@ earlier measurements from the original project. Numbers differ by device, Androi
 | --- | --- | --- |
 | APK size | 24.1 MB | 0.77 MB |
 | RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
-| RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it), up to 0.7 MB more with FreshKey Glass |
+| RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it), up to about 1 MB more with FreshKey Glass |
 | Threads, idle | 59-60 | 16 |
 | CPU, idle | 0-1% | 0% |
 | Permissions / network | Internet and microphone | None, fully offline |

@@ -127,7 +127,7 @@
     <string name="minimal_style">Minimal TV style</string>
     <string name="minimal_style_summary">Plain keys on a full-width panel, with the confirm key on the right</string>
     <string name="key_frames">Key frames</string>
-    <string name="key_frames_summary">Draw a thin line around the keys. Works with all the themes</string>
+    <string name="key_frames_summary">Show every key as a box. Switch it off for flat keys</string>
     <string name="gboard_tv_style">Modern TV style</string>
     <string name="gboard_tv_style_summary">Compact centered keyboard with a number row. Turning it off brings back your previous settings</string>
     <string name="tv_settings_title">Settings</string>

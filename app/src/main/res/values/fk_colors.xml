@@ -59,11 +59,6 @@
     <color name="fk_light_edge">#3D6484</color>
     <color name="fk_light_disabled">#80ACBBCF</color>
 
-    <!-- Line around the keys, when it is switched on -->
-    <color name="fk_frame">#40FFFFFF</color>
-    <color name="fk_light_frame">#59FFFFFF</color>
-    <color name="fk_glass_frame">#66FFFFFF</color>
-
     <!-- FreshKey Glass: what is behind the panel shows through. The keys are fk_glass_shape in the
          colors key, action and done, so these are the colors of their brightest part. -->
     <color name="fk_glass_key">#66FFFFFF</color>
@@ -71,8 +66,8 @@
     <color name="fk_glass_done">#D93EF6C5</color>
     <color name="fk_glass_panel_top">#D61A3650</color>
     <color name="fk_glass_panel">#E00A1A2F</color>
-    <color name="fk_glass_minimal_top">#EB1A3650</color>
-    <color name="fk_glass_minimal">#F20A1A2F</color>
+    <color name="fk_glass_flat_top">#EB1A3650</color>
+    <color name="fk_glass_flat">#F20A1A2F</color>
     <color name="fk_glass_popup">#F2213A54</color>
     <color name="fk_glass_edge">#33FFFFFF</color>
     <color name="fk_glass_gloss">#B3FFFFFF</color>

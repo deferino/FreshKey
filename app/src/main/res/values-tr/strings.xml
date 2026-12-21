@@ -68,7 +68,7 @@
     <string name="minimal_style">Yalın TV stili</string>
     <string name="minimal_style_summary">Ekran genişliğinde panelde sade tuşlar, onay tuşu sağda</string>
     <string name="key_frames">Tuş çerçevesi</string>
-    <string name="key_frames_summary">Tuşların etrafına ince bir çizgi çizer. Tüm temalarda çalışır</string>
+    <string name="key_frames_summary">Her tuşu kutu içinde gösterir. Kapatınca tuşlar düz görünür</string>
     <string name="gboard_tv_style">Modern TV stili</string>
     <string name="gboard_tv_style_summary">Ortalanmış kompakt klavye ve sayı satırı. Kapatınca önceki ayarların geri gelir</string>
     <string name="tv_settings_title">Ayarlar</string>
