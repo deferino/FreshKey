@@ -22,7 +22,7 @@
     <item>
         <nine-patch
             android:src="@drawable/fk_halo_shape"
-            android:tint="@color/fk_row_halo" />
+            android:tint="?attr/fkRowHaloColor" />
     </item>
     <item
         android:bottom="@dimen/fk_halo_extent"
@@ -31,7 +31,10 @@
         android:top="@dimen/fk_halo_extent">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/fk_row_radius" />
-            <solid android:color="@color/fk_mint" />
+            <gradient
+                android:angle="270"
+                android:endColor="?attr/fkRowColor"
+                android:startColor="?attr/fkRowTopColor" />
         </shape>
     </item>
 </layer-list>

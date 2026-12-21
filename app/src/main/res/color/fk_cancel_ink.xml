@@ -14,10 +14,10 @@
      limitations under the License.
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_enabled="false" android:color="@color/fk_disabled" />
+    <item android:state_enabled="false" android:color="?attr/fkOnButtonDisabledColor" />
     <item android:state_pressed="true" android:color="@color/fk_on_mint" />
     <item android:state_focused="true" android:color="@color/fk_on_mint" />
     <item android:state_selected="true" android:color="@color/fk_on_mint" />
     <item android:state_activated="true" android:color="@color/fk_on_mint" />
-    <item android:color="@color/fk_on_cancel" />
+    <item android:color="?attr/fkOnButtonColor" />
 </selector>

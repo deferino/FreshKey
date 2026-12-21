@@ -49,6 +49,22 @@
     <!-- The same for the settings screens. -->
     <attr name="fkDividerColor" format="color" />
     <attr name="fkDisabledColor" format="color" />
+    <attr name="fkScreenTextColor" format="color" />
+    <attr name="fkMutedColor" format="color" />
+    <attr name="fkVersionColor" format="color" />
+    <attr name="fkChevronColor" format="color" />
+    <attr name="fkAccentColor" format="color" />
+    <attr name="fkLogoTextColor" format="color" />
+    <attr name="fkLogoLeafColor" format="color" />
+    <attr name="fkRowTopColor" format="color" />
+    <attr name="fkRowColor" format="color" />
+    <attr name="fkRowHaloColor" format="color" />
+    <attr name="fkDialogColor" format="color" />
+    <attr name="fkDialogEdgeColor" format="color" />
+    <attr name="fkFieldColor" format="color" />
+    <attr name="fkButtonColor" format="color" />
+    <attr name="fkOnButtonColor" format="color" />
+    <attr name="fkOnButtonDisabledColor" format="color" />
 
     <declare-styleable name="KeyboardTheme">
         <!-- InputView style -->
@@ -374,6 +390,7 @@
             <enum name="FreshKeyGlass" value="9" />
             <enum name="FreshKeyLightGlass" value="10" />
             <enum name="FreshKeyAurora" value="11" />
+            <enum name="FreshKeyAuroraGlass" value="12" />
         </attr>
         <!-- This should be aligned with
              {@link com.deferino.freshkey.keyboard.KeyboardId#MODE_TEXT} etc. -->

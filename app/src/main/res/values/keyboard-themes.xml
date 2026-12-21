@@ -26,6 +26,7 @@
         <item>@string/keyboard_theme_freshkey_glass</item>
         <item>@string/keyboard_theme_freshkey_light_glass</item>
         <item>@string/keyboard_theme_freshkey_aurora</item>
+        <item>@string/keyboard_theme_freshkey_aurora_glass</item>
     </string-array>
 
     <integer-array name="keyboard_theme_ids" translatable="false">
@@ -34,6 +35,7 @@
         <item>9</item>
         <item>10</item>
         <item>11</item>
+        <item>12</item>
     </integer-array>
 
     <string-array name="keyboard_theme_ids_string" translatable="false">
@@ -42,5 +44,6 @@
         <item>9</item>
         <item>10</item>
         <item>11</item>
+        <item>12</item>
     </string-array>
 </resources>

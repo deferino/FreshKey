@@ -29,7 +29,7 @@
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/fk_button_radius" />
-            <solid android:color="@color/fk_cancel" />
+            <solid android:color="?attr/fkButtonColor" />
         </shape>
     </item>
 </selector>

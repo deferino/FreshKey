@@ -16,8 +16,8 @@
 <inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="@dimen/fk_dialog_inset">
     <shape android:shape="rectangle">
         <corners android:radius="@dimen/fk_dialog_radius" />
-        <solid android:color="@color/fk_dialog" />
-        <stroke android:width="@dimen/fk_dialog_border" android:color="@color/fk_edge" />
+        <solid android:color="?attr/fkDialogColor" />
+        <stroke android:width="@dimen/fk_dialog_border" android:color="?attr/fkDialogEdgeColor" />
         <padding android:bottom="@dimen/fk_dialog_bottom" />
     </shape>
 </inset>

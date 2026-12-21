@@ -92,6 +92,13 @@
         <item name="fkGlassDoneColor">@color/fk_white</item>
     </style>
     <style
+        name="KeyboardTheme.FreshKey.AuroraGlass"
+        parent="KeyboardTheme.FreshKey.Aurora"
+    >
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.FreshKey.AuroraGlass</item>
+        <item name="fkPopupColor">@color/fk_aurora_glass_popup</item>
+    </style>
+    <style
         name="Keyboard.FreshKey"
         parent="Keyboard"
     >
@@ -160,6 +167,13 @@
         <item name="focusRadius">@dimen/fk_aurora_key_radius</item>
         <item name="languageOnSpacebarBold">true</item>
         <item name="spacebarLeaf">@drawable/fk_aurora_leaf</item>
+    </style>
+    <style
+        name="MainKeyboardView.FreshKey.AuroraGlass"
+        parent="MainKeyboardView.FreshKey.Aurora"
+    >
+        <item name="android:background">@drawable/fk_aurora_glass_panel</item>
+        <item name="flatPanelBackground">@drawable/fk_aurora_glass_panel_flat</item>
     </style>
     <style
         name="MoreKeysKeyboard.FreshKey"

@@ -32,7 +32,7 @@
             android:layout_marginEnd="@dimen/fk_test_icon_gap"
             android:importantForAccessibility="no"
             android:src="@drawable/fk_ic_keyboard"
-            android:tint="@color/fk_mint" />
+            android:tint="?attr/fkAccentColor" />
         <TextView
             style="@style/TvDialogTitle"
             android:layout_width="match_parent"
@@ -48,7 +48,7 @@
         android:gravity="center_vertical"
         android:paddingStart="@dimen/fk_input_padding"
         android:paddingEnd="@dimen/fk_input_padding"
-        android:textColor="@color/fk_text"
+        android:textColor="?attr/fkScreenTextColor"
         android:textSize="@dimen/fk_input_text" />
     <Button
         android:id="@+id/tv_test_cancel"

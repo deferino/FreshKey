@@ -42,7 +42,7 @@
             android:layout_marginTop="@dimen/fk_description_top"
             android:letterSpacing="@dimen/fk_spacing_text"
             android:lineSpacingExtra="@dimen/fk_body_line_extra"
-            android:textColor="@color/fk_text"
+            android:textColor="?attr/fkScreenTextColor"
             android:textSize="@dimen/fk_body_text" />
         <TextView
             android:id="@+id/tv_header_note"
@@ -51,7 +51,7 @@
             android:layout_marginTop="@dimen/fk_note_top"
             android:letterSpacing="@dimen/fk_spacing_text"
             android:lineSpacingExtra="@dimen/fk_body_line_extra"
-            android:textColor="@color/fk_muted"
+            android:textColor="?attr/fkMutedColor"
             android:textSize="@dimen/fk_body_text" />
         <View
             android:layout_width="0dp"
@@ -61,7 +61,7 @@
             android:id="@+id/tv_header_version"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/fk_version"
+            android:textColor="?attr/fkVersionColor"
             android:textSize="@dimen/fk_version_text" />
     </LinearLayout>
     <LinearLayout
@@ -79,7 +79,7 @@
             android:paddingStart="@dimen/fk_menu_title_start"
             android:paddingEnd="@dimen/fk_menu_title_start"
             android:singleLine="true"
-            android:textColor="@color/fk_text"
+            android:textColor="?attr/fkScreenTextColor"
             android:textSize="@dimen/fk_menu_title"
             android:textStyle="bold" />
         <FrameLayout

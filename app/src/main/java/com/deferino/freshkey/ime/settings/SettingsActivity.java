@@ -51,30 +51,32 @@ public class SettingsActivity extends PreferenceActivity {
     private TextView mHeaderTitle;
     private TextView mHeaderDescription;
     private TextView mHeaderNote;
-    private boolean mLightColors;
-
-    private static boolean hasLightColors(final int keyboardThemeId) {
-        return keyboardThemeId == KeyboardTheme.THEME_ID_FRESHKEY_LIGHT
-                || keyboardThemeId == KeyboardTheme.THEME_ID_FRESHKEY_LIGHT_GLASS
-                || keyboardThemeId == KeyboardTheme.THEME_ID_FRESHKEY_AURORA;
-    }
+    private int mColorsId;
 
     /**
-     * Shows the settings in the colors that belong to a keyboard theme. FreshKey Light, FreshKey Light
-     * Glass and FreshKey Aurora have a lighter background, the other themes use the dark one.
+     * @return the style with the colors of the settings that belong to a keyboard theme, or 0 for
+     *         the dark colors, which TvSettingsTheme has itself.
      */
-    void showColorsOf(final int keyboardThemeId) {
-        final boolean light = hasLightColors(keyboardThemeId);
-        if (light == mLightColors) {
-            return;
+    private static int getColorsId(final int keyboardThemeId) {
+        switch (keyboardThemeId) {
+            case KeyboardTheme.THEME_ID_FRESHKEY_LIGHT:
+            case KeyboardTheme.THEME_ID_FRESHKEY_LIGHT_GLASS:
+                return R.style.TvSettingsColorsLight;
+            case KeyboardTheme.THEME_ID_FRESHKEY_AURORA:
+            case KeyboardTheme.THEME_ID_FRESHKEY_AURORA_GLASS:
+                return R.style.TvSettingsColorsAurora;
+            default:
+                return 0;
         }
-        mLightColors = light;
-        getTheme().applyStyle(light ? R.style.TvSettingsColors_Light : R.style.TvSettingsColors,
-                true /* force */);
-        final int color = light ? R.color.fk_light_panel : R.color.fk_screen;
-        getWindow().setBackgroundDrawableResource(color);
-        getWindow().setStatusBarColor(getColor(color));
-        getWindow().setNavigationBarColor(getColor(color));
+    }
+
+    /** Shows the settings in the colors that belong to the saved keyboard theme. */
+    boolean updateColors() {
+        if (getColorsId(KeyboardTheme.getKeyboardTheme(this).mThemeId) == mColorsId) {
+            return false;
+        }
+        recreate();
+        return true;
     }
 
     /**
@@ -151,9 +153,8 @@ public class SettingsActivity extends PreferenceActivity {
     protected void onStart() {
         super.onStart();
 
-        if (hasLightColors(KeyboardTheme.getKeyboardTheme(this).mThemeId) != mLightColors) {
+        if (updateColors()) {
             // The theme was changed in another screen.
-            recreate();
             return;
         }
 
@@ -214,9 +215,9 @@ public class SettingsActivity extends PreferenceActivity {
     @Override
     protected void onCreate(final Bundle savedState) {
         FreshKeyFonts.init(this);
-        mLightColors = hasLightColors(KeyboardTheme.getKeyboardTheme(this).mThemeId);
-        if (mLightColors) {
-            getTheme().applyStyle(R.style.TvSettingsColors_Light, true /* force */);
+        mColorsId = getColorsId(KeyboardTheme.getKeyboardTheme(this).mThemeId);
+        if (mColorsId != 0) {
+            getTheme().applyStyle(mColorsId, true /* force */);
         }
         super.onCreate(savedState);
 

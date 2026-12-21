@@ -155,6 +155,23 @@
     <color name="fk_aurora_done_top">#F0D0F8F6</color>
     <color name="fk_aurora_done_bottom">#F076D8DC</color>
 
+    <!-- FreshKey Aurora Glass: the same picture, lightened a little and translucent. -->
+    <color name="fk_aurora_glass_panel">#CCDBEEFA</color>
+    <color name="fk_aurora_glass_veil">#40FFFFFF</color>
+    <color name="fk_aurora_glass_popup">#F2E9F5FC</color>
+
+    <!-- The settings with the aurora themes -->
+    <color name="fk_aurora_screen_veil">#59FFFFFF</color>
+    <color name="fk_aurora_accent">#005F62</color>
+    <color name="fk_aurora_disabled">#800B2947</color>
+    <color name="fk_aurora_divider">#4D3D6484</color>
+    <color name="fk_aurora_row_top">#6BFBDA</color>
+    <color name="fk_aurora_row">#1FDDBE</color>
+    <color name="fk_aurora_row_halo">#1F0A7A80</color>
+    <color name="fk_aurora_dialog">#EEF7FC</color>
+    <color name="fk_aurora_button">#CFE3F0</color>
+    <color name="fk_aurora_ripple">#33005F62</color>
+
     <!-- Dialog buttons -->
     <color name="fk_cancel">#20344F</color>
     <color name="fk_on_cancel">#D0DEEF</color>

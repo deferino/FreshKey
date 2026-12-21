@@ -4,15 +4,31 @@
     <style name="TvSettingsTheme" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/fk_screen</item>
         <item name="android:colorBackground">@color/fk_base</item>
-        <item name="android:colorAccent">@color/fk_mint</item>
-        <item name="android:colorControlActivated">@color/fk_mint</item>
-        <item name="android:textColorPrimary">@color/fk_text</item>
-        <item name="android:textColorSecondary">@color/fk_muted</item>
+        <item name="android:colorAccent">?attr/fkAccentColor</item>
+        <item name="android:colorControlActivated">?attr/fkAccentColor</item>
+        <item name="android:textColorPrimary">?attr/fkScreenTextColor</item>
+        <item name="android:textColorSecondary">?attr/fkMutedColor</item>
         <item name="android:fontFamily">@font/fk_sans</item>
         <item name="android:statusBarColor">@color/fk_screen</item>
         <item name="android:navigationBarColor">@color/fk_screen</item>
         <item name="fkDividerColor">@color/fk_divider</item>
         <item name="fkDisabledColor">@color/fk_disabled</item>
+        <item name="fkScreenTextColor">@color/fk_text</item>
+        <item name="fkMutedColor">@color/fk_muted</item>
+        <item name="fkVersionColor">@color/fk_version</item>
+        <item name="fkChevronColor">@color/fk_chevron</item>
+        <item name="fkAccentColor">@color/fk_mint</item>
+        <item name="fkLogoTextColor">@color/fk_white</item>
+        <item name="fkLogoLeafColor">@color/fk_lime</item>
+        <item name="fkRowTopColor">@color/fk_mint</item>
+        <item name="fkRowColor">@color/fk_mint</item>
+        <item name="fkRowHaloColor">@color/fk_row_halo</item>
+        <item name="fkDialogColor">@color/fk_dialog</item>
+        <item name="fkDialogEdgeColor">@color/fk_edge</item>
+        <item name="fkFieldColor">@color/fk_field</item>
+        <item name="fkButtonColor">@color/fk_cancel</item>
+        <item name="fkOnButtonColor">@color/fk_on_cancel</item>
+        <item name="fkOnButtonDisabledColor">@color/fk_disabled</item>
         <item name="android:alertDialogTheme">@style/TvSettingsDialog</item>
         <item name="android:preferenceStyle">@style/TvPreference</item>
         <item name="android:preferenceScreenStyle">@style/TvPreference.Screen</item>
@@ -21,20 +37,38 @@
         <item name="android:preferenceCategoryStyle">@style/TvPreference.Category</item>
     </style>
 
-    <!-- Applied over TvSettingsTheme: the background follows the keyboard theme. -->
-    <style name="TvSettingsColors">
-        <item name="android:windowBackground">@color/fk_screen</item>
-        <item name="android:statusBarColor">@color/fk_screen</item>
-        <item name="android:navigationBarColor">@color/fk_screen</item>
-        <item name="fkDividerColor">@color/fk_divider</item>
-        <item name="fkDisabledColor">@color/fk_disabled</item>
-    </style>
-    <style name="TvSettingsColors.Light">
+    <!-- Applied over TvSettingsTheme: the colors follow the keyboard theme. -->
+    <style name="TvSettingsColorsLight">
         <item name="android:windowBackground">@color/fk_light_panel</item>
         <item name="android:statusBarColor">@color/fk_light_panel</item>
         <item name="android:navigationBarColor">@color/fk_light_panel</item>
         <item name="fkDividerColor">@color/fk_light_edge</item>
         <item name="fkDisabledColor">@color/fk_light_disabled</item>
+    </style>
+    <style name="TvSettingsColorsAurora">
+        <item name="android:windowBackground">@drawable/fk_aurora_screen</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/fk_light_panel</item>
+        <item name="fkDividerColor">@color/fk_aurora_divider</item>
+        <item name="fkDisabledColor">@color/fk_aurora_disabled</item>
+        <item name="fkScreenTextColor">@color/fk_aurora_text</item>
+        <item name="fkMutedColor">@color/fk_aurora_hint</item>
+        <item name="fkVersionColor">@color/fk_aurora_hint</item>
+        <item name="fkChevronColor">@color/fk_aurora_hint</item>
+        <item name="fkAccentColor">@color/fk_aurora_accent</item>
+        <item name="fkLogoTextColor">@color/fk_aurora_text</item>
+        <item name="fkLogoLeafColor">@color/fk_aurora_leaf_bottom</item>
+        <item name="fkRowTopColor">@color/fk_aurora_row_top</item>
+        <item name="fkRowColor">@color/fk_aurora_row</item>
+        <item name="fkRowHaloColor">@color/fk_aurora_row_halo</item>
+        <item name="fkDialogColor">@color/fk_aurora_dialog</item>
+        <item name="fkDialogEdgeColor">@color/fk_aurora_edge</item>
+        <item name="fkFieldColor">@color/fk_white</item>
+        <item name="fkButtonColor">@color/fk_aurora_button</item>
+        <item name="fkOnButtonColor">@color/fk_aurora_glyph</item>
+        <item name="fkOnButtonDisabledColor">@color/fk_aurora_disabled</item>
+        <item name="android:alertDialogTheme">@style/TvSettingsDialog.Aurora</item>
     </style>
 
     <!-- The platform preference styles are private, so these are complete styles of their own. -->
@@ -58,10 +92,10 @@
     </style>
 
     <style name="TvSettingsDialog" parent="@android:style/Theme.Material.Dialog.Alert">
-        <item name="android:colorAccent">@color/fk_mint</item>
-        <item name="android:colorControlActivated">@color/fk_mint</item>
-        <item name="android:textColorPrimary">@color/fk_text</item>
-        <item name="android:textColorSecondary">@color/fk_muted</item>
+        <item name="android:colorAccent">?attr/fkAccentColor</item>
+        <item name="android:colorControlActivated">?attr/fkAccentColor</item>
+        <item name="android:textColorPrimary">?attr/fkScreenTextColor</item>
+        <item name="android:textColorSecondary">?attr/fkMutedColor</item>
         <item name="android:textColorHighlight">@color/fk_halo</item>
         <item name="android:fontFamily">@font/fk_sans</item>
         <item name="android:windowBackground">@drawable/fk_dialog_bg</item>
@@ -74,9 +108,14 @@
         <item name="android:buttonBarPositiveButtonStyle">@style/TvDialogButton</item>
         <item name="android:seekBarStyle">@style/TvSeekBar</item>
     </style>
+    <style name="TvSettingsDialog.Aurora">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <!-- Around the thumb of the slider while it has the focus -->
+        <item name="android:colorControlHighlight">@color/fk_aurora_ripple</item>
+    </style>
     <style name="TvDialogTitle">
         <item name="android:fontFamily">@font/fk_sans</item>
-        <item name="android:textColor">@color/fk_text</item>
+        <item name="android:textColor">?attr/fkScreenTextColor</item>
         <item name="android:textSize">@dimen/fk_dialog_title</item>
         <item name="android:letterSpacing">@dimen/fk_spacing_dialog_title</item>
         <item name="android:textStyle">bold</item>
@@ -100,8 +139,8 @@
         <item name="android:stateListAnimator">@null</item>
     </style>
     <style name="TvSeekBar" parent="@android:style/Widget.Material.SeekBar">
-        <item name="android:progressTint">@color/fk_mint</item>
-        <item name="android:progressBackgroundTint">@color/fk_muted</item>
-        <item name="android:thumbTint">@color/fk_mint</item>
+        <item name="android:progressTint">?attr/fkAccentColor</item>
+        <item name="android:progressBackgroundTint">?attr/fkMutedColor</item>
+        <item name="android:thumbTint">?attr/fkAccentColor</item>
     </style>
 </resources>

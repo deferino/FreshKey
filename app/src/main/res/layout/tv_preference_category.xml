@@ -20,6 +20,6 @@
     android:paddingStart="@dimen/fk_row_padding"
     android:paddingEnd="@dimen/fk_row_padding"
     android:paddingBottom="@dimen/fk_category_padding_bottom"
-    android:textColor="@color/fk_mint"
+    android:textColor="?attr/fkAccentColor"
     android:textSize="@dimen/fk_category_text"
     android:textStyle="bold" />

@@ -56,6 +56,9 @@
     <dimen name="fk_aurora_rim">0.75dp</dimen>
     <dimen name="fk_aurora_light_inset">2.25dp</dimen>
     <dimen name="fk_aurora_shadow_step">1dp</dimen>
+    <!-- How much the panel of FreshKey Aurora Glass covers, with and without key frames -->
+    <item name="fk_aurora_glass_opacity" type="dimen" format="float">0.8</item>
+    <item name="fk_aurora_glass_flat_opacity" type="dimen" format="float">0.88</item>
 
     <!-- List of the saved texts and the clipboard history, in the place of the keys. The rows get
          the height that is left over. -->

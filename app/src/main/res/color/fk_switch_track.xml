@@ -18,6 +18,6 @@
     <item android:state_enabled="false" android:state_selected="true" android:color="@color/fk_on_mint_disabled" />
     <item android:state_enabled="false" android:color="?attr/fkDisabledColor" />
     <item android:state_selected="true" android:color="@color/fk_on_mint" />
-    <item android:state_checked="true" android:color="@color/fk_mint" />
-    <item android:color="@color/fk_muted" />
+    <item android:state_checked="true" android:color="?attr/fkAccentColor" />
+    <item android:color="?attr/fkMutedColor" />
 </selector>

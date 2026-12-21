@@ -20,5 +20,5 @@
     <item android:state_focused="true" android:color="@color/fk_on_mint" />
     <item android:state_selected="true" android:color="@color/fk_on_mint" />
     <item android:state_activated="true" android:color="@color/fk_on_mint" />
-    <item android:color="@color/fk_chevron" />
+    <item android:color="?attr/fkChevronColor" />
 </selector>

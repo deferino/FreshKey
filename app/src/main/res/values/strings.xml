@@ -85,6 +85,7 @@
     <string name="keyboard_theme_freshkey_glass" translatable="false">FreshKey Glass</string>
     <string name="keyboard_theme_freshkey_light_glass" translatable="false">FreshKey Light Glass</string>
     <string name="keyboard_theme_freshkey_aurora" translatable="false">FreshKey Aurora</string>
+    <string name="keyboard_theme_freshkey_aurora_glass" translatable="false">FreshKey Aurora Glass</string>
 
     <!-- Title of the button to add a language in the settings dialog [CHAR LIMIT=15] -->
     <string name="add">Add</string>

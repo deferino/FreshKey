@@ -37,7 +37,7 @@
         android:inputType="text|textNoSuggestions"
         android:paddingStart="@dimen/fk_input_padding"
         android:paddingEnd="@dimen/fk_input_padding"
-        android:textColor="@color/fk_text"
+        android:textColor="?attr/fkScreenTextColor"
         android:textSize="@dimen/fk_input_text" />
     <LinearLayout
         android:layout_width="wrap_content"

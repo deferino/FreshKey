@@ -25,7 +25,7 @@ Added for TV:
 - Adjustable keyboard width, height and distance from the bottom edge. The defaults give a compact TV look out of the box: centered, 80% wide, 70% high, with the number row on. Sizes are relative to the screen, so it looks about the same on every TV. The "Modern TV style" switch in Appearance turns this look on or off in one press, whatever theme you use. Switching it off brings back your previous settings
 - Shows up in the TV launcher (Leanback) with its own icon and banner
 - Settings screen designed for TV: dark two-pane layout, large text, clear D-pad focus, safe-area margins
-- Five themes. FreshKey Dark (the default) and FreshKey Light, a translucent version of each that shows what is behind the keyboard (FreshKey Glass and FreshKey Light Glass), and FreshKey Aurora: dark letters on bright glass keys over a soft picture. There is no blur, so they are drawn as fast as the others. The background of the settings follows the theme
+- Six themes. FreshKey Dark (the default) and FreshKey Light, a translucent version of each that shows what is behind the keyboard (FreshKey Glass and FreshKey Light Glass), and FreshKey Aurora, with dark letters on bright glass keys over a soft picture, also as the translucent FreshKey Aurora Glass. There is no blur, so they are drawn as fast as the others. The background of the settings follows the theme
 - "Key frames" (in Appearance): every key is a box, or, switched off, a flat design with the letters right on the panel. Works in every theme
 
 Also included:
@@ -63,6 +63,11 @@ Not included, and not planned: emoji, GIFs, spell checking, swipe typing, voice 
 <p align="center">
   <img src="images/keyboard-aurora.webp" alt="Keyboard with the FreshKey Aurora theme" width="420">
   <img src="images/keyboard-aurora-flat.webp" alt="Keyboard with the FreshKey Aurora theme, without key frames" width="420">
+</p>
+
+<p align="center">
+  <img src="images/keyboard-aurora-glass.webp" alt="Keyboard with the FreshKey Aurora Glass theme" width="420">
+  <img src="images/settings-aurora.webp" alt="Settings screen with the FreshKey Aurora theme" width="420">
 </p>
 
 ## Copy and Paste keys
@@ -111,7 +116,7 @@ earlier measurements from the original project. Numbers differ by device, Androi
 
 | Metric | Gboard TV | FreshKey |
 | --- | --- | --- |
-| APK size | 24.1 MB | 0.81 MB |
+| APK size | 24.1 MB | 0.82 MB |
 | RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
 | RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it), up to about 1 MB more with the Glass themes |
 | Threads, idle | 59-60 | 16 |

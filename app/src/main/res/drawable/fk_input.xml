@@ -17,15 +17,15 @@
     <item android:state_focused="true">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/fk_input_radius" />
-            <solid android:color="@color/fk_field" />
-            <stroke android:width="@dimen/fk_input_border" android:color="@color/fk_mint" />
+            <solid android:color="?attr/fkFieldColor" />
+            <stroke android:width="@dimen/fk_input_border" android:color="?attr/fkAccentColor" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/fk_input_radius" />
-            <solid android:color="@color/fk_field" />
-            <stroke android:width="@dimen/fk_input_border" android:color="@color/fk_edge" />
+            <solid android:color="?attr/fkFieldColor" />
+            <stroke android:width="@dimen/fk_input_border" android:color="?attr/fkDialogEdgeColor" />
         </shape>
     </item>
 </selector>
