@@ -2,7 +2,7 @@
 
 [Türkçe](#freshkey-gizlilik-politikası)
 
-Last updated: December 21, 2026. This policy is about the FreshKey keyboard app (`com.deferino.freshkey`).
+Last updated: December 25, 2026. This policy is about the FreshKey keyboard app (`com.deferino.freshkey`).
 The developer is deferino.
 
 **FreshKey does not collect, send, share or sell your data.** What you type stays on your device.
@@ -35,14 +35,14 @@ The app does not collect data from anyone, including children.
 
 ## Changes and questions
 
-A new version of this policy is published on this page. For questions, write to the e-mail address of the
-developer on the page of FreshKey in Google Play.
+A new version of this policy is published on this page. For questions, open an issue in the
+[FreshKey repository](https://github.com/deferino/FreshKey/issues). Issues are public, so leave out personal data.
 
 ---
 
 # FreshKey Gizlilik Politikası
 
-Son güncelleme: 21 Aralık 2026. Bu politika FreshKey klavye uygulaması (`com.deferino.freshkey`) içindir.
+Son güncelleme: 25 Aralık 2026. Bu politika FreshKey klavye uygulaması (`com.deferino.freshkey`) içindir.
 Geliştirici: deferino.
 
 **FreshKey verilerinizi toplamaz, göndermez, paylaşmaz ve satmaz.** Yazdıklarınız cihazınızda kalır.
@@ -75,5 +75,6 @@ Uygulama, çocuklar dahil hiç kimseden veri toplamaz.
 
 ## Değişiklikler ve sorular
 
-Bu politikanın yeni sürümü bu sayfada yayınlanır. Sorularınız için FreshKey'in Google Play sayfasındaki
-geliştirici e-posta adresine yazabilirsiniz.
+Bu politikanın yeni sürümü bu sayfada yayınlanır. Sorularınızı
+[FreshKey deposunun Issues bölümüne](https://github.com/deferino/FreshKey/issues) yazabilirsiniz. Orası herkese
+açıktır, kişisel bilgi yazmayın.

@@ -116,9 +116,9 @@ earlier measurements from the original project. Numbers differ by device, Androi
 
 | Metric | Gboard TV | FreshKey |
 | --- | --- | --- |
-| APK size | 24.1 MB | 0.82 MB |
+| APK size | 24.1 MB | 0.83 MB |
 | RAM, idle in background (total PSS) | ~62.8 MB | ~8 MB |
-| RAM, keyboard open (total PSS) | ~63-68 MB | ~27 MB (with its own settings screen open behind it), up to about 1 MB more with the Glass themes |
+| RAM, keyboard open (total PSS) | ~63-68 MB | ~27-37 MB, depending on the session and the theme (with its own settings screen open behind it) |
 | Threads, idle | 59-60 | 16 |
 | CPU, idle | 0-1% | 0% |
 | Permissions / network | Internet and microphone | None, fully offline |
@@ -130,8 +130,8 @@ Gboard is a trademark of Google LLC. FreshKey is not affiliated with Google.
 
 ## Install
 
-Download the APK from the Releases page, or [build it yourself](#build). Then, with network debugging
-enabled on the TV:
+Download `app-release.apk` from the [latest release](../../releases/latest), or [build it yourself](#build). Then,
+with network debugging enabled on the TV:
 
 ```
 adb connect <tv-ip>:5555
@@ -143,6 +143,10 @@ adb shell ime set com.deferino.freshkey/.ime.FreshKeyService
 Without adb you can enable it in the TV's settings under Device Preferences > Keyboard.
 The exact menu name depends on the TV maker.
 
+Versions 1.0.9 and older in this repository are the earlier keyboard that FreshKey grew out of. FreshKey has a new
+application ID, so it does not update that app: it is installed next to it, with its own settings. Uninstall the
+older keyboard when you no longer need it.
+
 ## Build
 
 You need a JDK (17 or newer) and the Android SDK. Then:
@@ -152,8 +156,8 @@ You need a JDK (17 or newer) and the Android SDK. Then:
 ```
 
 The APK ends up in `app/build/outputs/apk/release/`. A release build is signed with the debug key,
-which is fine for sideloading on your own TV. To sign with your own key, create `keystore.properties`
-in the project root (it is git-ignored):
+which is fine for sideloading on your own TV. To sign with your own key, run `scripts/create-signing-key.ps1`,
+or create `keystore.properties` in the project root yourself (it is git-ignored):
 
 ```
 storeFile=/path/to/my.jks
@@ -162,12 +166,7 @@ keyAlias=...
 keyPassword=...
 ```
 
-### Bundle for Google Play
-
-Google Play does not accept the debug key. `scripts/create-upload-key.ps1` creates your own key, asks for a
-password for it and writes `keystore.properties`. After that, `scripts\build.bat auto bundle` (or
-`./gradlew bundleRelease`) makes the signed bundle: `app/build/outputs/bundle/release/app-release.aab`.
-The manifest requires `android.software.leanback`, so Google Play offers the app only to TVs.
+Android installs an update only if it is signed with the same key as the installed app.
 
 ### Windows helper scripts
 

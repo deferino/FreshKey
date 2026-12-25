@@ -1,8 +1,8 @@
-# Creates the key that signs the app for Google Play, and keystore.properties, which the build reads.
+# Creates your own key for the release APK, and keystore.properties, which the build reads.
 # Both stay on this computer: keystore.properties is git-ignored and the key is outside of the project.
-# Usage: powershell -ExecutionPolicy Bypass -File scripts\create-upload-key.ps1
+# Usage: powershell -ExecutionPolicy Bypass -File scripts\create-signing-key.ps1
 param(
-    [string]$KeyFile = "$PSScriptRoot\..\..\FreshKey-Key\freshkey-upload.jks",
+    [string]$KeyFile = "$PSScriptRoot\..\..\FreshKey-Key\freshkey.jks",
     [string]$PropertiesFile = "$PSScriptRoot\..\keystore.properties",
     [SecureString]$Password
 )
@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 $KeyFile = [IO.Path]::GetFullPath($KeyFile)
 $PropertiesFile = [IO.Path]::GetFullPath($PropertiesFile)
 
-# An existing key is never replaced: Google Play accepts updates only with the same one.
+# An existing key is never replaced: Android installs an update only if it has the same signature.
 foreach ($file in $KeyFile, $PropertiesFile) {
     if (Test-Path -LiteralPath $file) {
         Write-Host "Nothing was changed: $file exists already."
@@ -48,7 +48,7 @@ if ($plain -cnotmatch '^[\x21-\x7E]{8,}$') {
 New-Item -ItemType Directory -Force (Split-Path $KeyFile) | Out-Null
 $env:FRESHKEY_KEY_PASSWORD = $plain
 try {
-    & $keytool -genkeypair -storetype PKCS12 -keystore $KeyFile -alias upload -keyalg RSA -keysize 4096 `
+    & $keytool -genkeypair -storetype PKCS12 -keystore $KeyFile -alias freshkey -keyalg RSA -keysize 4096 `
         -validity 10000 -dname 'CN=FreshKey' -storepass:env FRESHKEY_KEY_PASSWORD
     if ($LASTEXITCODE -ne 0) {
         exit $LASTEXITCODE
@@ -62,7 +62,7 @@ $escaped = $plain.Replace('\', '\\')
 [IO.File]::WriteAllLines($PropertiesFile, @(
     "storeFile=$($KeyFile.Replace('\', '/'))",
     "storePassword=$escaped",
-    'keyAlias=upload',
+    'keyAlias=freshkey',
     "keyPassword=$escaped"
 ), (New-Object Text.ASCIIEncoding))
 
